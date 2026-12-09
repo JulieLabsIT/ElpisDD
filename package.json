@@ -1,0 +1,27 @@
+{
+  "name": "elpisdd",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Application web de gestion et d'organisation des donjons sans fond de Final Fantasy XIV pour la compagnie libre Les Gardiens d'Elpis.",
+  "author": "Julie Brindejont",
+  "license": "UNLICENSED",
+  "keywords": [
+    "elpisdd",
+    "ffxiv",
+    "deep-dungeon",
+    "palace-of-the-dead",
+    "heaven-on-high",
+    "eureka-orthos",
+    "free-company",
+    "planning"
+  ],
+  "scripts": {
+    "build": "npm run build:bootstrap && npm run build:icons",
+    "build:bootstrap": "mkdir -p src/public/assets/vendor/bootstrap && cp -r node_modules/bootstrap/dist/* src/public/assets/vendor/bootstrap/",
+    "build:icons": "mkdir -p src/public/assets/vendor/bootstrap-icons && cp -r node_modules/bootstrap-icons/font/* src/public/assets/vendor/bootstrap-icons/"
+  },
+  "dependencies": {
+    "bootstrap": "5.3",
+    "bootstrap-icons": "^1.13.2"
+  }
+}

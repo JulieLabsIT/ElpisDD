@@ -1,0 +1,34 @@
+# ==========================================
+# Dépendances et ressources frontend
+# ==========================================
+
+# Dépendances installées par npm
+/node_modules/
+
+# Ressources tierces générées par npm run build
+/src/public/assets/vendor/
+
+# Composer
+vendor/
+
+# Node.js
+node_modules/
+
+# Configuration locale et secrets
+.env
+.env.*
+!.env.example
+
+# Symfony (future intégration)
+/var/
+
+# Logs
+*.log
+
+# Fichiers temporaires
+*.tmp
+*.bak
+
+# Système
+.DS_Store
+Thumbs.db

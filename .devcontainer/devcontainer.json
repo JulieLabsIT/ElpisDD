@@ -1,0 +1,27 @@
+{
+    "name": "ElpiDD - Development",
+
+    "dockerComposeFile": [
+        "../compose.yml",
+        "compose.dev.yml"
+    ],
+
+    "service": "php",
+    "workspaceFolder": "/workspace",
+
+    "overrideCommand": false,
+    "shutdownAction": "none",
+
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "bmewburn.vscode-intelephense-client",
+                "xdebug.php-debug"
+            ],
+            "settings": {
+                "php.validate.executablePath": "/usr/local/bin/php",
+                "php.suggest.basic": false
+            }
+        }
+    }
+}

@@ -1,0 +1,55 @@
+services:
+  nginx:
+    build:
+      context: .
+      dockerfile: docker/nginx/Dockerfile
+
+    container_name: elpisdd-nginx
+    restart: unless-stopped
+
+    volumes:
+      - ./src:/var/www/html:ro
+
+    networks:
+      - proxy
+      - backend
+
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.elpisdd.rule=Host(`elpisdd.intra.lan`)"
+      - "traefik.http.routers.elpisdd.entrypoints=web"
+      - "traefik.http.services.elpisdd.loadbalancer.server.port=80"
+  php:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+
+    container_name: elpisdd-php
+    restart: unless-stopped
+    env_file:
+          - .env
+    secrets:
+      - elpisdd_password_bdd
+      
+    volumes:
+      - ./src:/var/www/html
+
+    networks:
+      - backend
+      - labspace
+      
+networks:
+  proxy:
+    external: true
+
+  backend:
+    driver: bridge
+
+  labspace:
+    external: true
+    name: labspace
+
+secrets:
+  elpisdd_password_bdd:
+    file: /srv/labspace/secrets/elpidd/password
