@@ -15,5 +15,44 @@
     "twig-language-2.templatePaths": [
         "app/templates",
         "templates"
+    ],
+    "phpSniffer.executablesFolder": "/workspace/app/vendor/bin",
+    "phpSniffer.standard": "/workspace/app/phpcs.xml.dist",
+    "phpSniffer.run": "onType",
+    "phpSniffer.onTypeDelay": 500,
+    "phpSniffer.fixOnSave": false,
+    "phpSniffer.disableWhenDebugging": true,
+
+    "[php]": {
+        "editor.defaultFormatter": "phpcscommunity.php-codesniffer",
+        "editor.formatOnSave": true,
+        "editor.tabSize": 4,
+        "editor.insertSpaces": true,
+        "editor.detectIndentation": false,
+        "editor.rulers": [
+            80,
+            120
+        ]
+    },
+
+    "files.eol": "\n",
+    "files.encoding": "utf8",
+    "files.insertFinalNewline": true,
+    "files.trimTrailingWhitespace": true,
+
+
+    "phpstan.rootDir": "/workspace/app",
+    "phpstan.binPath": "/workspace/app/vendor/bin/phpstan",
+    "phpstan.configFile": "/workspace/app/phpstan.dist.neon",
+    "phpstan.memoryLimit": "512M",
+    "phpstan.singleFileMode": false,
+
+    "phpunit.php": "php",
+    "phpunit.phpunit": "/workspace/app/vendor/bin/phpunit",
+    "phpunit.command": "\"${php}\" ${phpargs} \"${phpunit}\" ${phpunitargs}",
+    "phpunit.debuggerConfig": "ElpisDD - Listen for Xdebug",
+    "phpunit.args": [
+        "--configuration",
+        "${workspaceFolder}/app/phpunit.dist.xml"
     ]
 }

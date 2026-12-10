@@ -5,6 +5,22 @@ FROM php:8.4-fpm-alpine
 LABEL org.opencontainers.image.title="ElpisDD - PHP-FPM"
 LABEL org.opencontainers.image.description="Backend PHP de l'application ElpisDD"
 
+# Development user configuration
+ARG HOST_USERNAME=julie
+ARG HOST_UID=1000
+
+ARG HOST_GROUPNAME=labspace-admin
+ARG HOST_GID=1001
+
+# Create development group and user
+RUN addgroup -g "${HOST_GID}" "${HOST_GROUPNAME}" \
+    && adduser \
+        -D \
+        -u "${HOST_UID}" \
+        -G "${HOST_GROUPNAME}" \
+        -s /bin/sh \
+        "${HOST_USERNAME}"
+        
 # Installation des dépendances et extensions PHP
 RUN apk add --no-cache \
         libpq \

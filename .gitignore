@@ -1,34 +1,68 @@
-# ==========================================
-# Dépendances et ressources frontend
-# ==========================================
+# ============================================================
+# ElpisDD - Configuration des exclusions Git
+# ============================================================
 
-# Dépendances installées par npm
-/node_modules/
+# ------------------------------------------------------------
+# Dépendances PHP - Composer
+# ------------------------------------------------------------
 
-# Ressources tierces générées par npm run build
+/app/vendor/
+
+# ------------------------------------------------------------
+# Dépendances JavaScript - npm
+# ------------------------------------------------------------
+
+/app/node_modules/
+
+# ------------------------------------------------------------
+# Ressources frontend générées
+# ------------------------------------------------------------
+
+# Ressources tierces publiées par npm run build
 /app/public/assets/vendor/
 
-# Composer
-vendor/
+# ------------------------------------------------------------
+# Symfony - Fichiers et répertoires générés
+# ------------------------------------------------------------
 
-# Node.js
-node_modules/
+# Cache, journaux et fichiers d'exécution
+/app/var/
 
+# Référence de configuration générée par Symfony
+/app/config/reference.php
+
+# Variables d'environnement compilées
+/app/.env.local.php
+
+# ------------------------------------------------------------
 # Configuration locale et secrets
-.env
-.env.*
-!.env.example
+# ------------------------------------------------------------
 
-# Symfony (future intégration)
-/var/
+# Configuration de l'infrastructure Docker
+/.env
+/.env.*
 
-# Logs
+# Autoriser le modèle de configuration Docker
+!/.env.example
+
+# Configuration locale de Symfony
+/app/.env.local
+/app/.env.*.local
+
+# ------------------------------------------------------------
+# Journaux et fichiers temporaires
+# ------------------------------------------------------------
+
 *.log
-
-# Fichiers temporaires
 *.tmp
 *.bak
+*.swp
+*~
 
-# Système
+# ------------------------------------------------------------
+# Fichiers générés par les systèmes d'exploitation
+# ------------------------------------------------------------
+
 .DS_Store
 Thumbs.db
+Desktop.ini

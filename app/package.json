@@ -17,8 +17,8 @@
   ],
   "scripts": {
     "build": "npm run build:bootstrap && npm run build:icons",
-    "build:bootstrap": "mkdir -p src/public/assets/vendor/bootstrap && cp -r node_modules/bootstrap/dist/* src/public/assets/vendor/bootstrap/",
-    "build:icons": "mkdir -p src/public/assets/vendor/bootstrap-icons && cp -r node_modules/bootstrap-icons/font/* src/public/assets/vendor/bootstrap-icons/"
+    "build:bootstrap": "mkdir -p public/assets/vendor/bootstrap && cp -r node_modules/bootstrap/dist/* public/assets/vendor/bootstrap/",
+    "build:icons": "mkdir -p public/assets/vendor/bootstrap-icons && cp -r node_modules/bootstrap-icons/font/* public/assets/vendor/bootstrap-icons/"
   },
   "dependencies": {
     "bootstrap": "5.3",
