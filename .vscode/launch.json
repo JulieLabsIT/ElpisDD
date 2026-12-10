@@ -8,7 +8,7 @@
             "hostname": "127.0.0.1",
             "port": 9003,
             "pathMappings": {
-                "/var/www/html": "${workspaceFolder}/src"
+                "/var/www/html": "${workspaceFolder}/app"
             },
             "log": false
         }

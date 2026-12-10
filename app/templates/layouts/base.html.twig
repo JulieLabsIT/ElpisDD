@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr" data-bs-theme="dark">
+    <head>
+        <meta charset="UTF-8">
+
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1"
+        >
+
+        <title>{% block title %}ElpisDD{% endblock %}</title>
+
+        <link rel="icon" href="{{ asset('favicon.ico') }}">
+
+        {% block stylesheets %}
+            <link
+                rel="stylesheet"
+                href="{{ asset('assets/vendor/bootstrap/css/bootstrap.min.css') }}"
+            >
+
+            <link
+                rel="stylesheet"
+                href="{{ asset('assets/css/elpisdd.css') }}"
+            >
+        {% endblock %}
+    </head>
+    <body>
+
+        <main class="container py-4">
+
+            {% block banner %}
+                {% include 'partials/_banner.html.twig' %}
+            {% endblock %}
+
+            {% block navigation %}
+                {% include 'partials/_navbar.html.twig' %}
+            {% endblock %}
+
+            {% include 'partials/_flash_messages.html.twig' %}
+
+            {% block body %}{% endblock %}
+
+            {% block footer %}
+                {% include 'partials/_footer.html.twig' %}
+            {% endblock %}
+
+        </main>
+
+        {% block javascripts %}
+            <script src="{{ asset('assets/vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+            <script src="{{ asset('assets/js/elpisdd.js') }}"></script>
+        {% endblock %}
+
+    </body>
+</html>

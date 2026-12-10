@@ -1,0 +1,14 @@
+<div
+    class="progress elpisdd-progress {{ classes|default('') }}"
+    role="progressbar"
+    aria-label="{{ libelle }}"
+    aria-valuenow="{{ pourcentage }}"
+    aria-valuemin="0"
+    aria-valuemax="100"
+>
+    <div
+        class="progress-bar"
+        style="width: {{ pourcentage }}%;{% if couleur is defined %} background-color: {{ couleur }};{% endif %}"
+    >
+    </div>
+</div>

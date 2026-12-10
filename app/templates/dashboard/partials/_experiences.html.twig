@@ -1,0 +1,38 @@
+<article class="elpisdd-panel h-100">
+
+    <h3 class="elpisdd-panel-title">
+        Expérience des participants
+    </h3>
+
+    {% for experience in experiences %}
+
+        {% set pourcentage = totalExperiences > 0
+            ? (experience.nombre / totalExperiences * 100)|round
+            : 0
+        %}
+
+        <div class="mb-3">
+
+            <div class="d-flex justify-content-between mb-2">
+
+                <span>
+                    {{ experience.nom }}
+                </span>
+
+                <span>
+                    {{ experience.nombre }}
+                    ({{ pourcentage }} %)
+                </span>
+
+            </div>
+
+            {% include 'components/_progress_bar.html.twig' with {
+                libelle: experience.nom,
+                pourcentage: pourcentage
+            } only %}
+
+        </div>
+
+    {% endfor %}
+
+</article>

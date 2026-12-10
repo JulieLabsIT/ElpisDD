@@ -1,0 +1,71 @@
+<article class="elpisdd-panel h-100">
+
+    <h3 class="elpisdd-panel-title mb-2">
+        Disponibilité par rôle
+    </h3>
+
+    <p class="elpisdd-muted small mb-4">
+        {{ totalParticipants }} participants inscrits
+    </p>
+
+    {% for role in roles %}
+
+        {% set pourcentage = totalParticipants > 0
+            ? (role.nombre / totalParticipants * 100)|round
+            : 0
+        %}
+
+        <div class="mb-3">
+
+            <div class="d-flex align-items-center mb-2">
+
+                {% include 'components/_role_badge.html.twig' with {
+                    role: role
+                } only %}
+
+                <strong class="ms-auto">
+                    {{ role.nombre }} / {{ totalParticipants }}
+                </strong>
+
+                <span class="elpisdd-muted ms-3">
+                    {{ pourcentage }} %
+                </span>
+
+            </div>
+
+            {% include 'components/_progress_bar.html.twig' with {
+                libelle: role.nom,
+                pourcentage: pourcentage,
+                couleur: role.couleur
+            } only %}
+
+        </div>
+
+    {% endfor %}
+
+    <div class="elpisdd-role-summary mt-4">
+
+        <div class="d-flex align-items-center">
+
+            <div>
+                <strong>Participants polyvalents</strong>
+
+                <div class="elpisdd-muted small">
+                    Disponibles pour les trois rôles
+                </div>
+            </div>
+
+            <strong class="elpisdd-gold fs-3 ms-auto">
+                {{ totalPolyvalents }}
+            </strong>
+
+        </div>
+
+    </div>
+
+    <p class="elpisdd-muted small mt-3 mb-0">
+        Un participant peut être comptabilisé
+        dans plusieurs rôles.
+    </p>
+
+</article>

@@ -1,0 +1,30 @@
+{% set progression = equipe.maximum > 0
+    ? (equipe.etage / equipe.maximum * 100)|round
+    : 0
+%}
+
+<div class="elpisdd-team mb-3">
+
+    <div class="d-flex justify-content-between gap-2">
+
+        <strong>
+            {{ equipe.nom }}
+        </strong>
+
+        <span class="elpisdd-gold text-nowrap">
+            {{ equipe.etage }} / {{ equipe.maximum }}
+        </span>
+
+    </div>
+
+    <small class="elpisdd-muted">
+        {{ equipe.donjon }}
+    </small>
+
+    {% include 'components/_progress_bar.html.twig' with {
+        libelle: equipe.nom,
+        pourcentage: progression,
+        classes: 'elpisdd-progress-gold mt-2'
+    } only %}
+
+</div>
