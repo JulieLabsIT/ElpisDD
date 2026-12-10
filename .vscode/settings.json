@@ -1,0 +1,19 @@
+{
+    "files.associations": {
+        "*.twig": "twig"
+    },
+
+    "[twig]": {
+        "editor.defaultFormatter": "mblode.twig-language-2",
+        "editor.formatOnSave": true,
+        "editor.tabSize": 4,
+        "editor.insertSpaces": true
+    },
+
+    "twig-language-2.craftSnippets": false,
+    "twig-language-2.snippetQuotes": "single",
+    "twig-language-2.templatePaths": [
+        "app/templates",
+        "templates"
+    ]
+}

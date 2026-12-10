@@ -1,0 +1,15 @@
+<article class="elpisdd-panel h-100">
+
+    <h3 class="elpisdd-panel-title">
+        Prochaines sessions
+    </h3>
+
+    {% for session in sessions %}
+
+        {% include 'components/_session_card.html.twig' with {
+            session: session
+        } only %}
+
+    {% endfor %}
+
+</article>

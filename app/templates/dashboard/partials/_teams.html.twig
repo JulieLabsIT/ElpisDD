@@ -1,0 +1,15 @@
+<article class="elpisdd-panel h-100">
+
+    <h3 class="elpisdd-panel-title">
+        Progression des équipes
+    </h3>
+
+    {% for equipe in equipes %}
+
+        {% include 'components/_team_card.html.twig' with {
+            equipe: equipe
+        } only %}
+
+    {% endfor %}
+
+</article>

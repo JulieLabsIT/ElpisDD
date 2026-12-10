@@ -1,0 +1,99 @@
+{% extends 'layouts/base.html.twig' %}
+
+{% block title %}Tableau de bord — {{ parent() }}{% endblock %}
+
+{% block body %}
+
+    <section class="elpisdd-dashboard mt-4">
+
+        <header class="mb-4">
+
+            <h2 class="elpisdd-title">Tableau de bord</h2>
+
+            <p class="elpisdd-muted mb-0">
+                Retrouvez les dernières informations concernant
+                les donjons sans fond de la compagnie libre.
+            </p>
+
+            <small class="elpisdd-muted">
+                Données de démonstration
+            </small>
+
+        </header>
+
+        {# Indicateurs principaux #}
+
+        <div class="row g-3 mb-4">
+
+            {% for statistique in statistiques %}
+
+                <div class="col-6 col-lg-3">
+
+                    {% include 'components/_stat_card.html.twig' with {
+                        statistique: statistique
+                    } only %}
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+        {# Statistiques communautaires #}
+
+        <div class="row g-3 mb-4">
+
+            {# Disponibilité par rôle #}
+
+            <div class="col-12 col-lg-6">
+
+                {% include 'dashboard/partials/_roles.html.twig' with {
+                    roles: roles,
+                    totalParticipants: totalParticipants,
+                    totalPolyvalents: totalPolyvalents
+                } only %}
+
+            </div>
+
+            {# Expérience des participants #}
+
+            <div class="col-12 col-lg-6">
+
+                {% include 'dashboard/partials/_experiences.html.twig' with {
+                    experiences: experiences,
+                    totalExperiences: totalExperiences
+                } only %}
+
+            </div>
+
+        </div>
+
+        {# Organisation des équipes #}
+
+        <div class="row g-3 mb-4">
+
+            {# Progression des équipes #}
+
+            <div class="col-12 col-lg-6">
+
+                {% include 'dashboard/partials/_teams.html.twig' with {
+                    equipes: equipes
+                } only %}
+
+            </div>
+
+            {# Prochaines sessions #}
+
+            <div class="col-12 col-lg-6">
+
+                {% include 'dashboard/partials/_sessions.html.twig' with {
+                    sessions: sessions
+                } only %}
+
+            </div>
+
+        </div>
+
+    </section>
+
+{% endblock %}

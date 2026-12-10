@@ -6,7 +6,7 @@
 /node_modules/
 
 # Ressources tierces générées par npm run build
-/src/public/assets/vendor/
+/app/public/assets/vendor/
 
 # Composer
 vendor/

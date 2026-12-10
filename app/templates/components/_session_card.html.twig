@@ -1,0 +1,34 @@
+<div class="elpisdd-session">
+
+    <div class="elpisdd-session-date">
+
+        <strong>{{ session.date }}</strong>
+        <small>{{ session.heure }}</small>
+
+    </div>
+
+    <div class="flex-grow-1">
+
+        <strong>
+            {{ session.titre }}
+        </strong>
+
+        <div class="elpisdd-muted small">
+            {{ session.description }}
+        </div>
+
+        <small
+            class="{{ session.confirmee
+            ? 'elpisdd-confirmed'
+            : 'elpisdd-gold' }}"
+        >
+
+            {{ session.confirmee
+                ? 'Confirmée'
+                : 'Recrutement en cours' }}
+
+        </small>
+
+    </div>
+
+</div>

@@ -16,7 +16,9 @@
         "vscode": {
             "extensions": [
                 "bmewburn.vscode-intelephense-client",
-                "xdebug.php-debug"
+                "xdebug.php-debug",
+                "mblode.twig-language-2",
+                "Symfony.language-tools"
             ],
             "settings": {
                 "php.validate.executablePath": "/usr/local/bin/php",
