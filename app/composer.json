@@ -46,6 +46,33 @@
         "auto-scripts": {
             "cache:clear": "symfony-cmd",
             "assets:install %PUBLIC_DIR%": "symfony-cmd"
-        }
+        },
+        "cs:check": "phpcs",
+        "cs:fix": "phpcbf",
+        "analyse" : [
+            "@php bin/console cache:warmup --env=dev",
+            "phpstan analyse"
+        ],
+        "test" : "phpunit",
+        "quality" : [
+            "@cs:check",
+            "@analyse",
+            "@test"
+        ]
+    },
+    "scripts-descriptions": {
+        "cs:check": "Check PHP source code compliance with PSR-12.",
+        "cs:fix": "Automatically fix PHP coding standard violations.",
+        "analyse": "Perform static code analysis with PHPStan.",
+        "test": "Run automated tests with PHPUnit.",
+        "quality": "Run all application quality checks."
+    },
+    "require-dev": {
+        "phpstan/phpstan": "^2.4",
+        "phpstan/phpstan-symfony": "^2.1",
+        "phpunit/phpunit": "^13.5",
+        "squizlabs/php_codesniffer": "^4.0",
+        "symfony/browser-kit": "7.4.*",
+        "symfony/css-selector": "7.4.*"
     }
 }

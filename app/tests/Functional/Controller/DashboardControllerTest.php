@@ -1,0 +1,19 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Tests\Functional\Controller;
+
+use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
+
+final class DashboardControllerTest extends WebTestCase
+{
+    public function testDashboardAccessible():void
+    {
+        $client = static::createClient();
+
+        $client->request('GET', '/');
+
+        self::assertResponseIsSuccessful();
+    }
+}

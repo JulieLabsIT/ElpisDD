@@ -18,10 +18,16 @@
 - [x] Séparation de l'infrastructure Docker et du répertoire applicatif `app/`.
 - [x] Adaptation des montages Docker à la nouvelle architecture.
 - [x] Validation du fonctionnement de l'application après réorganisation.
+- [x] Réorganisation des bind mounts Docker autour de la racine du dépôt.
+- [x] Adaptation des chemins Nginx et FastCGI à la nouvelle organisation.
+- [x] Simplification de la configuration Docker et suppression de la surcharge `compose.dev.yml`.
+- [x] Validation de la stabilité des montages lors des changements de branche.
 
 ## Phase 2 — Environnement de développement
 
 ### 2.1. Configuration de l'environnement
+
+#### 2.1.1. Environnement de développement et débogage
 
 - [x] Configuration de VS Code avec Remote SSH.
 - [x] Mise en place de Dev Containers.
@@ -29,14 +35,81 @@
 - [x] Installation et configuration de Xdebug côté PHP.
 - [x] Identification et contournement du dysfonctionnement de la journalisation Xdebug.
 - [x] Adaptation du Dev Container à la nouvelle arborescence.
-- [ ] Validation du débogage avec les points d'arrêt.
-- [ ] Installation et configuration d'Intelephense.
-- [ ] Configuration des permissions utilisateur du Dev Container.
+- [x] Simplification de la configuration du Dev Container.
+- [x] Validation du débogage avec les points d'arrêt.
+- [x] Configuration du déclenchement de Xdebug à la demande.
+- [x] Installation et configuration d'Intelephense.
+- [x] Validation de l'autocomplétion et de l'indexation des dépendances Composer.
+
+#### 2.1.2. Gestion des permissions
+
+- [x] Configuration des permissions utilisateur du Dev Container.
+- [x] Création d'un utilisateur non privilégié dans le conteneur PHP.
+- [x] Harmonisation des UID/GID avec DockerHost et le groupe LabSpace.
+- [x] Validation de l'exécution des commandes Symfony sans privilèges root.
+- [x] Vérification complète des propriétaires et permissions des fichiers générés.
+
+#### 2.1.3. Gestion des dépendances PHP
+
 - [x] Installation et configuration de Composer.
 - [x] Configuration de l'autoloading PSR-4.
-- [ ] Mise en place des conventions de développement PSR-12.
-- [ ] Installation et configuration de PHPStan.
-- [ ] Installation et configuration de PHPUnit.
+- [x] Configuration de l'autoloading des tests.
+
+#### 2.1.4. Conventions de développement PSR-12
+
+- [x] Adoption des conventions de développement PSR-12.
+- [x] Installation de PHP_CodeSniffer via Composer.
+- [x] Installation de PHPCBF via Composer.
+- [x] Configuration du fichier `phpcs.xml.dist`.
+- [x] Intégration des commandes de vérification et de correction dans Composer.
+- [x] Intégration de PHP_CodeSniffer dans le Dev Container.
+- [x] Configuration du formatage du code PHP dans VS Code.
+- [x] Validation de la détection des violations PSR-12.
+- [x] Validation de la correction automatique avec PHPCBF.
+- [x] Validation de la conformité du code applicatif.
+
+#### 2.1.5. Analyse statique du code — PHPStan
+
+- [x] Installation de PHPStan via Composer.
+- [x] Installation de l'extension PHPStan pour Symfony.
+- [x] Configuration du fichier `phpstan.dist.neon`.
+- [x] Configuration du niveau de rigueur de l'analyse statique — niveau 8.
+- [x] Intégration du conteneur de services Symfony.
+- [x] Centralisation du cache PHPStan dans `var/cache/phpstan`.
+- [x] Intégration de la commande d'analyse dans Composer.
+- [x] Intégration de PHPStan dans le Dev Container.
+- [x] Validation de la détection des erreurs de programmation.
+- [x] Validation des diagnostics dans VS Code.
+- [x] Validation de l'analyse statique du code applicatif.
+
+#### 2.1.6. Tests automatisés — PHPUnit
+
+- [x] Installation de PHPUnit via Composer.
+- [x] Installation des composants de test Symfony.
+- [x] Configuration de l'environnement Symfony `test`.
+- [x] Configuration du fichier `phpunit.dist.xml`.
+- [x] Organisation des répertoires de tests.
+- [x] Centralisation du cache PHPUnit dans `var/cache/phpunit`.
+- [x] Intégration des tests dans PHP_CodeSniffer.
+- [x] Intégration des tests dans PHPStan.
+- [x] Intégration de la commande de test dans Composer.
+- [x] Intégration de PHPUnit dans le Dev Container.
+- [x] Configuration de PHPUnit Test Explorer dans VS Code.
+- [x] Restriction de la découverte automatique aux tests applicatifs.
+- [x] Validation de la découverte automatique des tests.
+- [x] Création du premier test fonctionnel du tableau de bord.
+- [x] Validation de l'exécution des tests en ligne de commande.
+- [x] Validation de l'exécution des tests depuis VS Code.
+- [x] Validation du débogage des tests PHPUnit avec Xdebug.
+
+#### 2.1.7. Centralisation des contrôles qualité
+
+- [x] Création de la commande `composer cs:check`.
+- [x] Création de la commande `composer cs:fix`.
+- [x] Création de la commande `composer analyse`.
+- [x] Création de la commande `composer test`.
+- [x] Création de la commande globale `composer quality`.
+- [x] Validation de la chaîne complète de contrôle qualité.
 
 ### 2.2. Versionnement et documentation
 
@@ -46,18 +119,43 @@
 - [x] Rédaction du fichier `LICENSE`.
 - [x] Rédaction du fichier `README.md`.
 - [x] Rédaction du fichier `Roadmap.md`.
-- [ ] Initialisation du dépôt Git local.
-- [ ] Configuration du fichier `.gitignore`.
-- [ ] Création du premier commit.
+- [x] Initialisation du dépôt Git local.
+- [x] Configuration du fichier `.gitignore`.
+- [x] Création du premier commit.
 - [x] Choix de GitHub comme plateforme de versionnement distant.
 - [x] Choix d'un dépôt public permettant la consultation des sources.
-- [ ] Validation de la configuration du dépôt GitHub.
-- [ ] Vérification de l'exclusion des fichiers et données sensibles.
-- [ ] Définition d'une stratégie de gestion des branches.
-- [ ] Mise en place des conventions Conventional Commits.
-- [ ] Publication de l'intégration Symfony et Twig sur GitHub.
+- [x] Validation de la configuration du dépôt GitHub.
+- [x] Vérification de l'exclusion des fichiers et données sensibles.
+- [x] Utilisation de branches `feature/*` pour isoler les évolutions.
+- [ ] Formalisation de la stratégie de gestion des branches.
+- [x] Mise en place des conventions Conventional Commits.
+- [x] Publication de l'intégration Symfony et Twig sur GitHub.
+- [x] Consolidation des règles du `.gitignore`.
+- [x] Retrait de `app/config/reference.php` de l'index Git.
+- [x] Validation finale des exclusions et de l'absence de secrets avant publication.
+- [ ] Publication et intégration du chantier d'automatisation sur GitHub.
 - [ ] Mise en place du versionnement sémantique (SemVer).
 - [ ] Mise en place du fichier `CHANGELOG.md`.
+
+### 2.3. Automatisation et reproductibilité de l'environnement
+
+- [x] Création du répertoire `scripts/`.
+- [x] Création du script de nettoyage `scripts/clean.sh`.
+- [x] Création du script de préparation `scripts/prepare.sh`.
+- [x] Mise en place d'un service Node.js dédié à la construction du frontend.
+- [x] Exécution des commandes npm dans un conteneur temporaire.
+- [x] Adaptation des chemins de construction dans `app/package.json`.
+- [x] Automatisation de l'installation des dépendances Composer.
+- [x] Automatisation de l'installation des dépendances npm.
+- [x] Automatisation de la publication des ressources Bootstrap et Bootstrap Icons.
+- [x] Automatisation de la reconstruction du cache Symfony.
+- [x] Validation de l'exécution complète du script `prepare.sh`.
+- [ ] Validation complète du script `clean.sh`, y compris le mode `--full`.
+- [ ] Validation du cycle nettoyage puis préparation de l'application.
+- [ ] Validation de la préparation après un changement de branche ou un `git pull`.
+- [ ] Validation d'une installation depuis un dépôt fraîchement cloné.
+- [ ] Documentation des scripts et des prérequis dans le README.
+- [ ] Création ou actualisation du modèle `.env.example` pour Docker Compose.
 
 ## Phase 3 — Conception applicative
 
@@ -136,6 +234,9 @@
 - [x] Validation du fonctionnement de la console Symfony.
 - [x] Mise en place du système de configuration Symfony.
 - [x] Configuration de l'environnement de développement.
+- [x] Correction de la syntaxe des fichiers dotenv Symfony.
+- [x] Configuration de la variable `DEFAULT_URI`.
+- [x] Validation de la reconstruction du cache Symfony avec l'utilisateur non privilégié.
 - [x] Configuration du Front Controller `public/index.php`.
 - [x] Mise en place du système de routage par attributs PHP.
 - [x] Création du premier contrôleur — `DashboardController`.
@@ -143,13 +244,13 @@
 - [x] Validation du fonctionnement de Symfony via HTTP.
 - [x] Validation de l'accès à l'application via Traefik.
 - [ ] Validation complète de la configuration de sécurité Nginx.
-- [ ] Configuration de l'environnement de test.
+- [x] Configuration de l'environnement de test.
 - [ ] Configuration de l'environnement de production.
-- [ ] Validation des permissions d'écriture du cache Symfony.
+- [ ] Validation des permissions d'écriture du cache Symfony par PHP-FPM.
 - [ ] Validation de l'injection de dépendances.
 - [ ] Personnalisation de la gestion des erreurs et des exceptions.
 - [ ] Mise en place du système de journalisation applicative.
-- [ ] Validation du débogage Xdebug avec Symfony.
+- [x] Validation du débogage Xdebug avec Symfony.
 
 ### 4.2. Intégration de Twig et du frontend
 
@@ -175,7 +276,9 @@
 - [ ] Mise en place de l'affichage des messages flash.
 - [ ] Mise en place de la navigation dynamique.
 - [ ] Création des pages d'erreur personnalisées.
-- [ ] Mise en place d'un mécanisme de publication des dépendances frontend.
+- [x] Mise en place d'un mécanisme de publication des dépendances frontend.
+- [x] Génération des ressources tierces dans `public/assets/vendor/` via `npm run build`.
+- [x] Exclusion des ressources frontend générées du versionnement.
 - [ ] Validation de l'accessibilité des interfaces.
 
 ### 4.3. Migration du tableau de bord
