@@ -1,0 +1,26 @@
+@use '../abstracts/mixins';
+
+/* Panneaux */
+
+// Les variables héritées permettent aux pages de personnaliser tous leurs panneaux en un seul endroit.
+.elpis-panel {
+    padding: 1.25rem;
+    background: var(--elpis-panel-bg);
+    border: 1px solid var(--elpis-panel-border);
+    border-radius: 1rem;
+    backdrop-filter: blur(8px);
+
+    transition:
+        border-color 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.elpis-panel:hover {
+    border-color: rgba(180, 130, 210, 0.40);
+}
+
+@include mixins.mobile {
+    .elpis-panel {
+        padding: 1rem;
+    }
+}

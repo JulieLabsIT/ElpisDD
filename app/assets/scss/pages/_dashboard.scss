@@ -1,0 +1,140 @@
+@use '../abstracts/variables';
+
+/* Tableau de bord — panneaux et indicateurs */
+.elpis-dashboard {
+    --elpis-gold: #ffda98;
+    --elpis-muted: #dbc9e2;
+    --elpis-panel-border: rgba(235, 171, 209, 0.38);
+    --elpis-panel-bg: linear-gradient(125deg, #311d37f5, #180f21f5);
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+.elpis-dashboard .elpis-panel {
+    position: relative;
+    padding: 1rem;
+    border-radius: 0.75rem;
+    box-shadow: 0 5px 16px #10071940;
+}
+
+// Sans découpe par masque, la bordure du panneau partagé reste visible.
+@supports (mask-composite: exclude) {
+    /* Le masque limite le reflet doré au contour arrondi du panneau. */
+    .elpis-dashboard .elpis-panel:not(.elpis-stat)::before {
+        content: "";
+        position: absolute;
+        inset: -1px;
+        padding: 1px;
+        border-radius: inherit;
+        pointer-events: none;
+        background: linear-gradient(115deg, #edbc78, #b5786555 18%, #f7be8099 39%, #ab689644 72%);
+        mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+        mask-composite: exclude;
+    }
+}
+
+.elpis-dashboard .elpis-panel-title {
+    position: relative;
+    margin: -1rem -1rem 1rem;
+    padding: 0.65rem 1rem;
+    border-bottom: 1px solid transparent;
+    border-radius: 0.75rem 0.75rem 0 0;
+    background: linear-gradient(95deg, #87457545, transparent);
+    color: #fff1db;
+    font: bold 1.2rem/1.3 Georgia, serif;
+}
+
+/* Sous le titre, le filet doré s’estompe vers les deux extrémités. */
+.elpis-dashboard .elpis-panel-title::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -1px;
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        #ab638733,
+        #da946b 19%,
+        #ffce8b 34%,
+        #bc737e 57%,
+        #9b60873d
+    );
+    box-shadow: 0 1px 3px #f7ab6429;
+}
+
+.elpis-dashboard .elpis-panel-title i {
+    margin-right: 0.5rem;
+    color: var(--elpis-gold);
+}
+
+.elpis-dashboard .elpis-stat {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    border-color: #b677a5;
+    background: radial-gradient(ellipse at top right, #783e7880, transparent 70%),
+        var(--elpis-panel-bg);
+}
+
+.elpis-dashboard .elpis-stat i {
+    color: #edb7ef;
+    font-size: 2rem;
+    text-shadow: 0 0 14px #df75ec66;
+}
+
+.elpis-dashboard .elpis-stat-label {
+    color: #fff4fc;
+}
+
+.elpis-dashboard .elpis-stat-value {
+    color: var(--elpis-gold);
+    font: bold 2rem/1.15 Georgia, serif;
+}
+
+.elpis-dashboard .elpis-progress {
+    height: 0.65rem;
+    box-shadow: inset 0 0 0 1px #eed1ff26;
+}
+
+.elpis-dashboard .elpis-progress:not(.elpis-progress-gold) .progress-bar {
+    background-image: linear-gradient(#ffffff44, transparent 80%);
+}
+
+.elpis-dashboard .elpis-session,
+.elpis-dashboard .elpis-team {
+    padding: 0.75rem;
+    background: #e6aaff0a;
+    border: 1px solid var(--elpis-panel-border);
+    border-radius: 0.6rem;
+}
+
+.elpis-dashboard .elpis-session + .elpis-session {
+    margin-top: 1rem;
+}
+
+.elpis-dashboard .elpis-session-date {
+    background: #66376680;
+    border-radius: 0.5rem;
+}
+
+// À cette largeur, les indicateurs restent sur deux colonnes et les détails des sessions peuvent passer à la ligne.
+@media (max-width: variables.$elpis-tablette) {
+    .elpis-dashboard .elpis-stat {
+        display: block;
+        padding: 0.75rem;
+    }
+
+    .elpis-dashboard .elpis-stat i {
+        float: right;
+        margin-left: 0.25rem;
+        font-size: 1.2rem;
+    }
+
+    .elpis-dashboard .elpis-session {
+        gap: 0.6rem;
+        flex-wrap: wrap;
+    }
+
+    .elpis-dashboard .elpis-session .flex-grow-1 {
+        flex-basis: 8rem;
+    }
+}

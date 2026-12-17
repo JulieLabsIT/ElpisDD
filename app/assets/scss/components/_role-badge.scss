@@ -1,0 +1,13 @@
+.elpis-role-summary {
+    padding-top: 1rem;
+    border-top: 1px solid var(--elpis-panel-border);
+}
+
+// Conserver la taille du repère même si le libellé occupe plusieurs lignes.
+.elpis-role-indicator {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+    border-radius: 3px;
+}

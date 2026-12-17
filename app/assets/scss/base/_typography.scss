@@ -1,0 +1,23 @@
+@use '../abstracts/mixins';
+
+/* Titres */
+
+.elpis-title {
+    color: var(--elpis-gold);
+    font-size: 1.65rem;
+    font-weight: 500;
+}
+
+// Le tableau de bord complète ce titre avec un filet doré dans pages/_dashboard.scss.
+.elpis-panel-title {
+    color: var(--elpis-gold);
+    font-size: 1.1rem;
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+}
+
+@include mixins.mobile {
+    .elpis-title {
+        font-size: 1.4rem;
+    }
+}

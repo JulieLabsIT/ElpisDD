@@ -1,0 +1,22 @@
+/**
+ * Fond global
+ */
+// Les chemins des images sont relatifs au CSS publié dans public/assets/css/.
+[data-bs-theme="dark"] body {
+    min-height: 100vh;
+    background-image: url("../images/background-dark.png");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+}
+
+/**
+ * Cartes
+ */
+.card {
+    background: rgba(32, 11, 38, 0.72);
+    border: 1px solid rgba(214, 168, 255, 0.18);
+    backdrop-filter: blur(4px);
+    border-radius: 0.9rem;
+}

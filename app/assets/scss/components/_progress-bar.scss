@@ -1,0 +1,21 @@
+/* Barres de progression */
+
+.elpis-progress {
+    height: 8px;
+    background-color: rgba(175, 130, 210, 0.15);
+    border-radius: 10px;
+}
+
+// Le violet sert de couleur par défaut. Le fragment Twig peut fournir la couleur du rôle.
+.elpis-progress .progress-bar {
+    background-color: var(--elpis-purple);
+    border-radius: 10px;
+}
+
+.elpis-progress-gold .progress-bar {
+    background: linear-gradient(
+        90deg,
+        #95703b,
+        #e5c992
+    );
+}

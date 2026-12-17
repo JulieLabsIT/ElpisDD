@@ -1,9 +1,11 @@
-<article class="elpisdd-panel h-100">
+<article class="elpis-panel h-100">
 
-    <h3 class="elpisdd-panel-title">
+    <h3 class="elpis-panel-title">
+        <i class="bi bi-calendar-week" aria-hidden="true"></i>
         Prochaines sessions
     </h3>
 
+    {# Les sessions apparaissent dans l’ordre fourni par le contrôleur, sans trier les dates déjà formatées. #}
     {% for session in sessions %}
 
         {% include 'components/_session_card.html.twig' with {

@@ -4,22 +4,13 @@
 
 {% block body %}
 
-    <section class="elpisdd-dashboard mt-4">
+    <section class="elpis-dashboard mt-4">
 
-        <header class="mb-4">
+        <h2 class="visually-hidden">Tableau de bord</h2>
+        <p class="elpis-muted small text-end mb-2">Données de démonstration</p>
 
-            <h2 class="elpisdd-title">Tableau de bord</h2>
-
-            <p class="elpisdd-muted mb-0">
-                Retrouvez les dernières informations concernant
-                les donjons sans fond de la compagnie libre.
-            </p>
-
-            <small class="elpisdd-muted">
-                Données de démonstration
-            </small>
-
-        </header>
+        {# Les icônes suivent l’ordre des statistiques du contrôleur. Toute carte supplémentaire reçoit une étoile. #}
+        {% set icones = ['people-fill', 'diagram-3-fill', 'calendar-event', 'person-check-fill'] %}
 
         {# Indicateurs principaux #}
 
@@ -30,7 +21,8 @@
                 <div class="col-6 col-lg-3">
 
                     {% include 'components/_stat_card.html.twig' with {
-                        statistique: statistique
+                        statistique: statistique,
+                        icone: icones[loop.index0]|default('stars')
                     } only %}
 
                 </div>
@@ -72,22 +64,21 @@
 
         <div class="row g-3 mb-4">
 
+            {# Prochaines sessions #}
+
+            <div class="col-12 col-lg-6">
+                {% include 'dashboard/partials/_sessions.html.twig' with {
+                    sessions: sessions
+                } only %}
+
+            </div>
+
             {# Progression des équipes #}
 
             <div class="col-12 col-lg-6">
 
                 {% include 'dashboard/partials/_teams.html.twig' with {
                     equipes: equipes
-                } only %}
-
-            </div>
-
-            {# Prochaines sessions #}
-
-            <div class="col-12 col-lg-6">
-
-                {% include 'dashboard/partials/_sessions.html.twig' with {
-                    sessions: sessions
                 } only %}
 
             </div>

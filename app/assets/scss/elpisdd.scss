@@ -1,0 +1,17 @@
+// Point d’entrée de npm run build:scss. Modifier les modules ci-dessous puis régénérer public/assets/css/elpisdd.css.
+// Les styles des pages complètent les composants partagés.
+@use 'abstracts/variables';
+@use 'base/global';
+@use 'base/typography';
+@use 'base/utilities';
+@use 'layouts/header';
+@use 'layouts/navbar';
+@use 'components/panel';
+@use 'components/stat-card';
+@use 'components/progress-bar';
+@use 'components/role-badge';
+@use 'components/session-card';
+@use 'components/team-card';
+@use 'components/user-menu';
+// Charger les pages en dernier pour conserver la priorité de leurs règles à spécificité égale.
+@use 'pages/dashboard';

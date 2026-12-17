@@ -1,0 +1,27 @@
+@use '../abstracts/mixins';
+
+/* Indicateurs principaux */
+
+.elpis-stat-label {
+    color: var(--elpis-muted);
+    font-size: 0.9rem;
+}
+
+// Les chiffres tabulaires occupent la même largeur pour faciliter la comparaison des valeurs.
+.elpis-stat-value {
+    color: #f3e5ff;
+    font-size: 2.5rem;
+    font-weight: 600;
+    line-height: 1.4;
+    font-variant-numeric: tabular-nums;
+}
+
+@include mixins.mobile {
+    .elpis-stat-value {
+        font-size: 2rem;
+    }
+
+    .elpis-stat-label {
+        font-size: 0.8rem;
+    }
+}

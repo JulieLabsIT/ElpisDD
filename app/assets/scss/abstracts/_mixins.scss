@@ -1,0 +1,8 @@
+@use 'variables';
+
+// Chaque composant fournit ses ajustements avec @include mixins.mobile { … }.
+@mixin mobile {
+    @media (max-width: variables.$elpis-mobile) {
+        @content;
+    }
+}

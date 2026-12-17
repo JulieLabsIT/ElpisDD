@@ -1,0 +1,7 @@
+/* Équipes */
+
+// Séparer les équipes sans doubler la bordure au bas du panneau.
+.elpis-team:not(:last-child) {
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--elpis-panel-border);
+}

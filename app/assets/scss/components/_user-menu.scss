@@ -1,0 +1,91 @@
+/* ==================================================
+   Espace utilisateur
+   ================================================== */
+
+.elpis-user-toggle {
+    cursor: pointer;
+    color: #eadff4;
+    transition:
+        border-color 0.2s ease,
+        background-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+/* Survol, focus et ouverture du menu */
+
+// Bootstrap ajoute .show pendant l’ouverture du menu, même lorsque le pointeur quitte le bouton.
+.elpis-user-toggle:hover,
+.elpis-user-toggle:focus-visible,
+.elpis-user-toggle.show {
+    border-color: #d6b36c;
+    background-color: #35203e;
+    box-shadow: 0 0 0 1px rgba(214, 179, 108, 0.2);
+}
+
+/* Avatar du joueur */
+
+.elpis-user-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+
+    border-radius: 50%;
+    background-color: #725881;
+    color: #ead8f1;
+
+    font-size: 24px;
+}
+
+/* Identité du joueur */
+
+.elpis-user-name {
+    color: #f0cf88;
+    font-weight: 700;
+}
+
+.elpis-user-subtitle {
+    color: #c7b2d1;
+    font-size: 0.75rem;
+}
+
+/* Chevron */
+
+.elpis-user-chevron {
+    color: #e5c68e;
+    transition: transform 0.2s ease;
+}
+
+.elpis-user-toggle.show .elpis-user-chevron {
+    transform: rotate(180deg);
+}
+
+/* ==================================================
+   Menu déroulant utilisateur
+   ================================================== */
+
+.elpis-user-menu {
+    --bs-dropdown-bg: #28142f;
+    --bs-dropdown-border-color: #806044;
+    --bs-dropdown-color: #eadff4;
+    --bs-dropdown-link-color: #eadff4;
+    --bs-dropdown-link-hover-color: #f0cf88;
+    --bs-dropdown-link-hover-bg: #3a2545;
+    --bs-dropdown-link-active-bg: #493052;
+    --bs-dropdown-link-active-color: #f0cf88;
+    --bs-dropdown-divider-bg: #503657;
+
+    min-width: 100%;
+    border-radius: 0.75rem;
+    padding: 0.5rem;
+
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.elpis-user-menu .dropdown-item {
+    padding: 0.65rem 0.75rem;
+    border-radius: 0.4rem;
+}

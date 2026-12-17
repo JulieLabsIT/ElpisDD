@@ -1,6 +1,7 @@
-<div class="elpisdd-session">
+{# La propriété confirmee détermine le texte du statut et sa couleur pour que le statut reste lisible sans couleur. #}
+<div class="elpis-session">
 
-    <div class="elpisdd-session-date">
+    <div class="elpis-session-date">
 
         <strong>{{ session.date }}</strong>
         <small>{{ session.heure }}</small>
@@ -13,14 +14,14 @@
             {{ session.titre }}
         </strong>
 
-        <div class="elpisdd-muted small">
+        <div class="elpis-muted small">
             {{ session.description }}
         </div>
 
         <small
             class="{{ session.confirmee
-            ? 'elpisdd-confirmed'
-            : 'elpisdd-gold' }}"
+            ? 'elpis-confirmed'
+            : 'elpis-gold' }}"
         >
 
             {{ session.confirmee

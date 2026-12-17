@@ -1,0 +1,14 @@
+/* Couleurs utilitaires */
+
+// La couleur dépend de la palette héritée du conteneur, notamment sur le tableau de bord.
+.elpis-muted {
+    color: var(--elpis-muted);
+}
+
+.elpis-gold {
+    color: var(--elpis-gold);
+}
+
+.elpis-confirmed {
+    color: #83c9a1;
+}

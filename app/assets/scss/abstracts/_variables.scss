@@ -1,0 +1,31 @@
+// Sass résout les seuils à la compilation. Les propriétés --elpis-* restent modifiables par thème dans le navigateur.
+$elpis-mobile: 576px;
+$elpis-tablette: 767.98px;
+
+/**
+ * Palette de base
+ */
+[data-bs-theme="dark"] {
+    --elpis-bg: #1e0c23;
+    --elpis-surface: rgba(41, 21, 47, 0.82);
+    --elpis-surface-secondary: rgba(53, 32, 61, 0.88);
+    --elpis-border: rgba(166, 107, 196, 0.35);
+    --elpis-accent: #d9b3ff;
+    --elpis-text: #f7f1fb;
+    --elpis-text-secondary: #d7c6e4;
+
+    --bs-body-bg: var(--elpis-bg);
+    --bs-body-color: var(--elpis-text);
+    --bs-border-color: var(--elpis-border);
+    --bs-secondary-color: var(--elpis-text-secondary);
+    --bs-card-bg: var(--elpis-surface);
+    --bs-tertiary-bg: var(--elpis-surface-secondary);
+}
+
+:root {
+    --elpis-gold: #e5c992;
+    --elpis-muted: #bca9ca;
+    --elpis-panel-bg: rgba(36, 16, 45, 0.85);
+    --elpis-panel-border: rgba(180, 130, 210, 0.20);
+    --elpis-purple: #ac87d4;
+}
