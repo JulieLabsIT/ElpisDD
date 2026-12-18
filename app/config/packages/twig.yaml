@@ -1,3 +1,9 @@
+# ElpisDD — twig.yaml
+# Configure la détection des gabarits Twig et les options de test.
+# Révision du 2026-12-18 · Date de publication à définir.
+# Copyright © 2026 Julie Brindejont. Tous droits réservés.
+# Licence propriétaire. Voir LICENSE à la racine du dépôt.
+
 twig:
     file_name_pattern: '*.twig'
 

@@ -1,17 +1,43 @@
+{#
+    ElpisDD — _navbar.html.twig
+    Affiche les entrées de navigation et le menu du joueur.
+    Révision du 2026-12-18 · Date de publication à définir.
+    Copyright © 2026 Julie Brindejont. Tous droits réservés.
+    Licence propriétaire. Voir LICENSE à la racine du dépôt.
+#}
 <nav aria-label="Navigation principale">
 
-    <div class="row g-3">
+    <div class="row g-3 mb-4">
 
-        <div class="col-12 col-md-6 col-lg-4">
-            <div class="card p-3">Participants</div>
+        <div class="col-12 col-lg-3">
+            <div class="card elpis-nav-item p-3 h-100">
+                <div class="d-flex align-items-center gap-3">
+                    <i class="bi bi-person-lines-fill"></i>
+                    <span>Participants</span>
+                </div>
+            </div>
         </div>
 
-        <div class="col-12 col-md-6 col-lg-4">
-            <div class="card p-3">Équipes</div>
+        <div class="col-12 col-lg-3">
+            <div class="card elpis-nav-item p-3 h-100">
+                <div class="d-flex align-items-center gap-3">
+                    <i class="bi bi-people-fill"></i>
+                    <span>Équipes</span>
+                </div>
+            </div>
         </div>
 
-        <div class="col-12 col-md-6 col-lg-4">
-            <div class="card p-3">Sessions</div>
+        <div class="col-12 col-lg-3">
+            <div class="card elpis-nav-item p-3 h-100">
+                <div class="d-flex align-items-center gap-3">
+                    <i class="bi bi-calendar-event"></i>
+                    <span>Sessions</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-lg-3">
+            {% include 'partials/_navbar_login.html.twig' %}
         </div>
 
     </div>

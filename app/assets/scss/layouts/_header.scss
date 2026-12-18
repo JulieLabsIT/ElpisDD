@@ -1,0 +1,237 @@
+// ElpisDD — _header.scss
+// Compose la bannière, son voile, son emblème et le titre doré.
+// Révision du 2026-12-18 · Date de publication à définir.
+// Copyright © 2026 Julie Brindejont. Tous droits réservés.
+// Licence propriétaire. Voir LICENSE à la racine du dépôt.
+
+// Importe le mixin mobile pour partager le même seuil entre composants.
+@use '../abstracts/mixins';
+
+// Bannière principale d'ElpisDD
+.elpis-hero {
+    // Fait de la bannière le repère du voile positionné en absolu.
+    position: relative;
+
+    // Étend l’illustration sur toute la largeur du conteneur.
+    width: 100%;
+    // Adapte la hauteur à 9 % de la largeur de fenêtre, entre 100 et 180 px.
+    height: clamp(100px, 9vw, 180px);
+
+    // Masque les débordements pour garder une limite nette sous la bannière.
+    overflow: hidden;
+
+    // Regroupe les propriétés background-* de l’illustration dans un bloc Sass.
+    background: {
+        // Charge le décor depuis le dossier images voisin du CSS compilé.
+        image: url("../images/banner-elpisdd.png");
+        // Centre le cadrage lorsque les proportions de la fenêtre changent.
+        position: center;
+        // Évite de juxtaposer plusieurs exemplaires de la bannière.
+        repeat: no-repeat;
+        // Remplit le bandeau sans déformer le décor en recadrant ses bords.
+        size: cover;
+    }
+
+    // Sépare l’en-tête du reste de la page par un filet doré.
+    border-bottom: 1px solid var(--elpis-gold);
+
+    // Voile de lisibilité
+    &::before {
+        // Crée le pseudo-élément du voile sans ajouter de texte au titre.
+        content: "";
+        // Superpose le voile à l’image sans réserver de place dans le flux.
+        position: absolute;
+        // Étire le voile jusqu’aux quatre bords de la bannière.
+        inset: 0;
+
+        // Assombrit la zone du titre à gauche puis révèle progressivement le décor à droite.
+        background: linear-gradient(
+            to right,
+            rgba(16, 6, 24, 0.75) 0%,
+            rgba(16, 6, 24, 0.40) 40%,
+            rgba(16, 6, 24, 0.05) 100%
+        );
+    }
+
+    // Conteneur principal
+    &-overlay {
+        // Permet au contenu de passer devant le voile grâce au niveau d’empilement.
+        position: relative;
+        // Place le logo et les textes au-dessus du voile sombre.
+        z-index: 1;
+
+        // Donne au groupe toute la largeur disponible pour son alignement.
+        width: 100%;
+        // Reprend la hauteur de la bannière pour centrer son contenu.
+        height: 100%;
+
+        // Active Flexbox pour positionner le bloc de marque.
+        display: flex;
+        // Centre le bloc de marque verticalement dans le bandeau.
+        align-items: center;
+        // Ancre le bloc au début de la ligne, du côté sombre du décor.
+        justify-content: flex-start;
+
+        // Décale la marque des bords avec davantage de recul sur les côtés.
+        padding: 1rem clamp(1rem, 5vw, 6rem);
+    }
+
+    // Identité visuelle de l'application
+    &-brand {
+        // Aligne l’emblème et le bloc de texte sur une seule rangée.
+        display: flex;
+        // Centre l’emblème par rapport à la hauteur cumulée des deux titres.
+        align-items: center;
+
+        // Adapte l’écart entre emblème et texte à la fenêtre entre 0,75 et 2 rem.
+        gap: clamp(0.75rem, 1.5vw, 2rem);
+
+        // Autorise la marque à rétrécir sous la largeur intrinsèque de son contenu.
+        min-width: 0;
+    }
+
+    // Emblème principal
+    &-logo {
+        // Retire l’alignement sur la ligne de base habituel des images en ligne.
+        display: block;
+
+        // Déduit la largeur de la hauteur et des proportions de l’emblème.
+        width: auto;
+        // Dimensionne le logo selon la fenêtre tout en bornant sa hauteur entre 70 et 145 px.
+        height: clamp(70px, 7vw, 145px);
+
+        // Empêche la compression horizontale du logo lorsque le texte est long.
+        flex-shrink: 0;
+
+        // Conserve l’emblème entier et proportionné dans sa boîte.
+        object-fit: contain;
+
+        // Suit la silhouette transparente du logo avec une lueur dorée diffuse.
+        filter: drop-shadow(
+            0 0 10px rgba(230, 190, 110, 0.25)
+        );
+    }
+
+    // Conteneur des titres
+    &-brand-text {
+        // Crée un groupe flexible distinct pour les deux lignes de texte.
+        display: flex;
+        // Empile le sous-titre sous le nom ElpisDD.
+        flex-direction: column;
+        // Centre les deux textes verticalement si le groupe dispose de hauteur libre.
+        justify-content: center;
+
+        // Autorise le bloc de texte à se resserrer à côté de l’emblème.
+        min-width: 0;
+        // Sépare légèrement les deux lignes sans dépendre des marges du navigateur.
+        gap: 0.15rem;
+    }
+
+    // Titre principal
+    &-title {
+        // Retire les marges du h1 pour laisser le conteneur gérer l’espacement.
+        margin: 0;
+
+        // Choisit une police à empattements et deux solutions de repli pour le titre.
+        font-family: Georgia, "Times New Roman", serif;
+        // Ajuste le nom à la largeur de fenêtre entre 2 et 4,5 rem.
+        font-size: clamp(2rem, 3.5vw, 4.5rem);
+        // Accentue le nom de l’application par rapport au sous-titre.
+        font-weight: 700;
+        // Limite la hauteur de ligne à la taille du titre pour rapprocher les deux textes.
+        line-height: 1;
+
+        // Aère légèrement les lettres du titre proportionnellement à leur taille.
+        letter-spacing: 0.02em;
+
+        // Dégradé blanc -> or
+        background: linear-gradient(
+            to bottom,
+            var(--elpis-gold-highlight) 0%,
+            var(--elpis-gold-light) 18%,
+            var(--elpis-gold) 45%,
+            var(--elpis-gold-dark) 72%,
+            var(--elpis-gold-light) 100%
+        );
+
+        // Applique le fond au texte
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+
+        // Léger contour pour détacher le texte du fond
+        -webkit-text-stroke: 1px rgba(70, 38, 12, 0.55);
+
+        // Désactive les ombres susceptibles de ternir le dégradé.
+        text-shadow: none;
+
+        // Ajoute du relief sans altérer la couleur du texte.
+        filter:
+            drop-shadow(0 1px 0 rgba(110, 65, 20, 0.65))
+            drop-shadow(0 3px 3px rgba(0, 0, 0, 0.55));
+    }
+
+    // Sous-titre
+    &-subtitle {
+        // Supprime la marge du paragraphe pour préserver le centrage des deux lignes.
+        margin: 0;
+
+        // Adapte le sous-titre à la fenêtre entre 0,85 et 1,25 rem.
+        font-size: clamp(0.85rem, 1.2vw, 1.25rem);
+
+        // Renforce légèrement l'épaisseur des caractères.
+        font-weight: 500;
+
+        // Espace les lignes si le nom de la compagnie doit se répartir sur deux lignes.
+        line-height: 1.3;
+
+        // Aère légèrement les caractères.
+        letter-spacing: 0.025em;
+
+        // Doré chaud, en harmonie avec le titre principal.
+        color: var(--elpis-gold);
+
+        // Détache le texte de l'arrière-plan.
+        text-shadow:
+            0 1px 2px rgba(0, 0, 0, 0.85),
+            0 0 8px rgba(230, 190, 110, 0.15);
+    }
+}
+
+// Adaptation aux smartphones
+// Applique les ajustements suivants jusqu’au seuil mobile partagé.
+@include mixins.mobile {
+
+    .elpis-hero {
+        // Réserve 120 px en hauteur pour la marque sur les écrans étroits.
+        height: 120px;
+
+        // Décale le cadrage vers la droite pour conserver cette partie du décor sur mobile.
+        background-position: 75% center;
+
+        &-overlay {
+            // Récupère de la place pour la marque en réduisant les marges intérieures.
+            padding: 0.75rem 1rem;
+        }
+
+        &-brand {
+            // Fixe l’écart entre logo et texte à la valeur compacte du bandeau.
+            gap: 0.75rem;
+        }
+
+        &-logo {
+            // Garde le logo à 75 px dans le bandeau mobile de 120 px.
+            height: 75px;
+        }
+
+        &-title {
+            // Stabilise le titre à sa taille minimale sur mobile.
+            font-size: 2rem;
+        }
+
+        &-subtitle {
+            // Réduit le sous-titre sous son minimum habituel pour limiter les retours à la ligne.
+            font-size: 0.75rem;
+        }
+    }
+}

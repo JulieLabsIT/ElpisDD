@@ -1,0 +1,42 @@
+// ElpisDD — _panel.scss
+// Définit le cadre, le fond et les espacements communs aux panneaux.
+// Révision du 2026-12-18 · Date de publication à définir.
+// Copyright © 2026 Julie Brindejont. Tous droits réservés.
+// Licence propriétaire. Voir LICENSE à la racine du dépôt.
+
+// Importe le mixin mobile pour partager le même seuil entre composants.
+@use '../abstracts/mixins';
+
+// Panneaux
+
+// Les variables héritées permettent aux pages de personnaliser tous leurs panneaux en un seul endroit.
+.elpis-panel {
+    // Éloigne le contenu du cadre sur les quatre côtés.
+    padding: 1.25rem;
+    // Accepte une couleur ou un dégradé selon la page qui fournit le fond.
+    background: var(--elpis-panel-bg);
+    // Sépare les panneaux voisins avec la couleur du thème courant.
+    border: 1px solid var(--elpis-panel-border);
+    // Arrondit le cadre commun aux panneaux et aux indicateurs.
+    border-radius: 1rem;
+    // Estompe les détails du décor visibles à travers le panneau.
+    backdrop-filter: blur(8px);
+
+    // Adoucit les changements de bordure et de couleur de fond sur 200 ms.
+    transition:
+        border-color 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.elpis-panel:hover {
+    // Accentue le contour au passage du pointeur pour repérer le panneau survolé.
+    border-color: rgba(180, 130, 210, 0.40);
+}
+
+// Applique les ajustements suivants jusqu’au seuil mobile partagé.
+@include mixins.mobile {
+    .elpis-panel {
+        // Récupère de la largeur pour le contenu sur les écrans étroits.
+        padding: 1rem;
+    }
+}

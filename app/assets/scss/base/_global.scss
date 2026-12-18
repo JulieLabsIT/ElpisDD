@@ -1,0 +1,34 @@
+// ElpisDD — _global.scss
+// Applique le décor de fond et les styles communs aux cartes.
+// Révision du 2026-12-18 · Date de publication à définir.
+// Copyright © 2026 Julie Brindejont. Tous droits réservés.
+// Licence propriétaire. Voir LICENSE à la racine du dépôt.
+
+// Fond global
+// Les chemins des images sont relatifs au CSS publié dans public/assets/css/.
+[data-bs-theme="dark"] body {
+    // Étend le fond sur toute la hauteur de la fenêtre même si la page est courte.
+    min-height: 100vh;
+    // Charge le décor depuis le répertoire voisin de la feuille compilée.
+    background-image: url("../images/background-dark.png");
+    // Garde le centre de l’illustration visible quand les bords sont recadrés.
+    background-position: center;
+    // Évite la répétition du décor en mosaïque.
+    background-repeat: no-repeat;
+    // Couvre la page en conservant les proportions de l’image, quitte à la recadrer.
+    background-size: cover;
+    // Ancre le décor à la fenêtre pendant le défilement du contenu.
+    background-attachment: fixed;
+}
+
+// Cartes
+.card {
+    // Assombrit les cartes Bootstrap tout en laissant deviner le décor.
+    background: rgba(32, 11, 38, 0.72);
+    // Trace un contour clair pour distinguer les cartes de navigation adjacentes.
+    border: 1px solid rgba(214, 168, 255, 0.18);
+    // Floute le décor derrière la carte pour faciliter la lecture de son texte.
+    backdrop-filter: blur(4px);
+    // Adoucit les angles des cartes de navigation.
+    border-radius: 0.9rem;
+}

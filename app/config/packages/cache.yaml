@@ -1,3 +1,9 @@
+# ElpisDD — cache.yaml
+# Configure les espaces de cache de l’application.
+# Révision du 2026-12-18 · Date de publication à définir.
+# Copyright © 2026 Julie Brindejont. Tous droits réservés.
+# Licence propriétaire. Voir LICENSE à la racine du dépôt.
+
 framework:
     cache:
         # Unique name of your app: used to compute stable namespaces for cache keys.

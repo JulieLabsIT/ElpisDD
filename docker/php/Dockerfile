@@ -1,3 +1,9 @@
+# ElpisDD — Dockerfile
+# Prépare l’image PHP-FPM, ses extensions et les outils de développement.
+# Révision du 2026-12-18 · Date de publication à définir.
+# Copyright © 2026 Julie Brindejont. Tous droits réservés.
+# Licence propriétaire. Voir LICENSE à la racine du dépôt.
+
 # Image officielle PHP-FPM basée sur Alpine Linux
 FROM php:8.4-fpm-alpine
 

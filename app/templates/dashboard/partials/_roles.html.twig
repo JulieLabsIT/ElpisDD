@@ -1,15 +1,22 @@
-<article class="elpisdd-panel h-100">
+{#
+    ElpisDD — _roles.html.twig
+    Affiche la disponibilité par rôle et le total des participants polyvalents.
+    Révision du 2026-12-18 · Date de publication à définir.
+    Copyright © 2026 Julie Brindejont. Tous droits réservés.
+    Licence propriétaire. Voir LICENSE à la racine du dépôt.
+#}
+<article class="elpis-panel h-100">
 
-    <h3 class="elpisdd-panel-title mb-2">
+    <h3 class="elpis-panel-title">
+        <i class="bi bi-people-fill" aria-hidden="true"></i>
         Disponibilité par rôle
     </h3>
 
-    <p class="elpisdd-muted small mb-4">
-        {{ totalParticipants }} participants inscrits
-    </p>
+    {% set icones = {Tank: 'shield-fill', Soigneur: 'plus-square-fill', DPS: 'lightning-fill'} %}
 
     {% for role in roles %}
 
+        {# Un joueur peut remplir plusieurs rôles. Chaque proportion se calcule sur le nombre de participants distincts. #}
         {% set pourcentage = totalParticipants > 0
             ? (role.nombre / totalParticipants * 100)|round
             : 0
@@ -19,15 +26,15 @@
 
             <div class="d-flex align-items-center mb-2">
 
-                {% include 'components/_role_badge.html.twig' with {
-                    role: role
-                } only %}
+                <i class="bi bi-{{ icones[role.nom]|default('circle-fill') }} me-2"
+                    style="color: {{ role.couleur }}" aria-hidden="true"></i>
+                <span>{{ role.nom }}</span>
 
                 <strong class="ms-auto">
                     {{ role.nombre }} / {{ totalParticipants }}
                 </strong>
 
-                <span class="elpisdd-muted ms-3">
+                <span class="elpis-muted ms-3">
                     {{ pourcentage }} %
                 </span>
 
@@ -43,29 +50,9 @@
 
     {% endfor %}
 
-    <div class="elpisdd-role-summary mt-4">
-
-        <div class="d-flex align-items-center">
-
-            <div>
-                <strong>Participants polyvalents</strong>
-
-                <div class="elpisdd-muted small">
-                    Disponibles pour les trois rôles
-                </div>
-            </div>
-
-            <strong class="elpisdd-gold fs-3 ms-auto">
-                {{ totalPolyvalents }}
-            </strong>
-
-        </div>
-
+    <div class="elpis-role-summary small">
+        <strong class="elpis-gold">{{ totalPolyvalents }}</strong> participants disponibles pour les trois rôles.
+        <span class="elpis-muted">Chaque participant peut compter dans plusieurs rôles.</span>
     </div>
-
-    <p class="elpisdd-muted small mt-3 mb-0">
-        Un participant peut être comptabilisé
-        dans plusieurs rôles.
-    </p>
 
 </article>

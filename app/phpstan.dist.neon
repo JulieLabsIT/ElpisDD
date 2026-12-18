@@ -1,3 +1,9 @@
+# ElpisDD — phpstan.dist.neon
+# Configure l’analyse statique et son intégration à Symfony.
+# Révision du 2026-12-18 · Date de publication à définir.
+# Copyright © 2026 Julie Brindejont. Tous droits réservés.
+# Licence propriétaire. Voir LICENSE à la racine du dépôt.
+
 includes:
     - vendor/phpstan/phpstan-symfony/extension.neon
     - vendor/phpstan/phpstan-symfony/rules.neon

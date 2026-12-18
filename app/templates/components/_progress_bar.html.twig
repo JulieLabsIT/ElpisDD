@@ -1,5 +1,13 @@
+{#
+    ElpisDD — _progress_bar.html.twig
+    Affiche une progression et expose sa valeur aux technologies d’assistance.
+    Révision du 2026-12-18 · Date de publication à définir.
+    Copyright © 2026 Julie Brindejont. Tous droits réservés.
+    Licence propriétaire. Voir LICENSE à la racine du dépôt.
+#}
+{# Fournir un libellé et un pourcentage entre 0 et 100. La largeur et la valeur accessible utilisent le même nombre. #}
 <div
-    class="progress elpisdd-progress {{ classes|default('') }}"
+    class="progress elpis-progress {{ classes|default('') }}"
     role="progressbar"
     aria-label="{{ libelle }}"
     aria-valuenow="{{ pourcentage }}"

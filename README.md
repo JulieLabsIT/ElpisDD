@@ -4,8 +4,11 @@ Application web communautaire destinée à l'organisation des activités liées 
 
 ![Statut](https://img.shields.io/badge/Statut-En%20développement-orange)
 ![PHP](https://img.shields.io/badge/PHP-777BB4?logo=php&logoColor=white)
+![Symfony 7.4 LTS](https://img.shields.io/badge/Symfony-7.4%20LTS-000000?logo=symfony&logoColor=white)
+![Twig](https://img.shields.io/badge/Twig-8BC34A?logo=twig&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white)
 ![Bootstrap](https://img.shields.io/badge/Bootstrap-7952B3?logo=bootstrap&logoColor=white)
+![SCSS](https://img.shields.io/badge/SCSS-CC6699?logo=sass&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
 ![Licence](https://img.shields.io/badge/Licence-Propriétaire-red)
 
@@ -48,17 +51,17 @@ Elle vise à proposer une interface intuitive, responsive et évolutive, accessi
 |---|---|---|
 | PHP | Développement applicatif | En place |
 | Composer | Gestion des dépendances | En place |
-| PostgreSQL | Persistance des données | En place |
-| Symfony | Framework applicatif | Prévu |
+| PostgreSQL | Serveur de base de données | Disponible, intégration applicative prévue |
+| Symfony 7.4 LTS | Framework applicatif | En place |
 | Doctrine ORM | Couche d'accès aux données | Prévu |
-| Twig | Moteur de templates | Prévu |
+| Twig | Moteur de templates | En place |
 
 ### Frontend
 
 - HTML5
-- CSS3
+- SCSS compilé en CSS avec Dart Sass
 - JavaScript
-- Bootstrap
+- Bootstrap 5.3 et Bootstrap Icons
 - Interface responsive
 
 ### Intégrations externes envisagées
@@ -72,39 +75,81 @@ Elle vise à proposer une interface intuitive, responsive et évolutive, accessi
 - Git
 - Composer
 - Xdebug
+- Node.js 24 et npm via Docker Compose
+- PHP_CodeSniffer, PHPStan niveau 8 et PHPUnit
 
 ## 4. Architecture applicative
 
-L'application s'appuie sur une architecture web monolithique modulaire, permettant de séparer progressivement les différentes responsabilités :
+ElpisDD suit une architecture MVC avec Symfony et Twig.
 
-- Routage et traitement des requêtes HTTP.
-- Présentation et rendu des interfaces.
-- Logique métier.
-- Authentification et gestion des autorisations.
-- Accès et persistance des données.
-- Intégration des services externes.
-
-Cette architecture a pour objectif de faciliter la maintenance, l'évolution et la réutilisation des composants applicatifs.
+| Répertoire | Contenu |
+|---|---|
+| `app/src/Controller/` | Contrôleurs HTTP |
+| `app/templates/` | Gabarits, pages et composants Twig |
+| `app/assets/scss/` | Sources des styles |
+| `app/public/assets/` | CSS compilé, images et bibliothèques publiées |
+| `app/tests/Functional/Controller/` | Tests fonctionnels des pages |
 
 ## 5. État du projet
 
-Le projet est actuellement en phase de développement initial.
+Le tableau de bord (`/`) affiche quatre indicateurs, les disponibilités par rôle, l'expérience des participants, les prochaines sessions et la progression des équipes. La page `/codex` sert d'aperçu graphique indépendant.
 
-L'infrastructure technique et le premier prototype graphique ont été mis en place. Les prochaines étapes concernent la structuration du backend et l'intégration progressive des fonctionnalités métier.
+La refonte est en cours. Les données proviennent du contrôleur et le menu utilisateur est une maquette. La persistance avec Doctrine et la connexion Discord restent à développer.
 
-À ce stade, le tableau de bord utilise principalement des données fictives destinées à la validation de l'interface.
+## 6. Développement local
 
-## 6. Déploiement
+### Prérequis
 
-L'environnement de développement repose actuellement sur la machine virtuelle DockerHost de l'infrastructure LabSpace.
+L'environnement cible est DockerHost sur LabSpace. Depuis la racine du dépôt, disposer de Bash, Git, Docker et du plugin Docker Compose.
 
-Le déploiement est réalisé à l'aide de Docker Compose.
+- Vérifier les réseaux externes avec `docker network inspect proxy labspace`.
+- Configurer `HOST_USERNAME`, `HOST_UID`, `HOST_GROUPNAME` et `HOST_GID` dans le fichier local `.env` à la racine.
+- Vérifier la présence du fichier de mot de passe PostgreSQL référencé dans [compose.yml](compose.yml). Garder les identifiants hors de Git.
+- Pour accéder à l'application via Traefik, le nom `elpisdd.intra.lan` doit pointer vers le proxy.
 
-La procédure complète d'installation, de configuration et de déploiement sera documentée au fur et à mesure de l'avancement du projet.
+### Démarrage
 
-## 7. Roadmap
+Exécuter les commandes dans cet ordre depuis la racine du dépôt.
 
-Les différentes étapes de développement et les objectifs techniques sont disponibles dans le fichier [ROADMAP.md](ROADMAP.md).
+```bash
+docker compose up -d --build php nginx
+bash scripts/prepare.sh
+```
+
+Le [script de préparation](scripts/prepare.sh) installe les dépendances Composer et npm, publie Bootstrap et ses icônes, compile les styles, vide le cache Symfony et vérifie le noyau. Ouvrir ensuite [le tableau de bord](http://elpisdd.intra.lan/).
+
+### Styles et ressources
+
+Modifier les modules dans [app/assets/scss/](app/assets/scss/). Le point d'entrée [elpisdd.scss](app/assets/scss/elpisdd.scss) charge les styles communs avant les pages. Les classes utilisent le préfixe `elpis-` et les propriétés personnalisées `--elpis-`.
+
+Le fichier `app/public/assets/css/elpisdd.css` est généré et versionné. Après une modification SCSS, le recompiler et inclure le résultat dans le même commit.
+
+| Besoin | Commande depuis la racine |
+|---|---|
+| Recompiler les styles | `docker compose run --rm node npm run build:scss` |
+| Surveiller les modifications jusqu'à Ctrl+C | `docker compose run --rm node npm run watch:scss` |
+| Produire un CSS compressé au même emplacement | `docker compose run --rm node npm run build:scss:prod` |
+| Republier Bootstrap, les icônes et le CSS standard | `docker compose run --rm node npm run build` |
+
+### Contrôles qualité
+
+```bash
+docker compose exec php php bin/console lint:twig templates
+docker compose exec php composer quality
+```
+
+La commande `composer quality` enchaîne PHP_CodeSniffer, PHPStan et PHPUnit. Pour lancer uniquement les tests, utiliser `docker compose exec php composer test`.
+
+### Nettoyage facultatif
+
+Le [script de nettoyage](scripts/clean.sh) supprime des fichiers locaux. Conserver les journaux utiles avant de le lancer.
+
+- `bash scripts/clean.sh` supprime le cache Symfony, les journaux et `app/config/reference.php`.
+- `bash scripts/clean.sh --full` supprime en plus les dépendances Composer et npm et les ressources de `app/public/assets/vendor/`. Relancer ensuite `bash scripts/prepare.sh` avec le conteneur PHP démarré.
+
+## 7. Suivi du projet
+
+Consulter la [feuille de route](Roadmap.md) pour les travaux prévus et le [journal des modifications](CHANGELOG.md) pour les évolutions intégrées.
 
 ## 8. Auteur
 

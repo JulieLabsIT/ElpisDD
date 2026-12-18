@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+# ElpisDD — prepare.sh
+# Installe les dépendances, compile les ressources et initialise Symfony.
+# Révision du 2026-12-18 · Date de publication à définir.
+# Copyright © 2026 Julie Brindejont. Tous droits réservés.
+# Licence propriétaire. Voir LICENSE à la racine du dépôt.
 
 set -euo pipefail
 

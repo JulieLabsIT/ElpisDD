@@ -1,15 +1,19 @@
-<article class="elpisdd-panel h-100">
+{#
+    ElpisDD — _stat_card.html.twig
+    Affiche un indicateur avec sa description et son icône facultative.
+    Révision du 2026-12-18 · Date de publication à définir.
+    Copyright © 2026 Julie Brindejont. Tous droits réservés.
+    Licence propriétaire. Voir LICENSE à la racine du dépôt.
+#}
+{# La carte attend un titre, une valeur et une description dans statistique. L’icône est facultative. #}
+<article class="elpis-panel elpis-stat h-100">
+    {% if icone is defined %}
+        <i class="bi bi-{{ icone }}" aria-hidden="true"></i>
+    {% endif %}
 
-    <div class="elpisdd-stat-label">
-        {{ statistique.titre }}
+    <div>
+        <div class="elpis-stat-label">{{ statistique.titre }}</div>
+        <div class="elpis-stat-value">{{ statistique.valeur }}</div>
+        <small class="elpis-muted">{{ statistique.description }}</small>
     </div>
-
-    <div class="elpisdd-stat-value">
-        {{ statistique.valeur }}
-    </div>
-
-    <small class="elpisdd-muted">
-        {{ statistique.description }}
-    </small>
-
 </article>

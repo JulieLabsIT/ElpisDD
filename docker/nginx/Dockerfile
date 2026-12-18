@@ -1,3 +1,9 @@
+# ElpisDD — Dockerfile
+# Prépare l’image du serveur web Nginx.
+# Révision du 2026-12-18 · Date de publication à définir.
+# Copyright © 2026 Julie Brindejont. Tous droits réservés.
+# Licence propriétaire. Voir LICENSE à la racine du dépôt.
+
 # Image officielle Nginx basée sur Alpine Linux
 FROM nginx:stable-alpine
 

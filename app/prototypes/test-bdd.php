@@ -1,5 +1,13 @@
 <?php
 
+/*
+ * ElpisDD — test-bdd.php
+ * Vérifie la connexion à PostgreSQL depuis le prototype PHP.
+ * Révision du 2026-12-18 · Date de publication à définir.
+ * Copyright © 2026 Julie Brindejont. Tous droits réservés.
+ * Licence propriétaire. Voir LICENSE à la racine du dépôt.
+ */
+
 declare(strict_types=1);
 
 header('Content-Type: text/plain; charset=utf-8');

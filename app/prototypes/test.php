@@ -1,5 +1,13 @@
 <?php
 
+/*
+ * ElpisDD — test.php
+ * Présente le prototype PHP du tableau de bord avec des données fictives.
+ * Révision du 2026-12-18 · Date de publication à définir.
+ * Copyright © 2026 Julie Brindejont. Tous droits réservés.
+ * Licence propriétaire. Voir LICENSE à la racine du dépôt.
+ */
+
 // Données fictives pour la conception du tableau de bord.
 
 $statistiques = [

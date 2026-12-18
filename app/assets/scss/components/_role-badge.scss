@@ -1,0 +1,25 @@
+// ElpisDD — _role-badge.scss
+// Présente les repères de rôle et le bilan de polyvalence.
+// Révision du 2026-12-18 · Date de publication à définir.
+// Copyright © 2026 Julie Brindejont. Tous droits réservés.
+// Licence propriétaire. Voir LICENSE à la racine du dépôt.
+
+.elpis-role-summary {
+    // Écarte le résumé des participants polyvalents de son trait supérieur.
+    padding-top: 1rem;
+    // Sépare le bilan des lignes de rôles avec la bordure du panneau.
+    border-top: 1px solid var(--elpis-panel-border);
+}
+
+.elpis-role-indicator {
+    // Permet de dimensionner le repère tout en le gardant sur la ligne du texte.
+    display: inline-block;
+    // Réserve une petite pastille de couleur à côté du nom du rôle.
+    width: 12px;
+    // Égale la largeur pour former un carré.
+    height: 12px;
+    // Empêche Flexbox de comprimer le repère quand le libellé est long.
+    flex-shrink: 0;
+    // Adoucit les angles sans transformer le carré en cercle.
+    border-radius: 3px;
+}

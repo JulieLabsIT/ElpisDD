@@ -1,9 +1,17 @@
+{#
+    ElpisDD — _team_card.html.twig
+    Rapporte l’étage atteint au plafond du donjon de l’équipe.
+    Révision du 2026-12-18 · Date de publication à définir.
+    Copyright © 2026 Julie Brindejont. Tous droits réservés.
+    Licence propriétaire. Voir LICENSE à la racine du dépôt.
+#}
+{# Sans étage maximum positif, afficher une progression nulle pour éviter une division par zéro. #}
 {% set progression = equipe.maximum > 0
     ? (equipe.etage / equipe.maximum * 100)|round
     : 0
 %}
 
-<div class="elpisdd-team mb-3">
+<div class="elpis-team mb-3">
 
     <div class="d-flex justify-content-between gap-2">
 
@@ -11,20 +19,20 @@
             {{ equipe.nom }}
         </strong>
 
-        <span class="elpisdd-gold text-nowrap">
+        <span class="elpis-gold text-nowrap">
             {{ equipe.etage }} / {{ equipe.maximum }}
         </span>
 
     </div>
 
-    <small class="elpisdd-muted">
+    <small class="elpis-muted">
         {{ equipe.donjon }}
     </small>
 
     {% include 'components/_progress_bar.html.twig' with {
         libelle: equipe.nom,
         pourcentage: progression,
-        classes: 'elpisdd-progress-gold mt-2'
+        classes: 'elpis-progress-gold mt-2'
     } only %}
 
 </div>

@@ -1,11 +1,20 @@
-<article class="elpisdd-panel h-100">
+{#
+    ElpisDD — _experiences.html.twig
+    Répartit les participants par niveau d’expérience.
+    Révision du 2026-12-18 · Date de publication à définir.
+    Copyright © 2026 Julie Brindejont. Tous droits réservés.
+    Licence propriétaire. Voir LICENSE à la racine du dépôt.
+#}
+<article class="elpis-panel h-100">
 
-    <h3 class="elpisdd-panel-title">
+    <h3 class="elpis-panel-title">
+        <i class="bi bi-bar-chart-fill" aria-hidden="true"></i>
         Expérience des participants
     </h3>
 
     {% for experience in experiences %}
 
+        {# Chaque part est arrondie séparément. La somme affichée peut donc différer de 100 %. #}
         {% set pourcentage = totalExperiences > 0
             ? (experience.nombre / totalExperiences * 100)|round
             : 0
@@ -34,5 +43,9 @@
         </div>
 
     {% endfor %}
+
+    <div class="elpis-role-summary small">
+        <strong class="elpis-gold">{{ totalExperiences }}</strong> participants au total
+    </div>
 
 </article>

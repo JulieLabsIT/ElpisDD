@@ -1,4 +1,9 @@
 # yaml-language-server: $schema=../vendor/symfony/routing/Loader/schema/routing.schema.json
+# ElpisDD — routes.yaml
+# Importe les routes déclarées dans les contrôleurs.
+# Révision du 2026-12-18 · Date de publication à définir.
+# Copyright © 2026 Julie Brindejont. Tous droits réservés.
+# Licence propriétaire. Voir LICENSE à la racine du dépôt.
 
 # This file is the entry point to configure the routes of your app.
 # Methods with the #[Route] attribute are automatically imported.
