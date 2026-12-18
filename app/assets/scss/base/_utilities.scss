@@ -1,14 +1,22 @@
-/* Couleurs utilitaires */
+// ElpisDD — _utilities.scss
+// Fournit les couleurs des légendes, des valeurs clés et des confirmations.
+// Révision du 2026-12-18 · Date de publication à définir.
+// Copyright © 2026 Julie Brindejont. Tous droits réservés.
+// Licence propriétaire. Voir LICENSE à la racine du dépôt.
 
-// La couleur dépend de la palette héritée du conteneur, notamment sur le tableau de bord.
+// Couleurs utilitaires
+
 .elpis-muted {
+    // Place les légendes au second plan grâce à la nuance atténuée du conteneur.
     color: var(--elpis-muted);
 }
 
 .elpis-gold {
+    // Met en évidence les valeurs clés et les sessions en recrutement.
     color: var(--elpis-gold);
 }
 
 .elpis-confirmed {
-    color: #83c9a1;
+    // Associe le vert au libellé de confirmation de la session.
+    color: var(--elpis-confirmed);
 }

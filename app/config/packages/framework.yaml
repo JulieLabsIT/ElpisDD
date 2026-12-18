@@ -1,3 +1,9 @@
+# ElpisDD — framework.yaml
+# Configure les services du framework et les adaptations de test.
+# Révision du 2026-12-18 · Date de publication à définir.
+# Copyright © 2026 Julie Brindejont. Tous droits réservés.
+# Licence propriétaire. Voir LICENSE à la racine du dépôt.
+
 # see https://symfony.com/doc/current/reference/configuration/framework.html
 framework:
     secret: '%env(APP_SECRET)%'

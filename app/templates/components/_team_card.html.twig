@@ -1,3 +1,10 @@
+{#
+    ElpisDD — _team_card.html.twig
+    Rapporte l’étage atteint au plafond du donjon de l’équipe.
+    Révision du 2026-12-18 · Date de publication à définir.
+    Copyright © 2026 Julie Brindejont. Tous droits réservés.
+    Licence propriétaire. Voir LICENSE à la racine du dépôt.
+#}
 {# Sans étage maximum positif, afficher une progression nulle pour éviter une division par zéro. #}
 {% set progression = equipe.maximum > 0
     ? (equipe.etage / equipe.maximum * 100)|round

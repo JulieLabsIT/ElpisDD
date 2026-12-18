@@ -1,5 +1,7 @@
 # Roadmap — ElpisDD
 
+[Présentation](README.md) · [Journal des modifications](CHANGELOG.md)
+
 ## Phase 1 — Infrastructure technique
 
 - [x] Utilisation de la VM DockerHost sous Debian.
@@ -22,6 +24,7 @@
 - [x] Adaptation des chemins Nginx et FastCGI à la nouvelle organisation.
 - [x] Simplification de la configuration Docker et suppression de la surcharge `compose.dev.yml`.
 - [x] Validation de la stabilité des montages lors des changements de branche.
+- [x] Montage de la configuration Nginx et restriction de l'accès direct au contrôleur frontal Symfony.
 
 ## Phase 2 — Environnement de développement
 
@@ -98,6 +101,8 @@
 - [x] Restriction de la découverte automatique aux tests applicatifs.
 - [x] Validation de la découverte automatique des tests.
 - [x] Création du premier test fonctionnel du tableau de bord.
+- [x] Vérification des indicateurs et des panneaux du tableau de bord.
+- [x] Test fonctionnel de la page d'aperçu `/codex`.
 - [x] Validation de l'exécution des tests en ligne de commande.
 - [x] Validation de l'exécution des tests depuis VS Code.
 - [x] Validation du débogage des tests PHPUnit avec Xdebug.
@@ -133,9 +138,10 @@
 - [x] Consolidation des règles du `.gitignore`.
 - [x] Retrait de `app/config/reference.php` de l'index Git.
 - [x] Validation finale des exclusions et de l'absence de secrets avant publication.
-- [ ] Publication et intégration du chantier d'automatisation sur GitHub.
+- [x] Publication de la branche `feature/environment-automation` sur GitHub.
+- [ ] Intégration du chantier d'automatisation dans `main`.
 - [ ] Mise en place du versionnement sémantique (SemVer).
-- [ ] Mise en place du fichier `CHANGELOG.md`.
+- [x] Mise en place du fichier `CHANGELOG.md`.
 
 ### 2.3. Automatisation et reproductibilité de l'environnement
 
@@ -148,13 +154,15 @@
 - [x] Automatisation de l'installation des dépendances Composer.
 - [x] Automatisation de l'installation des dépendances npm.
 - [x] Automatisation de la publication des ressources Bootstrap et Bootstrap Icons.
+- [x] Intégration de Dart Sass à la compilation npm et au script de préparation.
+- [x] Ajout des commandes de surveillance et de compilation compressée du SCSS.
 - [x] Automatisation de la reconstruction du cache Symfony.
 - [x] Validation de l'exécution complète du script `prepare.sh`.
 - [ ] Validation complète du script `clean.sh`, y compris le mode `--full`.
 - [ ] Validation du cycle nettoyage puis préparation de l'application.
 - [ ] Validation de la préparation après un changement de branche ou un `git pull`.
 - [ ] Validation d'une installation depuis un dépôt fraîchement cloné.
-- [ ] Documentation des scripts et des prérequis dans le README.
+- [x] Documentation des scripts et des prérequis dans le README.
 - [ ] Création ou actualisation du modèle `.env.example` pour Docker Compose.
 
 ## Phase 3 — Conception applicative
@@ -208,6 +216,8 @@
 - [x] Conception des indicateurs de progression des équipes.
 - [x] Conception de l'affichage des prochaines sessions.
 - [x] Validation visuelle du premier prototype.
+- [x] Refonte de la bannière, des cartes et des panneaux du tableau de bord.
+- [x] Création d'une maquette du menu utilisateur.
 - [ ] Définition des conventions graphiques.
 - [ ] Validation complète de l'affichage sur ordinateur.
 - [ ] Validation complète de l'affichage sur tablette.
@@ -262,6 +272,8 @@
 - [x] Création du layout principal `base.html.twig`.
 - [x] Mise en place de l'héritage des templates Twig.
 - [x] Intégration des feuilles de style CSS.
+- [x] Organisation des modules SCSS par responsabilité dans `app/assets/scss/`.
+- [x] Harmonisation des classes `elpis-` et des propriétés CSS `--elpis-*`.
 - [x] Intégration des ressources JavaScript.
 - [x] Intégration des ressources graphiques.
 - [x] Création du composant de bannière.
@@ -278,7 +290,7 @@
 - [ ] Création des pages d'erreur personnalisées.
 - [x] Mise en place d'un mécanisme de publication des dépendances frontend.
 - [x] Génération des ressources tierces dans `public/assets/vendor/` via `npm run build`.
-- [x] Exclusion des ressources frontend générées du versionnement.
+- [x] Exclusion des ressources tierces générées dans `app/public/assets/vendor/` du versionnement.
 - [ ] Validation de l'accessibilité des interfaces.
 
 ### 4.3. Migration du tableau de bord
@@ -287,6 +299,7 @@
 - [x] Transfert des données fictives dans le contrôleur.
 - [x] Séparation des données et de leur présentation.
 - [x] Création du template `dashboard/index.html.twig`.
+- [x] Création d'une page d'aperçu graphique indépendante sur `/codex`.
 - [x] Modularisation des indicateurs statistiques.
 - [x] Modularisation du panneau de disponibilité par rôle.
 - [x] Modularisation du panneau d'expérience des participants.
@@ -419,11 +432,11 @@ Périmètre prévisionnel à affiner après la validation du cahier des charges.
 
 ### 6.1. Qualité du code
 
-- [ ] Validation des conventions PSR-12.
-- [ ] Analyse statique du code avec PHPStan.
+- [x] Validation des conventions PSR-12.
+- [x] Analyse statique du code avec PHPStan.
 - [ ] Mise en place des tests unitaires avec PHPUnit.
 - [ ] Mise en place des tests d'intégration.
-- [ ] Mise en place des tests fonctionnels.
+- [x] Mise en place des tests fonctionnels.
 - [ ] Automatisation des vérifications avec GitHub Actions.
 
 ### 6.2. Validation applicative

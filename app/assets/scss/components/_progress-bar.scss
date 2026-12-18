@@ -1,21 +1,32 @@
-/* Barres de progression */
+// ElpisDD — _progress-bar.scss
+// Distingue les jauges de disponibilité et la progression des équipes.
+// Révision du 2026-12-18 · Date de publication à définir.
+// Copyright © 2026 Julie Brindejont. Tous droits réservés.
+// Licence propriétaire. Voir LICENSE à la racine du dépôt.
+
+// Barres de progression
 
 .elpis-progress {
+    // Garde la jauge assez fine pour empiler plusieurs rôles dans un panneau.
     height: 8px;
+    // Dessine la piste vide pour rendre visible la part restante.
     background-color: rgba(175, 130, 210, 0.15);
+    // Arrondit les extrémités de la piste sur toute sa hauteur.
     border-radius: 10px;
 }
 
-// Le violet sert de couleur par défaut. Le fragment Twig peut fournir la couleur du rôle.
 .elpis-progress .progress-bar {
+    // Utilise le violet sauf si la couleur du rôle est fournie par le template.
     background-color: var(--elpis-purple);
+    // Arrondit aussi le bout du remplissage quand la jauge est partielle.
     border-radius: 10px;
 }
 
 .elpis-progress-gold .progress-bar {
+    // Éclaircit la barre de gauche à droite pour distinguer la progression des équipes.
     background: linear-gradient(
         90deg,
-        #95703b,
-        #e5c992
+        var(--elpis-gold-dark),
+        var(--elpis-gold-light)
     );
 }

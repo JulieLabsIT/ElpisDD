@@ -1,31 +1,129 @@
-// Sass résout les seuils à la compilation. Les propriétés --elpis-* restent modifiables par thème dans le navigateur.
-$elpis-mobile: 576px;
-$elpis-tablette: 767.98px;
+// ElpisDD — _variables.scss
+// Définit les seuils responsive et les palettes d’ElpisDD et de Bootstrap.
+// Révision du 2026-12-18 · Date de publication à définir.
+// Copyright © 2026 Julie Brindejont. Tous droits réservés.
+// Licence propriétaire. Voir LICENSE à la racine du dépôt.
 
 /**
- * Palette de base
+ * Seuils responsive
+ *
+ * Sass résout les seuils à la compilation.
  */
-[data-bs-theme="dark"] {
-    --elpis-bg: #1e0c23;
-    --elpis-surface: rgba(41, 21, 47, 0.82);
-    --elpis-surface-secondary: rgba(53, 32, 61, 0.88);
-    --elpis-border: rgba(166, 107, 196, 0.35);
-    --elpis-accent: #d9b3ff;
-    --elpis-text: #f7f1fb;
-    --elpis-text-secondary: #d7c6e4;
 
-    --bs-body-bg: var(--elpis-bg);
-    --bs-body-color: var(--elpis-text);
-    --bs-border-color: var(--elpis-border);
-    --bs-secondary-color: var(--elpis-text-secondary);
-    --bs-card-bg: var(--elpis-surface);
-    --bs-tertiary-bg: var(--elpis-surface-secondary);
+// Fixe à 576 px inclus le seuil des variantes mobiles du mixin.
+$elpis-mobile: 576px;
+
+// Couvre les largeurs juste inférieures au seuil Bootstrap md de 768 px.
+$elpis-tablette: 767.98px;
+
+
+/**
+ * Variables globales d'ElpisDD
+ *
+ * Ces propriétés restent accessibles indépendamment du thème actif.
+ */
+:root {
+
+    /**
+     * Palette dorée
+     */
+
+    // Or lumineux — Reflets, points de lumière et dégradés.
+    --elpis-gold-highlight: #fffdf7;
+
+    // Or clair — Titres et éléments lumineux.
+    // valeur sur background titre (#f8e7c2)
+    // valeur sur la progresse barre (#95703b)
+    --elpis-gold-light: #f4e2b9;
+
+    // Or principal — Bordures, icônes et accents visuels.
+    //valeur sur le background titre (#f1d49a)
+    --elpis-gold: #e8c58a;
+
+    // Or profond — Dégradés, reliefs et états actifs.
+    //valeur sur le background titre (#d7a85a)
+    // valeur sur la progress bar (#e5c992)
+    --elpis-gold-dark: #d6aa65;
+
+    // Or ombré — Ombres, contours et effets de profondeur.
+    --elpis-gold-shadow: #6e4114;
+
+
+    /**
+     * Palette complémentaire
+     */
+
+    // Atténue les légendes sans modifier la couleur des valeurs principales.
+    --elpis-muted: #bca9ca;
+
+    --elpis-confirmed: #83c9a1;
+
+    // Fournit la couleur de remplissage des jauges sans couleur de rôle.
+    --elpis-purple: #ac87d4;
+
+
+    /**
+     * Surfaces et bordures des panneaux
+     */
+
+    // Pose un fond sombre translucide derrière le contenu des panneaux.
+    --elpis-panel-bg: rgba(36, 16, 45, 0.85);
+
+    // Délimite les panneaux par un trait discret sur le fond illustré.
+    --elpis-panel-border: rgba(180, 130, 210, 0.20);
 }
 
-:root {
-    --elpis-gold: #e5c992;
-    --elpis-muted: #bca9ca;
-    --elpis-panel-bg: rgba(36, 16, 45, 0.85);
-    --elpis-panel-border: rgba(180, 130, 210, 0.20);
-    --elpis-purple: #ac87d4;
+
+/**
+ * Thème sombre
+ */
+[data-bs-theme="dark"] {
+
+    /**
+     * Palette de base
+     */
+
+    // Fournit un fond opaque si l’image de page manque ou tarde à charger.
+    --elpis-bg: #1e0c23;
+
+    // Laisse transparaître le décor sous les surfaces de premier niveau.
+    --elpis-surface: rgba(41, 21, 47, 0.82);
+
+    // Renforce l’opacité des surfaces secondaires.
+    --elpis-surface-secondary: rgba(53, 32, 61, 0.88);
+
+    // Définit un contour violet translucide pour les séparations discrètes.
+    --elpis-border: rgba(166, 107, 196, 0.35);
+
+    // Réserve un mauve clair aux accents du thème sombre.
+    --elpis-accent: #d9b3ff;
+
+    // Donne au texte principal un blanc légèrement teinté de violet.
+    --elpis-text: #f7f1fb;
+
+    // Atténue le texte secondaire pour hiérarchiser les informations.
+    --elpis-text-secondary: #d7c6e4;
+
+
+    /**
+     * Intégration de la palette avec Bootstrap
+     */
+
+    // Applique le fond du thème au corps de page via Bootstrap.
+    --bs-body-bg: var(--elpis-bg);
+
+    // Fait hériter au texte courant la teinte principale du thème.
+    --bs-body-color: var(--elpis-text);
+
+    // Harmonise les bordures utilisant la variable Bootstrap standard.
+    --bs-border-color: var(--elpis-border);
+
+    // Relie les textes secondaires de Bootstrap à la palette locale.
+    --bs-secondary-color: var(--elpis-text-secondary);
+
+    // Propose la surface principale aux cartes.
+    --bs-card-bg: var(--elpis-surface);
+
+    // Donne aux fonds tertiaires de Bootstrap la nuance secondaire.
+    --bs-tertiary-bg: var(--elpis-surface-secondary);
 }

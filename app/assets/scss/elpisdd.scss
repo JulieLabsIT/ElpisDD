@@ -1,11 +1,25 @@
+// ElpisDD — elpisdd.scss
+// Assemble les modules dans l’ordre de priorité de la feuille publique.
+// Révision du 2026-12-18 · Date de publication à définir.
+// Copyright © 2026 Julie Brindejont. Tous droits réservés.
+// Licence propriétaire. Voir LICENSE à la racine du dépôt.
+
 // Point d’entrée de npm run build:scss. Modifier les modules ci-dessous puis régénérer public/assets/css/elpisdd.css.
 // Les styles des pages complètent les composants partagés.
+
+// Publie les couleurs du thème et les correspondances Bootstrap.
 @use 'abstracts/variables';
+
+// Installe le fond de page et les styles de base partagés.
 @use 'base/global';
 @use 'base/typography';
 @use 'base/utilities';
+
+// Habille la bannière et la navigation du gabarit commun.
 @use 'layouts/header';
 @use 'layouts/navbar';
+
+// Charge les composants réutilisables avant leurs variantes de page.
 @use 'components/panel';
 @use 'components/stat-card';
 @use 'components/progress-bar';
@@ -13,5 +27,6 @@
 @use 'components/session-card';
 @use 'components/team-card';
 @use 'components/user-menu';
+
 // Charger les pages en dernier pour conserver la priorité de leurs règles à spécificité égale.
 @use 'pages/dashboard';

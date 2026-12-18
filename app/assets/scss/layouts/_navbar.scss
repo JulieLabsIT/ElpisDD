@@ -1,29 +1,41 @@
-/* ==================================================
-   Navigation principale
-   ================================================== */
+// ElpisDD — _navbar.scss
+// Définit les icônes et les états de survol de la navigation.
+// Révision du 2026-12-18 · Date de publication à définir.
+// Copyright © 2026 Julie Brindejont. Tous droits réservés.
+// Licence propriétaire. Voir LICENSE à la racine du dépôt.
+
+// Navigation principale
 
 // Le menu du joueur possède ses propres états dans components/_user-menu.scss.
 .elpis-nav-item {
+    // Centre le groupe icône et texte sur l’axe vertical de la carte Bootstrap.
     justify-content: center;
+    // Affiche une main au survol des entrées de navigation.
     cursor: pointer;
 
+    // Anime ensemble le cadre, le fond et le halo pendant 200 ms.
     transition:
         border-color 0.2s ease,
         background-color 0.2s ease,
         box-shadow 0.2s ease;
 }
 
-/* Icônes de navigation */
+// Icônes de navigation
 
 .elpis-nav-item i {
+    // Reprend la couleur du chevron pour unifier les icônes de navigation.
     color: #e5c68e;
+    // Détache le pictogramme du texte voisin par sa taille.
     font-size: 1.4rem;
 }
 
-/* Survol des éléments de navigation */
+// Survol des éléments de navigation
 
 .elpis-nav-item:hover {
+    // Repère la carte survolée avec un contour doré.
     border-color: #d6b36c;
+    // Éclaircit le fond prune pour renforcer le changement d’état.
     background-color: #35203e;
+    // Ajoute un liseré extérieur sans déplacer les cartes voisines.
     box-shadow: 0 0 0 1px rgba(214, 179, 108, 0.2);
 }

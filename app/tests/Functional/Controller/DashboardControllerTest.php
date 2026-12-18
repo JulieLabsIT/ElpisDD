@@ -1,5 +1,13 @@
 <?php
 
+/*
+ * ElpisDD — DashboardControllerTest.php
+ * Vérifie la réponse HTTP, les indicateurs et les panneaux de la page d’accueil.
+ * Révision du 2026-12-18 · Date de publication à définir.
+ * Copyright © 2026 Julie Brindejont. Tous droits réservés.
+ * Licence propriétaire. Voir LICENSE à la racine du dépôt.
+ */
+
 declare(strict_types=1);
 
 namespace App\Tests\Functional\Controller;

@@ -1,4 +1,12 @@
 #!/usr/bin/env php
 <?php
 
+/*
+ * ElpisDD — phpunit
+ * Lance PHPUnit depuis les dépendances Composer du projet.
+ * Révision du 2026-12-18 · Date de publication à définir.
+ * Copyright © 2026 Julie Brindejont. Tous droits réservés.
+ * Licence propriétaire. Voir LICENSE à la racine du dépôt.
+ */
+
 require dirname(__DIR__).'/vendor/phpunit/phpunit/phpunit';

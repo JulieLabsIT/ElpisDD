@@ -1,7 +1,14 @@
-/* Équipes */
+// ElpisDD — _team-card.scss
+// Sépare les équipes successives dans le panneau de progression.
+// Révision du 2026-12-18 · Date de publication à définir.
+// Copyright © 2026 Julie Brindejont. Tous droits réservés.
+// Licence propriétaire. Voir LICENSE à la racine du dépôt.
 
-// Séparer les équipes sans doubler la bordure au bas du panneau.
+// Équipes
+
 .elpis-team:not(:last-child) {
+    // Laisse de l’espace entre la jauge de progression et le séparateur.
     padding-bottom: 1rem;
+    // Ferme chaque ligne sauf la dernière pour éviter un double trait en bas du panneau.
     border-bottom: 1px solid var(--elpis-panel-border);
 }

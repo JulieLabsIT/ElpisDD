@@ -1,12 +1,39 @@
-{# La bannière commune porte le titre de niveau 1. Les titres de page commencent au niveau 2. #}
+{#
+    ElpisDD — _header.html.twig
+    Réunit l’emblème, le nom de l’application et celui de la compagnie libre.
+    Révision du 2026-12-18 · Date de publication à définir.
+    Copyright © 2026 Julie Brindejont. Tous droits réservés.
+    Licence propriétaire. Voir LICENSE à la racine du dépôt.
+#}
+{#
+    Bannière commune de l'application.
+    Le titre principal porte le niveau H1.
+    Les titres de page commencent au niveau H2.
+#}
 <header class="elpis-hero">
     <div class="elpis-hero-overlay">
-        <h1 class="mb-0">
+
+        <div class="elpis-hero-brand">
+
+            {# Emblème de l'application #}
             <img
-                src="{{ asset('assets/images/logo-elpisdd.png') }}"
-                alt="Les Gardiens d'Elpis — Donjons Sans Fond"
-                class="elpis-hero-logo img-fluid"
+                src="{{ asset('assets/images/banner-icon.png') }}"
+                alt=""
+                class="elpis-hero-logo"
             >
-        </h1>
+
+            {# Identité textuelle de l'application #}
+            <div class="elpis-hero-brand-text">
+                <h1 class="elpis-hero-title">
+                    ElpisDD
+                </h1>
+
+                <p class="elpis-hero-subtitle">
+                    Les Gardiens d'Elpis — Donjons Sans Fond
+                </p>
+            </div>
+
+        </div>
+
     </div>
 </header>

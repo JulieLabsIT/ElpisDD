@@ -105,3 +105,12 @@ Pour chaque évolution significative :
 Ne pas anticiper les prochaines étapes sans instruction.
 L'utilisateur reste décisionnaire de l'architecture du projet.
 
+# Les templates
+
+## Template twig
+codex aura la possibilité de crée des exemple `twig` dans le dossier `/app/templates/codex/` "autorisé en écriture pour codex"
+Il pourras utilisé le fichier template finale `/app/templates/codex.html.twig` afin d'y inclure différent template que ce soit des Dev ou ceux généré par codex dans  `/app/templates/codex/`
+
+## Template SCSS
+
+Je porpose également un dossier pour codex dans ``

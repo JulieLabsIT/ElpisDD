@@ -1,3 +1,9 @@
+# ElpisDD — compose.yml
+# Assemble les services web et le service Node.js de compilation.
+# Révision du 2026-12-18 · Date de publication à définir.
+# Copyright © 2026 Julie Brindejont. Tous droits réservés.
+# Licence propriétaire. Voir LICENSE à la racine du dépôt.
+
 services:
   nginx:
     build:

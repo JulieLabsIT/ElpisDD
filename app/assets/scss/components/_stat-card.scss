@@ -1,27 +1,43 @@
+// ElpisDD — _stat-card.scss
+// Hiérarchise la valeur et le libellé des indicateurs.
+// Révision du 2026-12-18 · Date de publication à définir.
+// Copyright © 2026 Julie Brindejont. Tous droits réservés.
+// Licence propriétaire. Voir LICENSE à la racine du dépôt.
+
+// Importe le mixin mobile pour partager le même seuil entre composants.
 @use '../abstracts/mixins';
 
-/* Indicateurs principaux */
+// Indicateurs principaux
 
 .elpis-stat-label {
+    // Atténue le libellé pour donner la priorité au nombre.
     color: var(--elpis-muted);
+    // Réduit le libellé afin de laisser de la place à la valeur.
     font-size: 0.9rem;
 }
 
-// Les chiffres tabulaires occupent la même largeur pour faciliter la comparaison des valeurs.
 .elpis-stat-value {
+    // Éclaircit la valeur sur le fond sombre de la carte.
     color: #f3e5ff;
+    // Agrandit le nombre pour permettre la lecture rapide des indicateurs.
     font-size: 2.5rem;
+    // Renforce la valeur par rapport au libellé.
     font-weight: 600;
+    // Réserve de l’espace au-dessus et au-dessous des chiffres.
     line-height: 1.4;
+    // Demande des chiffres de largeur constante lorsque la police le permet.
     font-variant-numeric: tabular-nums;
 }
 
+// Applique les ajustements suivants jusqu’au seuil mobile partagé.
 @include mixins.mobile {
     .elpis-stat-value {
+        // Réduit les valeurs pour tenir dans les cartes mobiles sur deux colonnes.
         font-size: 2rem;
     }
 
     .elpis-stat-label {
+        // Limite la hauteur des libellés longs sur mobile.
         font-size: 0.8rem;
     }
 }

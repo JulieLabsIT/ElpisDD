@@ -1,23 +1,39 @@
+// ElpisDD — _typography.scss
+// Hiérarchise les titres des pages et des panneaux selon la largeur disponible.
+// Révision du 2026-12-18 · Date de publication à définir.
+// Copyright © 2026 Julie Brindejont. Tous droits réservés.
+// Licence propriétaire. Voir LICENSE à la racine du dépôt.
+
+// Importe le mixin mobile pour partager le même seuil entre composants.
 @use '../abstracts/mixins';
 
-/* Titres */
+// Titres
 
 .elpis-title {
+    // Identifie les titres principaux par le doré de la palette active.
     color: var(--elpis-gold);
+    // Donne au titre de page plus de poids visuel qu’aux titres de panneau.
     font-size: 1.65rem;
+    // Renforce légèrement le titre sans utiliser le gras maximal.
     font-weight: 500;
 }
 
 // Le tableau de bord complète ce titre avec un filet doré dans pages/_dashboard.scss.
 .elpis-panel-title {
+    // Rappelle le titre de page à l’échelle de chaque panneau.
     color: var(--elpis-gold);
+    // Distingue le titre du texte courant tout en restant compact.
     font-size: 1.1rem;
+    // Souligne la hiérarchie du titre avec une graisse intermédiaire.
     font-weight: 500;
+    // Sépare le titre de la première ligne de données.
     margin-bottom: 1.5rem;
 }
 
+// Applique les ajustements suivants jusqu’au seuil mobile partagé.
 @include mixins.mobile {
     .elpis-title {
+        // Limite les retours à la ligne du titre sur petit écran.
         font-size: 1.4rem;
     }
 }

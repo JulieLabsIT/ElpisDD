@@ -1,91 +1,131 @@
-/* ==================================================
-   Espace utilisateur
-   ================================================== */
+// ElpisDD — _user-menu.scss
+// Gère les états visuels du profil et de son menu déroulant.
+// Révision du 2026-12-18 · Date de publication à définir.
+// Copyright © 2026 Julie Brindejont. Tous droits réservés.
+// Licence propriétaire. Voir LICENSE à la racine du dépôt.
+
+// Espace utilisateur
 
 .elpis-user-toggle {
+    // Signale que la carte du joueur ouvre un menu.
     cursor: pointer;
+    // Fournit une couleur claire aux éléments qui héritent du bouton.
     color: #eadff4;
+    // Synchronise les transitions du cadre, du fond et du halo à l’ouverture et à la fermeture.
     transition:
         border-color 0.2s ease,
         background-color 0.2s ease,
         box-shadow 0.2s ease;
 }
 
-/* Survol, focus et ouverture du menu */
+// Survol, focus et ouverture du menu
 
 // Bootstrap ajoute .show pendant l’ouverture du menu, même lorsque le pointeur quitte le bouton.
 .elpis-user-toggle:hover,
 .elpis-user-toggle:focus-visible,
 .elpis-user-toggle.show {
+    // Signale le survol, le focus visible et le menu ouvert avec un bord doré.
     border-color: #d6b36c;
+    // Contraste le bouton actif avec les autres cartes de navigation.
     background-color: #35203e;
+    // Étend le contour d’un pixel sans modifier la largeur du bouton.
     box-shadow: 0 0 0 1px rgba(214, 179, 108, 0.2);
 }
 
-/* Avatar du joueur */
+// Avatar du joueur
 
 .elpis-user-avatar {
+    // Crée une zone d’alignement pour le pictogramme du joueur.
     display: flex;
+    // Centre le pictogramme verticalement dans le médaillon.
     align-items: center;
+    // Centre le pictogramme horizontalement dans le médaillon.
     justify-content: center;
 
+    // Réserve 36 px à l’avatar dans la ligne du profil.
     width: 36px;
+    // Égale la largeur pour que le médaillon reste circulaire.
     height: 36px;
+    // Protège la forme de l’avatar lorsque le nom prend de la place.
     flex-shrink: 0;
 
+    // Transforme la boîte carrée en cercle.
     border-radius: 50%;
+    // Détache le médaillon violet du fond du bouton.
     background-color: #725881;
+    // Éclaircit le pictogramme pour le faire ressortir sur le violet.
     color: #ead8f1;
 
+    // Laisse une marge autour de l’icône dans les 36 px du médaillon.
     font-size: 24px;
 }
 
-/* Identité du joueur */
+// Identité du joueur
 
 .elpis-user-name {
+    // Met le nom du joueur en évidence avec un doré clair.
     color: #f0cf88;
+    // Distingue le nom en gras du sous-titre.
     font-weight: 700;
 }
 
 .elpis-user-subtitle {
+    // Atténue le libellé sous le nom du joueur.
     color: #c7b2d1;
+    // Réserve moins de hauteur au libellé secondaire.
     font-size: 0.75rem;
 }
 
-/* Chevron */
+// Chevron
 
 .elpis-user-chevron {
+    // Rattache le chevron aux autres icônes de navigation.
     color: #e5c68e;
+    // Anime la rotation dans les deux sens pendant 200 ms.
     transition: transform 0.2s ease;
 }
 
 .elpis-user-toggle.show .elpis-user-chevron {
+    // Retourne le chevron lorsque Bootstrap ouvre le menu.
     transform: rotate(180deg);
 }
 
-/* ==================================================
-   Menu déroulant utilisateur
-   ================================================== */
+// Menu déroulant utilisateur
 
 .elpis-user-menu {
+    // Donne au menu Bootstrap un fond prune opaque pour masquer la page derrière lui.
     --bs-dropdown-bg: #28142f;
+    // Délimite le menu par un contour bronze.
     --bs-dropdown-border-color: #806044;
+    // Définit la couleur du texte ordinaire du menu.
     --bs-dropdown-color: #eadff4;
+    // Aligne la couleur des liens au repos sur celle du texte.
     --bs-dropdown-link-color: #eadff4;
+    // Fait ressortir en doré le lien survolé ou ciblé au clavier.
     --bs-dropdown-link-hover-color: #f0cf88;
+    // Éclaire toute la ligne ciblée pour montrer la zone de sélection.
     --bs-dropdown-link-hover-bg: #3a2545;
+    // Marque l’entrée active avec un fond plus soutenu que celui du survol.
     --bs-dropdown-link-active-bg: #493052;
+    // Conserve le texte doré lors de l’activation du lien.
     --bs-dropdown-link-active-color: #f0cf88;
+    // Sépare les groupes de commandes par une ligne discrète.
     --bs-dropdown-divider-bg: #503657;
 
+    // Donne au menu au moins la largeur de son bloc de référence.
     min-width: 100%;
+    // Arrondit le contour extérieur du menu déroulant.
     border-radius: 0.75rem;
+    // Écarte les options du bord du menu pour laisser apparaître leur fond actif.
     padding: 0.5rem;
 
+    // Projette une ombre vers le bas pour distinguer le menu du contenu recouvert.
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
 }
 
 .elpis-user-menu .dropdown-item {
+    // Agrandit la zone de sélection autour du libellé de chaque action.
     padding: 0.65rem 0.75rem;
+    // Arrondit le fond des entrées au survol et à la sélection.
     border-radius: 0.4rem;
 }

@@ -1,4 +1,9 @@
 # yaml-language-server: $schema=../vendor/symfony/dependency-injection/Loader/schema/services.schema.json
+# ElpisDD — services.yaml
+# Déclare les services de l’application et les règles d’injection.
+# Révision du 2026-12-18 · Date de publication à définir.
+# Copyright © 2026 Julie Brindejont. Tous droits réservés.
+# Licence propriétaire. Voir LICENSE à la racine du dépôt.
 
 # This file is the entry point to configure your own services.
 # Files in the packages/ subdirectory configure your dependencies.

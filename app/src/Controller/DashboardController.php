@@ -1,5 +1,13 @@
 <?php
 
+/*
+ * ElpisDD — DashboardController.php
+ * Fournit les données de démonstration et affiche le tableau de bord.
+ * Révision du 2026-12-18 · Date de publication à définir.
+ * Copyright © 2026 Julie Brindejont. Tous droits réservés.
+ * Licence propriétaire. Voir LICENSE à la racine du dépôt.
+ */
+
 declare(strict_types=1);
 
 namespace App\Controller;

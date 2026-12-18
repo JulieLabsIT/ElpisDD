@@ -1,55 +1,94 @@
+// ElpisDD — _dashboard.scss
+// Adapte les panneaux, les reflets et les cartes au tableau de bord.
+// Révision du 2026-12-18 · Date de publication à définir.
+// Copyright © 2026 Julie Brindejont. Tous droits réservés.
+// Licence propriétaire. Voir LICENSE à la racine du dépôt.
+
+// Accède aux seuils de largeur du module variables.
 @use '../abstracts/variables';
 
-/* Tableau de bord — panneaux et indicateurs */
+// Tableau de bord — panneaux et indicateurs
 .elpis-dashboard {
+    // Éclaircit localement le doré des chiffres et pictogrammes.
     --elpis-gold: #ffda98;
+    // Renforce la lisibilité des légendes sur les panneaux sombres.
     --elpis-muted: #dbc9e2;
+    // Donne aux contours et séparateurs une nuance rosée commune.
     --elpis-panel-border: rgba(235, 171, 209, 0.38);
+    // Superpose au décor un fond prune presque opaque qui s’assombrit en diagonale.
     --elpis-panel-bg: linear-gradient(125deg, #311d37f5, #180f21f5);
+    // Uniformise la largeur des chiffres pour comparer les effectifs et les horaires.
     font-variant-numeric: tabular-nums;
+    // Autorise la coupure des noms longs qui dépasseraient leur colonne.
     overflow-wrap: anywhere;
 }
 
 .elpis-dashboard .elpis-panel {
+    // Fournit un repère au pseudo-élément qui dessine le reflet du cadre.
     position: relative;
+    // Resserre le contenu et fixe le retrait compensé par les marges du titre.
     padding: 1rem;
+    // Réduit le rayon du cadre pour l’accorder aux angles du bandeau de titre.
     border-radius: 0.75rem;
+    // Soulève visuellement le panneau au-dessus de l’illustration de fond.
     box-shadow: 0 5px 16px #10071940;
 }
 
 // Sans découpe par masque, la bordure du panneau partagé reste visible.
 @supports (mask-composite: exclude) {
-    /* Le masque limite le reflet doré au contour arrondi du panneau. */
+    // Le masque limite le reflet doré au contour arrondi du panneau.
     .elpis-dashboard .elpis-panel:not(.elpis-stat)::before {
+        // Génère le cadre décoratif des panneaux hors cartes statistiques.
         content: "";
+        // Superpose le reflet sans déplacer les données.
         position: absolute;
+        // Étend le reflet d’un pixel pour recouvrir la bordure du panneau.
         inset: -1px;
+        // Crée un écart de 1 px entre les deux surfaces du masque, donc un trait de 1 px.
         padding: 1px;
+        // Reprend les arrondis du panneau pour que le reflet épouse ses coins.
         border-radius: inherit;
+        // Laisse les clics atteindre les éléments situés sous le décor.
         pointer-events: none;
+        // Alterne reflets dorés et zones translucides en diagonale le long du contour.
         background: linear-gradient(115deg, #edbc78, #b5786555 18%, #f7be8099 39%, #ab689644 72%);
+        // Couvre séparément le centre et la surface totale du cadre avec deux masques opaques.
         mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+        // Retire la zone commune aux masques pour ne garder que le pourtour.
         mask-composite: exclude;
     }
 }
 
 .elpis-dashboard .elpis-panel-title {
+    // Ancre le filet décoratif sous le titre du panneau.
     position: relative;
+    // Compense le retrait de 1 rem en haut et sur les côtés puis espace les données en dessous.
     margin: -1rem -1rem 1rem;
+    // Aligne le texte sur les données et réserve de la hauteur au bandeau.
     padding: 0.65rem 1rem;
+    // Réserve le pixel que le filet dégradé viendra recouvrir.
     border-bottom: 1px solid transparent;
+    // Suit les deux angles supérieurs du panneau en gardant la base droite.
     border-radius: 0.75rem 0.75rem 0 0;
+    // Éclaire la gauche du bandeau et laisse réapparaître le fond à droite.
     background: linear-gradient(95deg, #87457545, transparent);
+    // Détache le titre ivoire du fond prune.
     color: #fff1db;
+    // Distingue les titres par une police à empattements en gras avec un interligne de 1,3.
     font: bold 1.2rem/1.3 Georgia, serif;
 }
 
-/* Sous le titre, le filet doré s’estompe vers les deux extrémités. */
+// Sous le titre, le filet doré s’estompe vers les deux extrémités.
 .elpis-dashboard .elpis-panel-title::after {
+    // Génère le filet sans introduire de contenu dans le titre.
     content: "";
+    // Dessine le trait indépendamment de la hauteur du texte.
     position: absolute;
+    // Étire le filet entre les bords et le décale sur la bordure inférieure.
     inset: auto 0 -1px;
+    // Limite le reflet à un trait fin sous le titre.
     height: 1px;
+    // Place le point lumineux vers le premier tiers et atténue les deux extrémités.
     background: linear-gradient(
         90deg,
         #ab638733,
@@ -58,83 +97,115 @@
         #bc737e 57%,
         #9b60873d
     );
+    // Diffuse une lueur chaude sous le trait pour adoucir la séparation.
     box-shadow: 0 1px 3px #f7ab6429;
 }
 
 .elpis-dashboard .elpis-panel-title i {
+    // Sépare le pictogramme du premier mot du titre.
     margin-right: 0.5rem;
+    // Reprend le doré local pour différencier le pictogramme du texte ivoire.
     color: var(--elpis-gold);
 }
 
 .elpis-dashboard .elpis-stat {
+    // Dispose le pictogramme et le groupe de valeurs côte à côte.
     display: flex;
+    // Centre le pictogramme sur l’ensemble des lignes de la carte.
     align-items: center;
+    // Réserve un espace constant entre l’icône et le libellé.
     gap: 1rem;
+    // Distingue les indicateurs des panneaux à contour doré par un cadre mauve.
     border-color: #b677a5;
+    // Ajoute un halo en haut à droite qui laisse apparaître le fond commun à partir de 70 %.
     background: radial-gradient(ellipse at top right, #783e7880, transparent 70%),
         var(--elpis-panel-bg);
 }
 
 .elpis-dashboard .elpis-stat i {
+    // Teinte les pictogrammes en lilas pour les distinguer des valeurs dorées.
     color: #edb7ef;
+    // Donne au symbole une taille comparable à celle du nombre.
     font-size: 2rem;
+    // Fait rayonner une lumière violette autour du glyphe de l’icône.
     text-shadow: 0 0 14px #df75ec66;
 }
 
 .elpis-dashboard .elpis-stat-label {
+    // Éclaircit le libellé pour le distinguer de la description secondaire.
     color: #fff4fc;
 }
 
 .elpis-dashboard .elpis-stat-value {
+    // Attire le regard sur le nombre grâce au doré du tableau de bord.
     color: var(--elpis-gold);
+    // Resserre l’interligne des valeurs en gras pour conserver des cartes compactes.
     font: bold 2rem/1.15 Georgia, serif;
 }
 
 .elpis-dashboard .elpis-progress {
+    // Épaissit la piste des jauges par rapport au style partagé.
     height: 0.65rem;
+    // Dessine un fin contour intérieur sans augmenter la hauteur de la jauge.
     box-shadow: inset 0 0 0 1px #eed1ff26;
 }
 
 .elpis-dashboard .elpis-progress:not(.elpis-progress-gold) .progress-bar {
+    // Éclaire le haut du remplissage sans recouvrir les couleurs des rôles ni modifier les jauges dorées.
     background-image: linear-gradient(#ffffff44, transparent 80%);
 }
 
 .elpis-dashboard .elpis-session,
 .elpis-dashboard .elpis-team {
+    // Écarte les données des bords de chaque fiche de session ou d’équipe.
     padding: 0.75rem;
+    // Teinte légèrement chaque ligne pour la distinguer du panneau parent.
     background: #e6aaff0a;
+    // Délimite chaque fiche avec le même contour que les autres panneaux.
     border: 1px solid var(--elpis-panel-border);
+    // Adoucit les coins des fiches imbriquées dans le panneau.
     border-radius: 0.6rem;
 }
 
 .elpis-dashboard .elpis-session + .elpis-session {
+    // Sépare deux sessions consécutives sans ajouter de marge avant la première.
     margin-top: 1rem;
 }
 
 .elpis-dashboard .elpis-session-date {
+    // Accentue le fond du cartouche pour rendre les dates faciles à parcourir.
     background: #66376680;
+    // Garde des angles plus serrés que ceux de la fiche qui contient la date.
     border-radius: 0.5rem;
 }
 
 // À cette largeur, les indicateurs restent sur deux colonnes et les détails des sessions peuvent passer à la ligne.
 @media (max-width: variables.$elpis-tablette) {
     .elpis-dashboard .elpis-stat {
+        // Quitte la disposition en ligne pour laisser le texte entourer l’icône flottante.
         display: block;
+        // Réduit le retrait intérieur dans les deux colonnes d’indicateurs.
         padding: 0.75rem;
     }
 
     .elpis-dashboard .elpis-stat i {
+        // Place le pictogramme à droite pour libérer la gauche du libellé.
         float: right;
+        // Évite que les lettres touchent l’icône flottante.
         margin-left: 0.25rem;
+        // Réduit l’icône pour préserver la largeur du texte.
         font-size: 1.2rem;
     }
 
     .elpis-dashboard .elpis-session {
+        // Rapproche la date des détails dans les fiches étroites.
         gap: 0.6rem;
+        // Permet aux détails de passer sous la date quand la ligne est trop courte.
         flex-wrap: wrap;
     }
 
     .elpis-dashboard .elpis-session .flex-grow-1 {
+        // Donne au texte une base de 8 rem pour décider du retour à la ligne avant de répartir l’espace libre.
         flex-basis: 8rem;
     }
 }

@@ -1,8 +1,17 @@
+// ElpisDD — _mixins.scss
+// Regroupe les règles réutilisables pour adapter les composants aux écrans mobiles.
+// Révision du 2026-12-18 · Date de publication à définir.
+// Copyright © 2026 Julie Brindejont. Tous droits réservés.
+// Licence propriétaire. Voir LICENSE à la racine du dépôt.
+
+// Accède aux seuils de largeur du module variables.
 @use 'variables';
 
 // Chaque composant fournit ses ajustements avec @include mixins.mobile { … }.
 @mixin mobile {
+    // Inclut également les écrans dont la largeur correspond exactement au seuil.
     @media (max-width: variables.$elpis-mobile) {
+        // Insère ici les règles passées par le composant à @include.
         @content;
     }
 }

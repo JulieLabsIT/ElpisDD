@@ -1,32 +1,52 @@
-/* Sessions */
+// ElpisDD — _session-card.scss
+// Aligne la date, l’heure et les détails de chaque session.
+// Révision du 2026-12-18 · Date de publication à définir.
+// Copyright © 2026 Julie Brindejont. Tous droits réservés.
+// Licence propriétaire. Voir LICENSE à la racine du dépôt.
+
+// Sessions
 
 .elpis-session {
+    // Place la date et les détails de la session côte à côte.
     display: flex;
+    // Centre la date en hauteur face aux lignes de texte.
     align-items: center;
+    // Sépare le bloc de date des informations de session.
     gap: 1rem;
+    // Espace les sessions verticalement en conservant leur alignement latéral.
     padding: 0.75rem 0;
 }
 
 .elpis-session:not(:last-child) {
+    // Trace un séparateur uniquement lorsqu’un autre élément suit la session.
     border-bottom: 1px solid var(--elpis-panel-border);
 }
 
-// Une largeur minimale commune aligne les intitulés des sessions successives.
 .elpis-session-date {
+    // Réserve une colonne de date stable même pour les jours à un chiffre.
     min-width: 75px;
+    // Laisse une marge intérieure autour de la date et de l’heure.
     padding: 0.6rem;
+    // Crée un conteneur flexible pour aligner les deux repères temporels.
     display: flex;
+    // Place l’heure sous la date dans la même colonne.
     flex-direction: column;
+    // Centre horizontalement les deux lignes de longueurs différentes.
     align-items: center;
+    // Répartit l’espace vertical disponible autour des deux lignes.
     justify-content: center;
+    // Teinte le cartouche de date pour le distinguer des détails.
     background: rgba(160, 110, 190, 0.12);
+    // Arrondit les angles du cartouche à l’intérieur de la carte.
     border-radius: 0.6rem;
 }
 
 .elpis-session-date strong {
+    // Souligne le jour en doré pour faciliter le parcours du calendrier.
     color: var(--elpis-gold);
 }
 
 .elpis-session-date small {
+    // Donne à l’heure une teinte secondaire pour la distinguer du jour.
     color: var(--elpis-muted);
 }

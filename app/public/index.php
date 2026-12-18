@@ -1,5 +1,13 @@
 <?php
 
+/*
+ * ElpisDD — index.php
+ * Transmet les requêtes HTTP au noyau via le runtime Symfony.
+ * Révision du 2026-12-18 · Date de publication à définir.
+ * Copyright © 2026 Julie Brindejont. Tous droits réservés.
+ * Licence propriétaire. Voir LICENSE à la racine du dépôt.
+ */
+
 declare(strict_types=1);
 
 use App\Kernel;
