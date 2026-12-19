@@ -1,7 +1,17 @@
 {#
     ElpisDD — codex.html.twig
-    Réserve un point d’assemblage aux aperçus de composants Twig.
-    Révision du 2026-12-18 · Date de publication à définir.
+    Sélectionne la démonstration affichée sur /codex et sa feuille de style dédiée.
+    Révision du 2026-12-19 · Date de publication à définir.
     Copyright © 2026 Julie Brindejont. Tous droits réservés.
     Licence propriétaire. Voir LICENSE à la racine du dépôt.
 #}
+{% extends 'codex/dashboard.html.twig' %}
+
+{% block title %}Aperçu — {{ parent() }}{% endblock %}
+
+{# La compilation de démonstration inclut déjà les styles de l’application. #}
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset('assets/vendor/bootstrap/css/bootstrap.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/vendor/bootstrap-icons/bootstrap-icons.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/elpisdd-sample.css') }}">
+{% endblock %}

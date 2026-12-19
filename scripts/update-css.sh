@@ -18,22 +18,55 @@ run_node() {
         run --rm -T --no-deps node "$@"
 }
 
-# Compilation des ressources SCSS.
+# Options de compilation
+SAMPLE=false
+WATCH=false
 
-case "${1:-}" in
-    --watch|-w)
-        echo "[SCSS] Surveillance des modifications..."
-        run_node npm run watch:scss
-        ;;
+# Analyse des arguments transmis au script
+for arg in "$@"; do
+    case "$arg" in
+        --sample|-s)
+            SAMPLE=true
+            ;;
 
-    "")
-        echo "[SCSS] Compilation des feuilles de style..."
-        run_node npm run build:scss
+        --watch|-w)
+            WATCH=true
+            ;;
+
+        *)
+            echo "Argument inconnu : $arg" >&2
+            echo "Usage: $0 [--sample|-s] [--watch|-w]" >&2
+            exit 1
+            ;;
+    esac
+done
+
+# Détermination de la commande npm à exécuter
+if [[ "$WATCH" == true ]]; then
+    COMMAND="watch:scss"
+else
+    COMMAND="build:scss"
+fi
+
+# Sélection des feuilles de style de démonstration
+if [[ "$SAMPLE" == true ]]; then
+    COMMAND="${COMMAND}:sample"
+    echo "[SCSS] Environnement de démonstration."
+else
+    echo "[SCSS] Environnement applicatif."
+fi
+
+# Exécution de la commande
+if [[ "$WATCH" == true ]]; then
+    echo "[SCSS] Surveillance des modifications..."
+    run_node npm run "$COMMAND"
+else
+    echo "[SCSS] Compilation des feuilles de style..."
+
+    if run_node npm run "$COMMAND"; then
         echo "[SCSS] Compilation terminée avec succès."
-        ;;
-
-    *)
-        echo "Usage: $0 [--watch|-w]" >&2
+    else
+        echo "[SCSS] Échec de la compilation." >&2
         exit 1
-        ;;
-esac
+    fi
+fi

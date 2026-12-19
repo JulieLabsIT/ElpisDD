@@ -1,0 +1,505 @@
+@charset "UTF-8";
+/**
+ * Seuils responsive
+ *
+ * Sass résout les seuils à la compilation.
+ */
+/**
+ * Variables globales d'ElpisDD
+ *
+ * Ces propriétés restent accessibles indépendamment du thème actif.
+ */
+:root {
+  /**
+   * Palette dorée
+   */
+  --elpis-gold-highlight: #fffdf7;
+  --elpis-gold-light: #f4e2b9;
+  --elpis-gold: #e8c58a;
+  --elpis-gold-dark: #d6aa65;
+  --elpis-gold-shadow: #6e4114;
+  /**
+   * Palette complémentaire
+   */
+  --elpis-muted: #bca9ca;
+  --elpis-confirmed: #83c9a1;
+  --elpis-purple: #ac87d4;
+  /**
+   * Surfaces et bordures des panneaux
+   */
+  --elpis-panel-bg: rgba(36, 16, 45, 0.85);
+  --elpis-panel-border: rgba(180, 130, 210, 0.20);
+}
+
+/**
+ * Thème sombre
+ */
+[data-bs-theme=dark] {
+  /**
+   * Palette de base
+   */
+  --elpis-bg: #1e0c23;
+  --elpis-surface: rgba(41, 21, 47, 0.82);
+  --elpis-surface-secondary: rgba(53, 32, 61, 0.88);
+  --elpis-border: rgba(166, 107, 196, 0.35);
+  --elpis-accent: #d9b3ff;
+  --elpis-text: #f7f1fb;
+  --elpis-text-secondary: #d7c6e4;
+  /**
+   * Intégration de la palette avec Bootstrap
+   */
+  --bs-body-bg: var(--elpis-bg);
+  --bs-body-color: var(--elpis-text);
+  --bs-border-color: var(--elpis-border);
+  --bs-secondary-color: var(--elpis-text-secondary);
+  --bs-card-bg: var(--elpis-surface);
+  --bs-tertiary-bg: var(--elpis-surface-secondary);
+}
+
+[data-bs-theme=dark] body {
+  min-height: 100vh;
+  background-image: url("../images/background-dark.png");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+}
+
+.card {
+  background: rgba(32, 11, 38, 0.72);
+  border: 1px solid rgba(214, 168, 255, 0.18);
+  backdrop-filter: blur(4px);
+  border-radius: 0.9rem;
+}
+
+.elpis-title {
+  color: var(--elpis-gold);
+  font-size: 1.65rem;
+  font-weight: 500;
+}
+
+.elpis-panel-title {
+  color: var(--elpis-gold);
+  font-size: 1.1rem;
+  font-weight: 500;
+  margin-bottom: 1.5rem;
+}
+
+@media (max-width: 576px) {
+  .elpis-title {
+    font-size: 1.4rem;
+  }
+}
+.elpis-muted {
+  color: var(--elpis-muted);
+}
+
+.elpis-gold {
+  color: var(--elpis-gold);
+}
+
+.elpis-confirmed {
+  color: var(--elpis-confirmed);
+}
+
+.elpis-hero {
+  position: relative;
+  width: 100%;
+  height: clamp(100px, 9vw, 180px);
+  overflow: hidden;
+  background-image: url("../images/banner-elpisdd.png");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  border-bottom: 1px solid var(--elpis-gold);
+}
+.elpis-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, rgba(16, 6, 24, 0.75) 0%, rgba(16, 6, 24, 0.4) 40%, rgba(16, 6, 24, 0.05) 100%);
+}
+.elpis-hero-overlay {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 1rem clamp(1rem, 5vw, 6rem);
+}
+.elpis-hero-brand {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.75rem, 1.5vw, 2rem);
+  min-width: 0;
+}
+.elpis-hero-logo {
+  display: block;
+  width: auto;
+  height: clamp(70px, 7vw, 145px);
+  flex-shrink: 0;
+  object-fit: contain;
+  filter: drop-shadow(0 0 10px rgba(230, 190, 110, 0.25));
+}
+.elpis-hero-brand-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  gap: 0.15rem;
+}
+.elpis-hero-title {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2rem, 3.5vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  background: linear-gradient(to bottom, var(--elpis-gold-highlight) 0%, var(--elpis-gold-light) 18%, var(--elpis-gold) 45%, var(--elpis-gold-dark) 72%, var(--elpis-gold-light) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(70, 38, 12, 0.55);
+  text-shadow: none;
+  filter: drop-shadow(0 1px 0 rgba(110, 65, 20, 0.65)) drop-shadow(0 3px 3px rgba(0, 0, 0, 0.55));
+}
+.elpis-hero-subtitle {
+  margin: 0;
+  font-size: clamp(0.85rem, 1.2vw, 1.25rem);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.025em;
+  color: var(--elpis-gold);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85), 0 0 8px rgba(230, 190, 110, 0.15);
+}
+
+@media (max-width: 576px) {
+  .elpis-hero {
+    height: 120px;
+    background-position: 75% center;
+  }
+  .elpis-hero-overlay {
+    padding: 0.75rem 1rem;
+  }
+  .elpis-hero-brand {
+    gap: 0.75rem;
+  }
+  .elpis-hero-logo {
+    height: 75px;
+  }
+  .elpis-hero-title {
+    font-size: 2rem;
+  }
+  .elpis-hero-subtitle {
+    font-size: 0.75rem;
+  }
+}
+.elpis-nav-item {
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.elpis-nav-item i {
+  color: #e5c68e;
+  font-size: 1.4rem;
+}
+
+.elpis-nav-item:hover {
+  border-color: #d6b36c;
+  background-color: #35203e;
+  box-shadow: 0 0 0 1px rgba(214, 179, 108, 0.2);
+}
+
+.elpis-panel {
+  padding: 1.25rem;
+  background: var(--elpis-panel-bg);
+  border: 1px solid var(--elpis-panel-border);
+  border-radius: 1rem;
+  backdrop-filter: blur(8px);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.elpis-panel:hover {
+  border-color: rgba(180, 130, 210, 0.4);
+}
+
+@media (max-width: 576px) {
+  .elpis-panel {
+    padding: 1rem;
+  }
+}
+.elpis-stat-label {
+  color: var(--elpis-muted);
+  font-size: 0.9rem;
+}
+
+.elpis-stat-value {
+  color: #f3e5ff;
+  font-size: 2.5rem;
+  font-weight: 600;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 576px) {
+  .elpis-stat-value {
+    font-size: 2rem;
+  }
+  .elpis-stat-label {
+    font-size: 0.8rem;
+  }
+}
+.elpis-progress {
+  height: 8px;
+  background-color: rgba(175, 130, 210, 0.15);
+  border-radius: 10px;
+}
+
+.elpis-progress .progress-bar {
+  background-color: var(--elpis-purple);
+  border-radius: 10px;
+}
+
+.elpis-progress-gold .progress-bar {
+  background: linear-gradient(90deg, var(--elpis-gold-dark), var(--elpis-gold-light));
+}
+
+.elpis-role-summary {
+  padding-top: 1rem;
+  border-top: 1px solid var(--elpis-panel-border);
+}
+
+.elpis-role-indicator {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+  border-radius: 3px;
+}
+
+.elpis-session {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 0;
+}
+
+.elpis-session:not(:last-child) {
+  border-bottom: 1px solid var(--elpis-panel-border);
+}
+
+.elpis-session-date {
+  min-width: 75px;
+  padding: 0.6rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(160, 110, 190, 0.12);
+  border-radius: 0.6rem;
+}
+
+.elpis-session-date strong {
+  color: var(--elpis-gold);
+}
+
+.elpis-session-date small {
+  color: var(--elpis-muted);
+}
+
+.elpis-team:not(:last-child) {
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--elpis-panel-border);
+}
+
+.elpis-user-toggle {
+  cursor: pointer;
+  color: #eadff4;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.elpis-user-toggle:hover,
+.elpis-user-toggle:focus-visible,
+.elpis-user-toggle.show {
+  border-color: #d6b36c;
+  background-color: #35203e;
+  box-shadow: 0 0 0 1px rgba(214, 179, 108, 0.2);
+}
+
+.elpis-user-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background-color: #725881;
+  color: #ead8f1;
+  font-size: 24px;
+}
+
+.elpis-user-name {
+  color: #f0cf88;
+  font-weight: 700;
+}
+
+.elpis-user-subtitle {
+  color: #c7b2d1;
+  font-size: 0.75rem;
+}
+
+.elpis-user-chevron {
+  color: #e5c68e;
+  transition: transform 0.2s ease;
+}
+
+.elpis-user-toggle.show .elpis-user-chevron {
+  transform: rotate(180deg);
+}
+
+.elpis-user-menu {
+  --bs-dropdown-bg: #28142f;
+  --bs-dropdown-border-color: #806044;
+  --bs-dropdown-color: #eadff4;
+  --bs-dropdown-link-color: #eadff4;
+  --bs-dropdown-link-hover-color: #f0cf88;
+  --bs-dropdown-link-hover-bg: #3a2545;
+  --bs-dropdown-link-active-bg: #493052;
+  --bs-dropdown-link-active-color: #f0cf88;
+  --bs-dropdown-divider-bg: #503657;
+  min-width: 100%;
+  border-radius: 0.75rem;
+  padding: 0.5rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.elpis-user-menu .dropdown-item {
+  padding: 0.65rem 0.75rem;
+  border-radius: 0.4rem;
+}
+
+.elpis-dashboard {
+  --elpis-gold: #ffda98;
+  --elpis-muted: #dbc9e2;
+  --elpis-panel-border: rgba(235, 171, 209, 0.38);
+  --elpis-panel-bg: linear-gradient(125deg, #311d37f5, #180f21f5);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.elpis-dashboard .elpis-panel {
+  position: relative;
+  padding: 1rem;
+  border-radius: 0.75rem;
+  box-shadow: 0 5px 16px rgba(16, 7, 25, 0.2509803922);
+}
+
+@supports (mask-composite: exclude) {
+  .elpis-dashboard .elpis-panel:not(.elpis-stat)::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    padding: 1px;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(115deg, #edbc78, rgba(181, 120, 101, 0.3333333333) 18%, rgba(247, 190, 128, 0.6) 39%, rgba(171, 104, 150, 0.2666666667) 72%);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+  }
+}
+.elpis-dashboard .elpis-panel-title {
+  position: relative;
+  margin: -1rem -1rem 1rem;
+  padding: 0.65rem 1rem;
+  border-bottom: 1px solid transparent;
+  border-radius: 0.75rem 0.75rem 0 0;
+  background: linear-gradient(95deg, rgba(135, 69, 117, 0.2705882353), transparent);
+  color: #fff1db;
+  font: bold 1.2rem/1.3 Georgia, serif;
+}
+
+.elpis-dashboard .elpis-panel-title::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(171, 99, 135, 0.2), #da946b 19%, #ffce8b 34%, #bc737e 57%, rgba(155, 96, 135, 0.2392156863));
+  box-shadow: 0 1px 3px rgba(247, 171, 100, 0.1607843137);
+}
+
+.elpis-dashboard .elpis-panel-title i {
+  margin-right: 0.5rem;
+  color: var(--elpis-gold);
+}
+
+.elpis-dashboard .elpis-stat {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  border-color: #b677a5;
+  background: radial-gradient(ellipse at top right, rgba(120, 62, 120, 0.5019607843), transparent 70%), var(--elpis-panel-bg);
+}
+
+.elpis-dashboard .elpis-stat i {
+  color: #edb7ef;
+  font-size: 2rem;
+  text-shadow: 0 0 14px rgba(223, 117, 236, 0.4);
+}
+
+.elpis-dashboard .elpis-stat-label {
+  color: #fff4fc;
+}
+
+.elpis-dashboard .elpis-stat-value {
+  color: var(--elpis-gold);
+  font: bold 2rem/1.15 Georgia, serif;
+}
+
+.elpis-dashboard .elpis-progress {
+  height: 0.65rem;
+  box-shadow: inset 0 0 0 1px rgba(238, 209, 255, 0.1490196078);
+}
+
+.elpis-dashboard .elpis-progress:not(.elpis-progress-gold) .progress-bar {
+  background-image: linear-gradient(rgba(255, 255, 255, 0.2666666667), transparent 80%);
+}
+
+.elpis-dashboard .elpis-session,
+.elpis-dashboard .elpis-team {
+  padding: 0.75rem;
+  background: rgba(230, 170, 255, 0.0392156863);
+  border: 1px solid var(--elpis-panel-border);
+  border-radius: 0.6rem;
+}
+
+.elpis-dashboard .elpis-session + .elpis-session {
+  margin-top: 1rem;
+}
+
+.elpis-dashboard .elpis-session-date {
+  background: rgba(102, 55, 102, 0.5019607843);
+  border-radius: 0.5rem;
+}
+
+@media (max-width: 767.98px) {
+  .elpis-dashboard .elpis-stat {
+    display: block;
+    padding: 0.75rem;
+  }
+  .elpis-dashboard .elpis-stat i {
+    float: right;
+    margin-left: 0.25rem;
+    font-size: 1.2rem;
+  }
+  .elpis-dashboard .elpis-session {
+    gap: 0.6rem;
+    flex-wrap: wrap;
+  }
+  .elpis-dashboard .elpis-session .flex-grow-1 {
+    flex-basis: 8rem;
+  }
+}

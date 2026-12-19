@@ -92,7 +92,7 @@ ElpisDD suit une architecture MVC avec Symfony et Twig.
 
 ## 5. État du projet
 
-Le tableau de bord (`/`) affiche quatre indicateurs, les disponibilités par rôle, l'expérience des participants, les prochaines sessions et la progression des équipes. La page `/codex` sert d'aperçu graphique indépendant.
+Le tableau de bord (`/`) affiche quatre indicateurs, les disponibilités par rôle, l'expérience des participants, les prochaines sessions et la progression des équipes. La page `/codex` reprend le gabarit du tableau de bord avec ses propres données de démonstration et une feuille de style dédiée.
 
 La refonte est en cours. Les données proviennent du contrôleur et le menu utilisateur est une maquette. La persistance avec Doctrine et la connexion Discord restent à développer.
 
@@ -122,14 +122,28 @@ Le [script de préparation](scripts/prepare.sh) installe les dépendances Compos
 
 Modifier les modules dans [app/assets/scss/](app/assets/scss/). Le point d'entrée [elpisdd.scss](app/assets/scss/elpisdd.scss) charge les styles communs avant les pages. Les classes utilisent le préfixe `elpis-` et les propriétés personnalisées `--elpis-`.
 
-Le fichier `app/public/assets/css/elpisdd.css` est généré et versionné. Après une modification SCSS, le recompiler et inclure le résultat dans le même commit.
+Le fichier `app/public/assets/css/elpisdd.css` est généré et versionné. Après une modification des styles applicatifs, le recompiler et inclure le résultat dans le même commit.
 
 | Besoin | Commande depuis la racine |
 |---|---|
-| Recompiler les styles | `docker compose run --rm node npm run build:scss` |
-| Surveiller les modifications jusqu'à Ctrl+C | `docker compose run --rm node npm run watch:scss` |
+| Recompiler les styles | `bash scripts/update-css.sh` |
+| Surveiller les modifications jusqu'à Ctrl+C | `bash scripts/update-css.sh --watch` |
 | Produire un CSS compressé au même emplacement | `docker compose run --rm node npm run build:scss:prod` |
 | Republier Bootstrap, les icônes et le CSS standard | `docker compose run --rm node npm run build` |
+
+### Prévisualisation sur /codex
+
+Pour comparer une proposition au tableau de bord, ouvrir [l’aperçu](http://elpisdd.intra.lan/codex) et [l’accueil](http://elpisdd.intra.lan/) dans deux onglets. Le point d’entrée [codex.html.twig](app/templates/codex.html.twig) charge les données de démonstration de [codex/dashboard.html.twig](app/templates/codex/dashboard.html.twig).
+
+Ajouter les variantes SCSS dans `app/assets/scss/codex/` et les charger dans [elpisdd-sample.scss](app/assets/scss/codex/elpisdd-sample.scss) après les styles communs. Seul l’aperçu charge le fichier généré `app/public/assets/css/elpisdd-sample.css`.
+
+| Besoin | Commande depuis la racine |
+|---|---|
+| Compiler la feuille de démonstration | `bash scripts/update-css.sh --sample` |
+| La recompiler à chaque modification | `bash scripts/update-css.sh --sample --watch` |
+| Republier aussi Bootstrap et Bootstrap Icons | `docker compose run --rm node npm run build:sample` |
+
+Les options courtes `-s -w` sont équivalentes à `--sample --watch`. Le script de préparation compile la feuille standard. Après une modification des styles communs, recompiler aussi la feuille de démonstration pour comparer les deux pages à jour.
 
 ### Contrôles qualité
 

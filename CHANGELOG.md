@@ -4,7 +4,18 @@ Ce journal regroupe les évolutions du projet par version. Les travaux à venir 
 
 ## Non publié
 
-### 17 décembre 2026 — Refonte du tableau de bord (`54bc2e1`)
+### 19 décembre 2026 — Prévisualisation du tableau de bord
+
+- La page `/codex` reprend le gabarit du tableau de bord avec ses propres données fictives et une feuille CSS dédiée.
+- Ajout des commandes npm `build:sample`, `build:scss:sample` et `watch:scss:sample`. Le script `update-css.sh` accepte désormais `--sample` seul ou avec `--watch`.
+
+### 18 décembre 2026 — Identité visuelle et documentation (`79dae63`, `e75c97d`)
+
+- Nouvelle bannière avec emblème, titre en dégradé doré et mise en page adaptée aux petits écrans.
+- Ajout de `scripts/update-css.sh` pour compiler et surveiller les styles de l’application.
+- Documentation des modules SCSS et ajout d’en-têtes de licence et de révision aux sources.
+
+### 17 décembre 2026 — Refonte du tableau de bord (`7ff80f6`)
 
 - Réorganisation des indicateurs et des panneaux de disponibilité, d'expérience, de sessions et de progression des équipes.
 - Nouvelle bannière, navigation remaniée et maquette du menu utilisateur. Le tableau de bord utilise encore des données de démonstration.
@@ -12,7 +23,7 @@ Ce journal regroupe les évolutions du projet par version. Les travaux à venir 
 - Ajout de la page d'aperçu `/codex` et de son test fonctionnel. Le test du tableau de bord vérifie désormais aussi son contenu.
 - Montage de la configuration Nginx via Docker Compose et restriction de l'accès direct à `index.php`.
 
-### 10 décembre 2026 — Environnement de développement (`fdb48b1`)
+### 10 décembre 2026 — Environnement de développement (`dc0a89f`)
 
 - Ajout des scripts de préparation et de nettoyage ainsi que du service Node.js pour la publication des ressources.
 - Alignement des permissions des conteneurs sur celles de l'hôte et simplification des montages Docker.

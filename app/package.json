@@ -17,10 +17,13 @@
   ],
   "scripts": {
     "build": "npm run build:bootstrap && npm run build:icons && npm run build:scss",
+    "build:sample": "npm run build:bootstrap && npm run build:icons && npm run build:scss:sample",
     "build:bootstrap": "mkdir -p public/assets/vendor/bootstrap && cp -r node_modules/bootstrap/dist/* public/assets/vendor/bootstrap/",
     "build:icons": "mkdir -p public/assets/vendor/bootstrap-icons && cp -r node_modules/bootstrap-icons/font/* public/assets/vendor/bootstrap-icons/",
     "build:scss": "sass --no-source-map --style=expanded assets/scss/elpisdd.scss public/assets/css/elpisdd.css",
+    "build:scss:sample": "sass --no-source-map --style=expanded assets/scss/codex/elpisdd-sample.scss public/assets/css/elpisdd-sample.css",
     "watch:scss": "sass --no-source-map --watch assets/scss/elpisdd.scss public/assets/css/elpisdd.css",
+    "watch:scss:sample": "sass --no-source-map --watch assets/scss/codex/elpisdd-sample.scss public/assets/css/elpisdd-sample.css",
     "build:scss:prod": "sass --no-source-map --style=compressed assets/scss/elpisdd.scss public/assets/css/elpisdd.css"
   },
   "dependencies": {

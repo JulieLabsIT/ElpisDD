@@ -139,7 +139,7 @@
 - [x] Retrait de `app/config/reference.php` de l'index Git.
 - [x] Validation finale des exclusions et de l'absence de secrets avant publication.
 - [x] Publication de la branche `feature/environment-automation` sur GitHub.
-- [ ] Intégration du chantier d'automatisation dans `main`.
+- [x] Intégration du chantier d'automatisation dans `main`.
 - [ ] Mise en place du versionnement sémantique (SemVer).
 - [x] Mise en place du fichier `CHANGELOG.md`.
 
@@ -156,6 +156,7 @@
 - [x] Automatisation de la publication des ressources Bootstrap et Bootstrap Icons.
 - [x] Intégration de Dart Sass à la compilation npm et au script de préparation.
 - [x] Ajout des commandes de surveillance et de compilation compressée du SCSS.
+- [x] Compilation et surveillance séparées des styles de démonstration avec `scripts/update-css.sh --sample`.
 - [x] Automatisation de la reconstruction du cache Symfony.
 - [x] Validation de l'exécution complète du script `prepare.sh`.
 - [ ] Validation complète du script `clean.sh`, y compris le mode `--full`.
@@ -299,7 +300,8 @@
 - [x] Transfert des données fictives dans le contrôleur.
 - [x] Séparation des données et de leur présentation.
 - [x] Création du template `dashboard/index.html.twig`.
-- [x] Création d'une page d'aperçu graphique indépendante sur `/codex`.
+- [x] Création de la page d’aperçu `/codex` avec des données fictives et une feuille CSS dédiées.
+- [ ] Intégration au dépôt des scripts de création et de nettoyage du miroir Codex, y compris le contrôleur et son test fonctionnel.
 - [x] Modularisation des indicateurs statistiques.
 - [x] Modularisation du panneau de disponibilité par rôle.
 - [x] Modularisation du panneau d'expérience des participants.
