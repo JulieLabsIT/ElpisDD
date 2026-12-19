@@ -71,3 +71,9 @@ Desktop.ini
 # Fichiers temporaire utilisé par Codex
 # ------------------------------------------------------------
 .codex/
+app/templates/codex/
+app/assets/scss/codex/
+app/public/assets/css/elpisdd-sample.css
+app/templates/codex.html.twig
+app/tests/Functional/Controller/CodexSampleHtmlControllerTest.php
+app/src/Controller/CodexSampleHtmlController.php

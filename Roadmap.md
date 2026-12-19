@@ -301,7 +301,9 @@
 - [x] Séparation des données et de leur présentation.
 - [x] Création du template `dashboard/index.html.twig`.
 - [x] Création de la page d’aperçu `/codex` avec des données fictives et une feuille CSS dédiées.
-- [ ] Intégration au dépôt des scripts de création et de nettoyage du miroir Codex, y compris le contrôleur et son test fonctionnel.
+- [x] Création du miroir Twig et SCSS avec `scripts/build-codex.sh`, y compris le contrôleur et son test fonctionnel.
+- [x] Exclusion des fichiers générés du versionnement et nettoyage du miroir avec `scripts/clean-codex.sh` et son mode `--dry-run`.
+- [x] Validation du cycle création, nettoyage et reconstruction avec PHPUnit et contrôle HTTP de `/codex` (200, 404, 200) et de `/` (200).
 - [x] Modularisation des indicateurs statistiques.
 - [x] Modularisation du panneau de disponibilité par rôle.
 - [x] Modularisation du panneau d'expérience des participants.

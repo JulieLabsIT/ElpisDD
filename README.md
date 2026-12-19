@@ -92,7 +92,7 @@ ElpisDD suit une architecture MVC avec Symfony et Twig.
 
 ## 5. État du projet
 
-Le tableau de bord (`/`) affiche quatre indicateurs, les disponibilités par rôle, l'expérience des participants, les prochaines sessions et la progression des équipes. La page `/codex` reprend le gabarit du tableau de bord avec ses propres données de démonstration et une feuille de style dédiée.
+Le tableau de bord (`/`) affiche quatre indicateurs, les disponibilités par rôle, l'expérience des participants, les prochaines sessions et la progression des équipes. En développement, un miroir local facultatif permet de tester des variantes du tableau de bord sur `/codex`.
 
 La refonte est en cours. Les données proviennent du contrôleur et le menu utilisateur est une maquette. La persistance avec Doctrine et la connexion Discord restent à développer.
 
@@ -133,17 +133,35 @@ Le fichier `app/public/assets/css/elpisdd.css` est généré et versionné. Apr�
 
 ### Prévisualisation sur /codex
 
-Pour comparer une proposition au tableau de bord, ouvrir [l’aperçu](http://elpisdd.intra.lan/codex) et [l’accueil](http://elpisdd.intra.lan/) dans deux onglets. Le point d’entrée [codex.html.twig](app/templates/codex.html.twig) charge les données de démonstration de [codex/dashboard.html.twig](app/templates/codex/dashboard.html.twig).
+Après un clonage, `/codex` répond en HTTP 404 jusqu’à la création du miroir. Pour essayer une variante du tableau de bord, préparer l’application comme indiqué ci-dessus, puis lancer depuis la racine du dépôt sous Linux, avec Bash et Python 3.
 
-Ajouter les variantes SCSS dans `app/assets/scss/codex/` et les charger dans [elpisdd-sample.scss](app/assets/scss/codex/elpisdd-sample.scss) après les styles communs. Seul l’aperçu charge le fichier généré `app/public/assets/css/elpisdd-sample.css`.
+```bash
+bash scripts/build-codex.sh
+```
+
+Ouvrir [l’aperçu](http://elpisdd.intra.lan/codex) et [l’accueil](http://elpisdd.intra.lan/) dans deux onglets. Les deux pages doivent répondre en HTTP 200. Pour créer le miroir et surveiller immédiatement les styles, ajouter `--watch` à la commande de création.
+
+Le [module Python](scripts/codex_environment.py) copie les templates Twig et les modules SCSS, adapte le contrôleur du dashboard et son test, puis compile les styles. Il utilise npm et Sass locaux s’ils sont disponibles, sinon le service Node.js de Docker Compose. Les commandes Symfony utilisent PHP local s’il est disponible, sinon le conteneur actif `elpisdd-php`. La création et le nettoyage actualisent les caches `dev` et `test`.
+
+#### Modifier un aperçu existant
+
+Le miroir correspond à l’état du dashboard au moment de la création. Modifier les vues dans `app/templates/codex/` et les styles dans `app/assets/scss/codex/`. Leurs points d’entrée sont `app/templates/codex.html.twig` et `app/assets/scss/codex/elpisdd-sample.scss`. Les images et les bibliothèques tierces restent partagées.
 
 | Besoin | Commande depuis la racine |
 |---|---|
-| Compiler la feuille de démonstration | `bash scripts/update-css.sh --sample` |
-| La recompiler à chaque modification | `bash scripts/update-css.sh --sample --watch` |
+| Compiler uniquement les styles de l’aperçu | `bash scripts/update-css.sh --sample` |
+| Surveiller les styles jusqu’à Ctrl+C | `bash scripts/update-css.sh --sample --watch` |
 | Republier aussi Bootstrap et Bootstrap Icons | `docker compose run --rm node npm run build:sample` |
+| Afficher les cibles du nettoyage sans les supprimer | `bash scripts/clean-codex.sh --dry-run` |
 
-Les options courtes `-s -w` sont équivalentes à `--sample --watch`. Le script de préparation compile la feuille standard. Après une modification des styles communs, recompiler aussi la feuille de démonstration pour comparer les deux pages à jour.
+Les options courtes `-s -w` de `update-css.sh` sont équivalentes à `--sample --watch`. Une recompilation conserve les modifications locales et utilise les sources du miroir.
+
+#### Reconstruire ou supprimer le miroir
+
+**Les essais sont ignorés par Git.** Sauvegarder les modifications à conserver en dehors des cibles indiquées par `--dry-run`, puis arrêter la surveillance. La commande de création refuse d’écraser un aperçu existant par défaut.
+
+- `bash scripts/build-codex.sh --force` remplace les copies locales à partir des sources actuelles de l’application.
+- `bash scripts/clean-codex.sh` supprime les vues et les styles de démonstration, le contrôleur et son test. La route `/codex` revient en HTTP 404 et l’accueil reste disponible. Relancer `bash scripts/build-codex.sh` pour créer un nouvel aperçu.
 
 ### Contrôles qualité
 

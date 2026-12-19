@@ -4,7 +4,13 @@ Ce journal regroupe les évolutions du projet par version. Les travaux à venir 
 
 ## Non publié
 
-### 19 décembre 2026 — Prévisualisation du tableau de bord
+### 19 décembre 2026 — Gestion du miroir Codex
+
+- `scripts/build-codex.sh` génère un miroir local des vues et des styles du dashboard, avec son propre contrôleur et son test fonctionnel. La reconstruction avec `--force` remplace les essais existants.
+- `scripts/clean-codex.sh --dry-run` liste les cibles du nettoyage. Sans cette option, le script retire le miroir et la route `/codex`.
+- Les fichiers générés sont désormais exclus du versionnement. Après un clonage, lancer le script de création pour accéder à l’aperçu.
+
+### 19 décembre 2026 — Prévisualisation du tableau de bord (`aceb2c9`)
 
 - La page `/codex` reprend le gabarit du tableau de bord avec ses propres données fictives et une feuille CSS dédiée.
 - Ajout des commandes npm `build:sample`, `build:scss:sample` et `watch:scss:sample`. Le script `update-css.sh` accepte désormais `--sample` seul ou avec `--watch`.

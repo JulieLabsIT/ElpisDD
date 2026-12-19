@@ -137,29 +137,32 @@ L'utilisateur reste décisionnaire de l'architecture du projet.
 
 ## Espace de travail pour Codex et ChatGPT
 
-### Prévisualisation graphique
+### Créer ou reprendre un exemple sur `/codex`
 
-La route `/codex` permet de présenter une page complète ou un composant isolé avant son intégration. La route `/` conserve le tableau de bord validé. Pour un exemple demandé, Codex peut écrire dans les emplacements de démonstration ci-dessous et créer les sous-dossiers nécessaires.
+1. Depuis la racine, vérifiez l’état du miroir avec `bash scripts/clean-codex.sh --dry-run`. Cette simulation liste les cibles présentes sans les supprimer. Git ignore les copies locales, donc `git status` ne suffit pas pour repérer les essais en cours.
+2. Si le miroir est absent, lancez `bash scripts/build-codex.sh` avant de créer l’exemple. Utilisez ce script pour générer les vues, le SCSS, le contrôleur et le test à partir du dashboard officiel. Les [prérequis du miroir](README.md#prévisualisation-sur-codex) figurent dans le README.
+3. Si un aperçu existe, examinez les fichiers et poursuivez le travail dans les copies. Si le miroir est incomplet ou doit être actualisé, signalez les essais concernés avant de proposer une reconstruction. N’ajoutez jamais automatiquement `--force` après un refus du script.
+4. Réalisez la proposition dans le miroir. Gardez les modifications hors du dashboard officiel et de `app/assets/scss/elpisdd.scss`. Utilisez des données fictives identifiées comme telles.
+5. Après une modification SCSS, lancez `bash scripts/update-css.sh --sample`. Pour surveiller un miroir existant, utilisez `bash scripts/update-css.sh --sample --watch` ou `-s -w`. Vérifiez le contenu de `/codex` et assurez-vous que `/` conserve le rendu validé.
+
+### Emplacements générés
 
 | Emplacement | Rôle |
 |---|---|
-| `app/templates/codex.html.twig` | Point d’entrée existant rendu par `CodexSampleHtmlController`. Assemblez ici les fragments à présenter. |
-| `app/templates/codex/` | Fragments Twig propres aux exemples. |
-| `app/assets/scss/codex/` | Modules SCSS réservés aux propositions graphiques. |
-| `app/assets/scss/codex/elpisdd-sample.scss` | Point d’entrée des styles de démonstration. |
-| `app/public/assets/css/elpisdd-sample.css` | Feuille compilée à charger uniquement sur `/codex`. |
+| `app/src/Controller/CodexSampleHtmlController.php` | Copie adaptée du contrôleur du dashboard pour la route `/codex`. |
+| `app/templates/codex.html.twig` | Point d’entrée qui hérite de `codex/dashboard/index.html.twig`. |
+| `app/templates/codex/` | Copies des gabarits et fragments Twig. Utilisez les chemins `codex/…` pour les inclusions locales. |
+| `app/assets/scss/codex/` | Copies des modules SCSS. Chargez les variantes locales dans `elpisdd-sample.scss`. |
+| `app/public/assets/css/elpisdd-sample.css` | Résultat de la compilation dédié à `/codex`. Ne le modifiez pas à la main. |
+| `app/tests/Functional/Controller/CodexSampleHtmlControllerTest.php` | Test de l’aperçu, dérivé du test du dashboard. |
 
-Réutilisez les composants et les variables existants sans modifier les sources applicatives pendant la préparation de l’exemple. Organisez les fragments et les styles par `components/`, `layouts/` ou `pages/` selon les besoins. Utilisez des données fictives si nécessaire et identifiez-les comme telles.
+Ne forcez pas l’ajout de ces fichiers à Git. Les trois scripts de gestion dans `scripts/` sont versionnés. Le dossier `.codex/` conserve les références et les échanges indépendamment du miroir.
 
-Gardez les styles de démonstration hors de `app/assets/scss/elpisdd.scss`. Dans `elpisdd-sample.scss`, chargez les variantes après `@use '../elpisdd'` pour qu’elles s’appliquent uniquement à l’aperçu. Recompilez la feuille de démonstration après toute modification des styles qu’elle importe.
+### Reconstruction et nettoyage
 
-| Opération | Commande depuis la racine |
-|---|---|
-| Compiler les styles Codex | `bash scripts/update-css.sh --sample` |
-| Surveiller les styles Codex | `bash scripts/update-css.sh --sample --watch` |
-| Republier Bootstrap, ses icônes et les styles Codex | `docker compose run --rm node npm run build:sample` |
-
-Les options courtes `-s` et `-w` sont cumulables. Le script appelle `build:scss:sample` ou `watch:scss:sample` selon le mode choisi.
+- `bash scripts/build-codex.sh --force` remplace les six cibles par un nouvel instantané du dashboard officiel. `bash scripts/clean-codex.sh` retire ces cibles, y compris la route et son test. Ces opérations effacent les essais locaux. Ne les lancez qu’avec l’autorisation explicite de l’utilisateur.
+- Avant une opération destructive, examinez la simulation et préservez les travaux à conserver. Arrêtez la surveillance du miroir avant sa reconstruction ou son nettoyage.
+- Après un nettoyage demandé, vérifiez que `/codex` répond en HTTP 404, que `/` répond en HTTP 200 et que les tests restants passent. Conservez l’aperçu pour la revue tant que l’utilisateur n’a pas demandé sa suppression.
 
 ### Échanges et validation
 
