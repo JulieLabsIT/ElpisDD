@@ -1,53 +1,48 @@
-@charset "UTF-8";
-/**
- * Seuils responsive
- *
- * Sass résout les seuils à la compilation.
- */
-/**
- * Variables globales d'ElpisDD
- *
- * Ces propriétés restent accessibles indépendamment du thème actif.
- */
 :root {
-  /**
-   * Palette dorée
-   */
   --elpis-gold-highlight: #fffdf7;
   --elpis-gold-light: #f4e2b9;
   --elpis-gold: #e8c58a;
   --elpis-gold-dark: #d6aa65;
   --elpis-gold-shadow: #6e4114;
-  /**
-   * Palette complémentaire
-   */
-  --elpis-muted: #bca9ca;
-  --elpis-confirmed: #83c9a1;
+  --elpis-purple-highlight: #f7f1fb;
+  --elpis-purple-light: #d9b3ff;
   --elpis-purple: #ac87d4;
-  /**
-   * Surfaces et bordures des panneaux
-   */
+  --elpis-purple-dark: #78519e;
+  --elpis-purple-shadow: #43264f;
+  --elpis-plum-highlight: #d78abb;
+  --elpis-plum-light: #925a81;
+  --elpis-plum: #754466;
+  --elpis-plum-dark: #30192f;
+  --elpis-plum-shadow: #1c1022;
+  --elpis-white: #fff;
+  --elpis-black: #000;
+  --elpis-shadow: #100618;
+  --elpis-copper: #da946b;
+  --elpis-rose: #bc737e;
+  --elpis-lilac: #edb7ef;
+  --elpis-plum-active: #482640;
+  --elpis-gold-bright: #ffda98;
+  --elpis-discord: #5865f2;
+  --elpis-black: black;
+  --elpis-muted: #bca9ca;
+  --elpis-role-tank: #648ad8;
+  --elpis-role-healer: #65b68a;
+  --elpis-role-dps: #c45d76;
+  --elpis-confirmed: #83c9a1;
   --elpis-panel-bg: rgba(36, 16, 45, 0.85);
-  --elpis-panel-border: rgba(180, 130, 210, 0.20);
+  --elpis-panel-edge: #b482d2;
+  --elpis-panel-border: color-mix(in srgb, var(--elpis-panel-edge) 20%, transparent);
 }
 
-/**
- * Thème sombre
- */
 [data-bs-theme=dark] {
-  /**
-   * Palette de base
-   */
   --elpis-bg: #1e0c23;
-  --elpis-surface: rgba(41, 21, 47, 0.82);
+  --elpis-surface-solid: #29152f;
+  --elpis-surface: color-mix(in srgb, var(--elpis-surface-solid) 82%, transparent);
   --elpis-surface-secondary: rgba(53, 32, 61, 0.88);
   --elpis-border: rgba(166, 107, 196, 0.35);
-  --elpis-accent: #d9b3ff;
-  --elpis-text: #f7f1fb;
+  --elpis-accent: var(--elpis-purple-light);
+  --elpis-text: var(--elpis-purple-highlight);
   --elpis-text-secondary: #d7c6e4;
-  /**
-   * Intégration de la palette avec Bootstrap
-   */
   --bs-body-bg: var(--elpis-bg);
   --bs-body-color: var(--elpis-text);
   --bs-border-color: var(--elpis-border);
@@ -196,23 +191,128 @@
     font-size: 0.75rem;
   }
 }
-.elpis-nav-item {
-  justify-content: center;
-  cursor: pointer;
-  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+.elpis-navbar {
+  --elpis-nav-height: 46px;
+  --bs-navbar-nav-link-padding-x: clamp(1rem, 2.1vw, 2.1rem);
+  --bs-navbar-color: var(--elpis-text);
+  --elpis-nav-icon: var(--elpis-purple-light);
+  --elpis-nav-border-top: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--elpis-plum-light) 40%, transparent),
+      var(--elpis-plum-highlight),
+      color-mix(in srgb, var(--elpis-plum-light) 40%, transparent)
+  );
+  --elpis-nav-border-bottom: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--elpis-plum) 40%, transparent),
+      color-mix(in srgb, var(--elpis-plum-highlight) 55%, var(--elpis-plum-light)),
+      color-mix(in srgb, var(--elpis-plum) 40%, transparent)
+  );
+  --elpis-nav-background: linear-gradient(
+      105deg,
+      var(--elpis-plum-shadow),
+      var(--elpis-plum-dark) 52%,
+      var(--elpis-plum-shadow)
+  );
+  z-index: 10;
+  background: var(--elpis-nav-border-top) top/100% 1px no-repeat, var(--elpis-nav-border-bottom) bottom/100% 1px no-repeat, var(--elpis-nav-background);
+}
+.elpis-navbar :focus-visible {
+  outline: 2px solid var(--elpis-gold-light);
+  outline-offset: -3px;
+}
+.elpis-navbar .elpis-nav-item {
+  min-height: var(--elpis-nav-height);
+  position: relative;
+  padding-inline: var(--bs-navbar-nav-link-padding-x);
+  font-size: 0.9375rem;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+.elpis-navbar .elpis-nav-item i {
+  color: var(--elpis-nav-icon);
+  font-size: 1.25rem;
+}
+.elpis-navbar .elpis-nav-item:hover, .elpis-navbar .elpis-nav-item:focus-visible, .elpis-navbar .elpis-nav-item[aria-current=page] {
+  color: var(--elpis-gold-light);
+  background-color: color-mix(in srgb, var(--elpis-gold-light) 4%, transparent);
+}
+.elpis-navbar .elpis-nav-item:hover i, .elpis-navbar .elpis-nav-item:focus-visible i, .elpis-navbar .elpis-nav-item[aria-current=page] i {
+  color: var(--elpis-gold);
+}
+.elpis-navbar .elpis-nav-item[aria-disabled=true] {
+  cursor: not-allowed;
+}
+.elpis-navbar .elpis-nav-item[aria-current=page] {
+  background-image: radial-gradient(ellipse at bottom, color-mix(in srgb, var(--elpis-gold-dark) 15%, transparent), transparent 75%);
+  text-shadow: 0 0 9px color-mix(in srgb, var(--elpis-gold) 46%, transparent);
+}
+.elpis-navbar .elpis-nav-item[aria-current=page]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--elpis-gold-dark), var(--elpis-gold-light), var(--elpis-gold-dark));
+  box-shadow: 0 0 8px color-mix(in srgb, var(--elpis-gold-dark) 67%, transparent);
 }
 
-.elpis-nav-item i {
-  color: #e5c68e;
-  font-size: 1.4rem;
+@media (max-width: 991.98px) {
+  body {
+    --elpis-tab-height: 3.125rem;
+    padding-bottom: calc(var(--elpis-tab-height) + 1.75rem + env(safe-area-inset-bottom, 0px));
+  }
+  .elpis-navbar {
+    position: fixed;
+    inset: auto 0.375rem calc(0.375rem + env(safe-area-inset-bottom, 0px));
+    max-width: 36rem;
+    margin-inline: auto;
+    border: 1px solid var(--elpis-plum-light);
+    border-radius: 1.25rem;
+    background: linear-gradient(160deg, var(--elpis-plum-dark), var(--elpis-plum-shadow) 70%);
+    box-shadow: 0 4px 18px color-mix(in srgb, color-mix(in srgb, var(--elpis-plum-shadow) 50%, var(--elpis-black)) 85%, transparent);
+  }
+  .elpis-navbar > .container-fluid {
+    flex-wrap: nowrap;
+    padding: 0.25rem;
+  }
+  .elpis-navbar .navbar-nav {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    width: 80%;
+  }
+  .elpis-navbar .elpis-nav-account {
+    width: 20%;
+  }
+  .elpis-navbar .elpis-nav-item, .elpis-navbar .elpis-user-toggle {
+    width: 100%;
+    min-height: var(--elpis-tab-height);
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.2rem;
+    padding: 0.125rem 0;
+    font-size: clamp(0.625rem, 2.85vw, 0.8125rem);
+    line-height: 1.2;
+    color: color-mix(in srgb, var(--elpis-purple-highlight) 70%, var(--elpis-muted));
+    border-radius: 0.875rem;
+  }
+  .elpis-navbar .elpis-nav-item i, .elpis-navbar .elpis-user-toggle i {
+    font-size: 1.375rem;
+    line-height: 1;
+    color: inherit;
+  }
+  .elpis-navbar .elpis-nav-item[aria-current=page], .elpis-navbar .elpis-nav-item.show, .elpis-navbar .elpis-user-toggle[aria-current=page], .elpis-navbar .elpis-user-toggle.show {
+    color: var(--elpis-gold-light);
+    background: radial-gradient(ellipse at bottom, color-mix(in srgb, var(--elpis-copper) 40%, transparent), transparent 75%), var(--elpis-plum-active);
+    box-shadow: inset 0 0 0 1px var(--elpis-gold), 0 0 10px color-mix(in srgb, var(--elpis-gold-dark) 27%, transparent);
+  }
+  .elpis-navbar .elpis-nav-item[aria-current=page]::after, .elpis-navbar .elpis-nav-item.show::after, .elpis-navbar .elpis-user-toggle[aria-current=page]::after, .elpis-navbar .elpis-user-toggle.show::after {
+    content: none;
+  }
+  .elpis-navbar .elpis-user-menu {
+    inset: auto 0 calc(100% + 0.75rem) auto;
+    max-height: 70dvh;
+    overflow-y: auto;
+  }
 }
-
-.elpis-nav-item:hover {
-  border-color: #d6b36c;
-  background-color: #35203e;
-  box-shadow: 0 0 0 1px rgba(214, 179, 108, 0.2);
-}
-
 .elpis-panel {
   padding: 1.25rem;
   background: var(--elpis-panel-bg);
@@ -316,44 +416,31 @@
 }
 
 .elpis-user-toggle {
-  cursor: pointer;
-  color: #eadff4;
-  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  min-height: var(--elpis-nav-height);
+  padding: 0 0.5rem;
+  border: 0;
+  background: transparent;
+  color: var(--elpis-text);
+  font-size: 0.9375rem;
+  text-decoration: none;
 }
-
-.elpis-user-toggle:hover,
-.elpis-user-toggle:focus-visible,
-.elpis-user-toggle.show {
-  border-color: #d6b36c;
-  background-color: #35203e;
-  box-shadow: 0 0 0 1px rgba(214, 179, 108, 0.2);
+.elpis-user-toggle:hover, .elpis-user-toggle:focus-visible, .elpis-user-toggle.show {
+  color: var(--elpis-gold-light);
 }
 
 .elpis-user-avatar {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  flex-shrink: 0;
+  place-items: center;
+  width: 2rem;
+  aspect-ratio: 1;
   border-radius: 50%;
-  background-color: #725881;
-  color: #ead8f1;
-  font-size: 24px;
-}
-
-.elpis-user-name {
-  color: #f0cf88;
-  font-weight: 700;
-}
-
-.elpis-user-subtitle {
-  color: #c7b2d1;
-  font-size: 0.75rem;
+  border: 1px solid color-mix(in srgb, var(--elpis-lilac) 61%, transparent);
+  background: radial-gradient(circle at top, color-mix(in srgb, var(--elpis-purple) 70%, var(--elpis-purple-shadow)), var(--elpis-purple-shadow));
+  color: var(--elpis-gold-light);
+  font-size: 1.2rem;
 }
 
 .elpis-user-chevron {
-  color: #e5c68e;
+  color: var(--elpis-gold);
   transition: transform 0.2s ease;
 }
 
@@ -362,19 +449,20 @@
 }
 
 .elpis-user-menu {
-  --bs-dropdown-bg: #28142f;
-  --bs-dropdown-border-color: #806044;
-  --bs-dropdown-color: #eadff4;
-  --bs-dropdown-link-color: #eadff4;
-  --bs-dropdown-link-hover-color: #f0cf88;
-  --bs-dropdown-link-hover-bg: #3a2545;
-  --bs-dropdown-link-active-bg: #493052;
-  --bs-dropdown-link-active-color: #f0cf88;
-  --bs-dropdown-divider-bg: #503657;
-  min-width: 100%;
+  --bs-dropdown-bg: var(--elpis-surface-solid);
+  --bs-dropdown-border-color: color-mix(in srgb, var(--elpis-gold-dark) 45%, var(--elpis-plum-shadow));
+  --bs-dropdown-color: var(--elpis-text);
+  --bs-dropdown-link-color: var(--elpis-text);
+  --bs-dropdown-link-hover-color: var(--elpis-gold);
+  --bs-dropdown-link-hover-bg: var(--elpis-surface-secondary);
+  --bs-dropdown-link-active-bg: var(--elpis-purple-shadow);
+  --bs-dropdown-link-active-color: var(--elpis-gold);
+  --bs-dropdown-divider-bg: color-mix(in srgb, var(--elpis-purple) 25%, var(--elpis-plum-dark));
+  --bs-dropdown-link-disabled-color: var(--elpis-text-secondary);
+  min-width: max(100%, 14rem);
   border-radius: 0.75rem;
   padding: 0.5rem;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--elpis-black) 35%, transparent);
 }
 
 .elpis-user-menu .dropdown-item {

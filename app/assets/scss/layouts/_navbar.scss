@@ -1,41 +1,282 @@
 // ElpisDD — _navbar.scss
 // Définit les icônes et les états de survol de la navigation.
-// Révision du 2026-12-18 · Date de publication à définir.
+// Révision du 2026-12-21 · Date de publication à définir.
 // Copyright © 2026 Julie Brindejont. Tous droits réservés.
 // Licence propriétaire. Voir LICENSE à la racine du dépôt.
 
-// Navigation principale
 
-// Le menu du joueur possède ses propres états dans components/_user-menu.scss.
-.elpis-nav-item {
-    // Centre le groupe icône et texte sur l’axe vertical de la carte Bootstrap.
-    justify-content: center;
-    // Affiche une main au survol des entrées de navigation.
-    cursor: pointer;
 
-    // Anime ensemble le cadre, le fond et le halo pendant 200 ms.
-    transition:
-        border-color 0.2s ease,
-        background-color 0.2s ease,
-        box-shadow 0.2s ease;
+
+
+.elpis-navbar {
+    // Réserver la hauteur de la barre pour les commandes tactiles.
+    --elpis-nav-height: 46px;
+
+    // Espacer les onglets sur ordinateur.
+    --bs-navbar-nav-link-padding-x: clamp(1rem, 2.1vw, 2.1rem);
+
+    // Garder les libellés lisibles sur le fond prune.
+    --bs-navbar-color: var(--elpis-text);
+
+    // Harmoniser les icônes avec la palette violette.
+    --elpis-nav-icon: var(--elpis-purple-light);
+
+    // Définir le filet lumineux supérieur.
+    --elpis-nav-border-top: linear-gradient(
+        90deg,
+        color-mix(in srgb, var(--elpis-plum-light) 40%, transparent),
+        var(--elpis-plum-highlight),
+        color-mix(in srgb, var(--elpis-plum-light) 40%, transparent)
+    );
+
+    // Définir le filet lumineux inférieur.
+    --elpis-nav-border-bottom: linear-gradient(
+        90deg,
+        color-mix(in srgb, var(--elpis-plum) 40%, transparent),
+        color-mix(in srgb, var(--elpis-plum-highlight) 55%, var(--elpis-plum-light)),
+        color-mix(in srgb, var(--elpis-plum) 40%, transparent)
+    );
+
+    // Définir le dégradé de la surface de navigation.
+    --elpis-nav-background: linear-gradient(
+        105deg,
+        var(--elpis-plum-shadow),
+        var(--elpis-plum-dark) 52%,
+        var(--elpis-plum-shadow)
+    );
+    z-index: 10;
+
+
+    // Superposer les filets décoratifs au fond de navigation.
+    background:
+        var(--elpis-nav-border-top) top / 100% 1px no-repeat,
+        var(--elpis-nav-border-bottom) bottom / 100% 1px no-repeat,
+        var(--elpis-nav-background);
+
+    :focus-visible {
+        // Marquer la cible clavier sans modifier les dimensions de la barre.
+        outline: 2px solid var(--elpis-gold-light);
+        // Maintenir le contour à l’intérieur des bords de la barre.
+        outline-offset: -3px;
+    }
+
+
+    .elpis-nav-item {
+        // Aligner les commandes et le bouton de compte sur une hauteur commune.
+        min-height: var(--elpis-nav-height);
+
+        // Ancrer le soulignement au bord inférieur de l’onglet.
+        position: relative;
+
+        // Garder le texte du menu replié à distance de la bordure de focus.
+        padding-inline: var(--bs-navbar-nav-link-padding-x);
+
+        // Garder les libellés compacts sur ordinateur.
+        font-size: 0.9375rem;
+
+        // Adoucir le passage du pointeur entre les entrées.
+        transition: color 0.2s ease, background-color 0.2s ease;
+
+        i {
+            // Les icônes restent distinctes des libellés au repos.
+            color: var(--elpis-nav-icon);
+
+            // Mettre en avant le symbole sans augmenter la hauteur de la barre.
+            font-size: 1.25rem;
+        }
+
+        &:hover,
+        &:focus-visible,
+        &[aria-current="page"] {
+            // Rappeler les accents dorés de la bannière.
+            color: var(--elpis-gold-light);
+
+            // Éclairer discrètement la surface de l’onglet.
+            background-color: color-mix(
+                in srgb,
+                var(--elpis-gold-light) 4%,
+                transparent
+            );
+
+            i {
+                // Accorder l’icône au texte pendant l’interaction.
+                color: var(--elpis-gold);
+            }
+        }
+
+        &[aria-disabled="true"] {
+            // Signaler au pointeur les modules sans destination.
+            cursor: not-allowed;
+        }
+
+        &[aria-current="page"] {
+            // Faire apparaître un reflet doux juste au-dessus du trait.
+            background-image: radial-gradient(
+                ellipse at bottom,
+                color-mix(in srgb, var(--elpis-gold-dark) 15%, transparent),
+                transparent 75%
+            );
+
+            // Donner un léger halo au libellé et au pictogramme actifs.
+            text-shadow: 0 0 9px
+                color-mix(in srgb, var(--elpis-gold) 46%, transparent);
+
+            &::after {
+                // Créer le trait sans ajouter de contenu au lien.
+                content: "";
+
+                // Superposer le trait sans déplacer la navigation.
+                position: absolute;
+
+                // Suivre toute la largeur de l’entrée au bas de la barre.
+                inset: auto 0 0;
+
+                // Garder le repère plus épais que le filet de la barre.
+                height: 2px;
+
+                // Accentuer l’or au centre du trait.
+                background: linear-gradient(
+                    90deg,
+                    var(--elpis-gold-dark),
+                    var(--elpis-gold-light),
+                    var(--elpis-gold-dark)
+                );
+
+                // Diffuser la lumière autour du repère de page.
+                box-shadow: 0 0 8px
+                    color-mix(in srgb, var(--elpis-gold-dark) 67%, transparent);
+            }
+        }
+    }
 }
 
-// Icônes de navigation
+// Sous le seuil lg de Bootstrap, maintenir quatre destinations et le compte à portée du pouce.
+@media (max-width: 991.98px) {
+    body {
+        // Partager la hauteur tactile entre les cinq commandes et la réserve de défilement.
+        --elpis-tab-height: 3.125rem;
+        // Préserver le dernier panneau au-dessus de la barre et de la zone système du téléphone.
+        padding-bottom: calc(var(--elpis-tab-height) + 1.75rem + env(safe-area-inset-bottom, 0px));
+    }
 
-.elpis-nav-item i {
-    // Reprend la couleur du chevron pour unifier les icônes de navigation.
-    color: #e5c68e;
-    // Détache le pictogramme du texte voisin par sa taille.
-    font-size: 1.4rem;
-}
+    .elpis-navbar {
+        // Maintenir la navigation visible pendant le défilement.
+        position: fixed;
 
-// Survol des éléments de navigation
+        // Décoller le cadre des bords et de la zone des gestes système.
+        inset: auto 0.375rem calc(
+            0.375rem + env(safe-area-inset-bottom, 0px)
+        );
 
-.elpis-nav-item:hover {
-    // Repère la carte survolée avec un contour doré.
-    border-color: #d6b36c;
-    // Éclaircit le fond prune pour renforcer le changement d’état.
-    background-color: #35203e;
-    // Ajoute un liseré extérieur sans déplacer les cartes voisines.
-    box-shadow: 0 0 0 1px rgba(214, 179, 108, 0.2);
+        // Limiter la largeur sur tablette pour garder les cinq commandes groupées.
+        max-width: 36rem;
+
+        // Centrer le bandeau lorsqu’il atteint sa largeur maximale.
+        margin-inline: auto;
+
+        // Tracer le fin contour mauve du modèle.
+        border: 1px solid var(--elpis-plum-light);
+
+        // Arrondir les coins du bandeau comme sur la référence.
+        border-radius: 1.25rem;
+
+        // Préserver le contraste du texte même au-dessus des graphiques.
+        background: linear-gradient(
+            160deg,
+            var(--elpis-plum-dark),
+            var(--elpis-plum-shadow) 70%
+        );
+
+        // Détacher la barre du contenu qui défile derrière elle.
+        box-shadow: 0 4px 18px color-mix(
+            in srgb,
+            color-mix(in srgb, var(--elpis-plum-shadow) 50%, var(--elpis-black)) 85%,
+            transparent
+        );
+
+        > .container-fluid {
+            // Répartir les quatre rubriques et le compte sur une seule rangée.
+            flex-wrap: nowrap;
+            // Garder une marge entre le bouton actif et le cadre extérieur.
+            padding: 0.25rem;
+        }
+
+        .navbar-nav {
+            // Conserver quatre colonnes identiques pour les destinations du tableau de bord.
+            display: grid;
+            // Autoriser les colonnes à rétrécir sur les petits écrans.
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            // Réserver le dernier cinquième de la largeur au compte.
+            width: 80%;
+        }
+
+        .elpis-nav-account {
+            // Aligner la largeur du profil sur celle de chaque onglet.
+            width: 20%;
+        }
+
+        .elpis-nav-item, .elpis-user-toggle {
+            // Étendre la zone tactile à toute la cellule.
+            width: 100%;
+            // Garantir une hauteur confortable même sur les petits écrans.
+            min-height: var(--elpis-tab-height);
+            // Placer les pictogrammes au-dessus des légendes.
+            flex-direction: column;
+            // Centrer le groupe verticalement dans le cadre.
+            justify-content: center;
+            // Séparer le libellé de son symbole.
+            gap: 0.2rem;
+            // Préserver la largeur disponible pour les mots longs.
+            padding: 0.125rem 0;
+            // Adapter la taille de Progression à la largeur disponible.
+            font-size: clamp(0.625rem, 2.85vw, 0.8125rem);
+            // Rapprocher les deux lignes sans couper les accents.
+            line-height: 1.2;
+            // Unifier la couleur des légendes inactives.
+            color: color-mix(
+                in srgb,
+                var(--elpis-purple-highlight) 70%,
+                var(--elpis-muted)
+            );
+            // Arrondir la sélection et le repère de focus.
+            border-radius: 0.875rem;
+
+            i {
+                // Donner la priorité visuelle aux symboles.
+                font-size: 1.375rem;
+                // Garder la hauteur du pictogramme identique sur chaque onglet.
+                line-height: 1;
+                // Harmoniser la teinte des icônes avec celle de leur libellé.
+                color: inherit;
+            }
+
+            &[aria-current="page"], &.show {
+                // Mettre en évidence la destination active et le profil ouvert.
+                color: var(--elpis-gold-light);
+                // Diffuser une lueur chaude au bas de la sélection.
+                background: radial-gradient(
+                    ellipse at bottom,
+                    color-mix(in srgb, var(--elpis-copper) 40%, transparent),
+                    transparent 75%
+                ), var(--elpis-plum-active);
+                // Dessiner le cadre doré sans modifier la taille de la colonne.
+                box-shadow: inset 0 0 0 1px var(--elpis-gold), 0 0 10px color-mix(in srgb, var(--elpis-gold-dark) 27%, transparent);
+
+                &::after {
+                    // Remplacer le soulignement de bureau par la sélection arrondie.
+                    content: none;
+                }
+            }
+        }
+
+
+        .elpis-user-menu {
+            // Ancrer le menu à droite au-dessus du bouton Profil.
+            inset: auto 0 calc(100% + 0.75rem) auto;
+            // Éviter les écrans trop petits pour afficher toutes les commandes en hauteur.
+            max-height: 70dvh;
+            // Permettre l’accès à Déconnexion en mode paysage.
+            overflow-y: auto;
+        }
+    }
 }

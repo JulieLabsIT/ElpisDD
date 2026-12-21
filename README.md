@@ -1,3 +1,11 @@
+<!--
+    ElpisDD — README.md
+    Présente le projet, son installation et les commandes de développement.
+    Révision du 2026-12-21 · Date de publication à définir.
+    Copyright © 2026 Julie Brindejont. Tous droits réservés.
+    Licence propriétaire. Voir LICENSE à la racine du dépôt.
+-->
+
 # ElpisDD — Donjons Sans Fond
 
 Application web communautaire destinée à l'organisation des activités liées aux donjons sans fond de FINAL FANTASY XIV, au sein de la compagnie libre « Les Gardiens d'Elpis ».
@@ -94,7 +102,11 @@ ElpisDD suit une architecture MVC avec Symfony et Twig.
 
 Le tableau de bord (`/`) affiche quatre indicateurs, les disponibilités par rôle, l'expérience des participants, les prochaines sessions et la progression des équipes. En développement, un miroir local facultatif permet de tester des variantes du tableau de bord sur `/codex`.
 
-La refonte est en cours. Les données proviennent du contrôleur et le menu utilisateur est une maquette. La persistance avec Doctrine et la connexion Discord restent à développer.
+La page Participants (`/participants`) partage la navigation du tableau de bord. Son contenu reste à créer. À partir de 992 px, la barre propose les liens Accueil et Participants. Sous ce seuil, elle reste fixe en bas de l’écran et masque l’entrée Participants. Les entrées Équipes, Planning et Statistiques sont encore désactivées.
+
+Pour essayer le menu du compte, ouvrir `/?apercu=visiteur` ou choisir **Déconnexion**. Le bouton **Connexion Discord** rétablit l’affichage connecté de démonstration. Les données restent fictives. L’authentification Discord et la persistance avec Doctrine restent à développer.
+
+Les deux contrôleurs construisent encore le même menu. La [feuille de route](Roadmap.md#422-service-de-navigation) prévoit de centraliser cette logique dans un service Symfony.
 
 ## 6. Développement local
 
@@ -146,6 +158,8 @@ Le [module Python](scripts/codex_environment.py) copie les templates Twig et les
 #### Modifier un aperçu existant
 
 Le miroir correspond à l’état du dashboard au moment de la création. Modifier les vues dans `app/templates/codex/` et les styles dans `app/assets/scss/codex/`. Leurs points d’entrée sont `app/templates/codex.html.twig` et `app/assets/scss/codex/elpisdd-sample.scss`. Les images et les bibliothèques tierces restent partagées.
+
+Dans un miroir généré avec le script actuel, Accueil et les actions du compte restent sur `/codex`. Le lien Participants quitte le miroir pour ouvrir `/participants`. En mode visiteur, il conserve `?apercu=visiteur`.
 
 | Besoin | Commande depuis la racine |
 |---|---|

@@ -1,10 +1,24 @@
+<!--
+    ElpisDD — CHANGELOG.md
+    Recense les évolutions du projet par version.
+    Révision du 2026-12-21 · Date de publication à définir.
+    Copyright © 2026 Julie Brindejont. Tous droits réservés.
+    Licence propriétaire. Voir LICENSE à la racine du dépôt.
+-->
+
 # Journal des modifications — ElpisDD
 
 Ce journal regroupe les évolutions du projet par version. Les travaux à venir figurent dans la [feuille de route](Roadmap.md).
 
 ## Non publié
 
-### 19 décembre 2026 — Gestion du miroir Codex
+### 21 décembre 2026 — Navigation et page Participants
+
+- Le tableau de bord et la nouvelle page `/participants` partagent une barre de navigation qui indique la page active. Sous 992 px, la barre se fixe en bas de l’écran et masque le lien Participants. La liste des participants reste à créer.
+- Le menu du compte permet de simuler la connexion et la déconnexion. Les liens de navigation conservent le mode visiteur entre les pages.
+- Le générateur Codex redirige l’accueil et les actions du compte vers `/codex`. Le test généré contrôle le lien actif et accepte les URL des feuilles de style avec un paramètre de version.
+
+### 19 décembre 2026 — Gestion du miroir Codex (`2e6f00a`)
 
 - `scripts/build-codex.sh` génère un miroir local des vues et des styles du dashboard, avec son propre contrôleur et son test fonctionnel. La reconstruction avec `--force` remplace les essais existants.
 - `scripts/clean-codex.sh --dry-run` liste les cibles du nettoyage. Sans cette option, le script retire le miroir et la route `/codex`.

@@ -1,3 +1,11 @@
+<!--
+    ElpisDD — AGENTS.md
+    Décrit les conventions de contribution et les procédures de vérification du projet.
+    Révision du 2026-12-21 · Date de publication à définir.
+    Copyright © 2026 Julie Brindejont. Tous droits réservés.
+    Licence propriétaire. Voir LICENSE à la racine du dépôt.
+-->
+
 # Guide de contribution au dépôt
 
 ## Langue de travail
@@ -34,6 +42,14 @@ Modifiez les sources dans `app/assets/scss/`. Le point d’entrée `elpisdd.scss
 | Produire un CSS compressé au même emplacement | `docker compose run --rm node npm run build:scss:prod` |
 
 Après toute modification des styles applicatifs, recompilez et vérifiez le résultat. Incluez le CSS standard généré dans `app/public/assets/css/elpisdd.css` avec ses sources lors du commit. Ne modifiez jamais manuellement ce fichier ni les ressources générées dans `app/public/assets/vendor/`.
+
+### Palette de couleurs
+
+- Centralisez les couleurs de l’application dans `app/assets/scss/abstracts/_variables.scss`. Pour un exemple sur `/codex`, modifiez uniquement la palette du miroir dans `app/assets/scss/codex/abstracts/_variables.scss`.
+- Réutilisez en priorité les propriétés CSS `--elpis-*` existantes. Si une couleur manque, ajoutez-la dans la palette concernée avec un nom explicite et un commentaire en français décrivant son usage.
+- Dans les autres modules SCSS, utilisez `var(--elpis-…)` pour les couleurs, y compris dans les dégradés, bordures, ombres et états interactifs. Évitez aussi les couleurs codées en dur dans Twig et PHP, notamment pour les rôles.
+- Pour obtenir une nuance intermédiaire ou une transparence, privilégiez `color-mix()` à partir de la palette. Par exemple, `color-mix(in srgb, var(--elpis-plum-light) 40%, transparent)` donne un prune clair à 40 % d’opacité.
+- Après compilation, vérifiez que les variables utilisées sont définies et que le contraste reste lisible dans les différents états de l’interface.
 
 ## Style et nommage
 
@@ -157,6 +173,18 @@ L'utilisateur reste décisionnaire de l'architecture du projet.
 | `app/tests/Functional/Controller/CodexSampleHtmlControllerTest.php` | Test de l’aperçu, dérivé du test du dashboard. |
 
 Ne forcez pas l’ajout de ces fichiers à Git. Les trois scripts de gestion dans `scripts/` sont versionnés. Le dossier `.codex/` conserve les références et les échanges indépendamment du miroir.
+
+### Navigation et contrôles du miroir
+
+- Conservez la navigation dans `partials/_navbar.html.twig` et le menu du compte dans `partials/_navbar_login.html.twig`. Dans le miroir, utilisez les copies sous `codex/partials/`.
+- Vérifiez que l’entrée Accueil pointe vers `/` (`app_dashboard`) sur le dashboard et vers `/codex` (`app_codex`) dans le miroir. Sur chaque page, seule l’entrée active doit porter `aria-current="page"`.
+- Testez les deux états de démonstration. Depuis `/codex`, Déconnexion doit ouvrir `/codex?apercu=visiteur` et Connexion Discord doit ramener à `/codex`. Le lien Participants conserve la route officielle `app_participants` et transmet `apercu=visiteur` en mode visiteur.
+- Sous le point de rupture Bootstrap `lg` (992 px), vérifiez que la barre fixe en bas laisse le dernier contenu accessible et que le menu du compte reste utilisable.
+- Vérifiez que le miroir charge `elpisdd-sample.css` et exclut `elpisdd.css`. Les assertions doivent accepter les URL avec ou sans paramètre de version `?v=…`.
+
+### Maintenance du générateur
+
+Lors d’une modification du contrôleur du dashboard, de son test ou des références Twig aux routes et aux styles, vérifiez les substitutions de `prepare_php()` et de `prepare()` dans `scripts/codex_environment.py`. Si le miroir contient des essais, contrôlez la génération dans un dossier temporaire sans remplacer les copies actives. Distinguez ce contrôle des tests HTTP et PHPUnit sur le miroir installé.
 
 ### Reconstruction et nettoyage
 

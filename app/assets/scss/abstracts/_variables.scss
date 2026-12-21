@@ -1,14 +1,10 @@
 // ElpisDD — _variables.scss
 // Définit les seuils responsive et les palettes d’ElpisDD et de Bootstrap.
-// Révision du 2026-12-18 · Date de publication à définir.
+// Révision du 2026-12-21 · Date de publication à définir.
 // Copyright © 2026 Julie Brindejont. Tous droits réservés.
 // Licence propriétaire. Voir LICENSE à la racine du dépôt.
 
-/**
- * Seuils responsive
- *
- * Sass résout les seuils à la compilation.
- */
+// Seuils responsive résolus par Sass à la compilation.
 
 // Fixe à 576 px inclus le seuil des variantes mobiles du mixin.
 $elpis-mobile: 576px;
@@ -16,78 +12,124 @@ $elpis-mobile: 576px;
 // Couvre les largeurs juste inférieures au seuil Bootstrap md de 768 px.
 $elpis-tablette: 767.98px;
 
-
-/**
- * Variables globales d'ElpisDD
- *
- * Ces propriétés restent accessibles indépendamment du thème actif.
- */
+// Palette globale disponible quel que soit le thème actif.
 :root {
 
-    /**
-     * Palette dorée
-     */
+    // Palette dorée
 
     // Or lumineux — Reflets, points de lumière et dégradés.
     --elpis-gold-highlight: #fffdf7;
 
     // Or clair — Titres et éléments lumineux.
-    // valeur sur background titre (#f8e7c2)
-    // valeur sur la progresse barre (#95703b)
     --elpis-gold-light: #f4e2b9;
 
     // Or principal — Bordures, icônes et accents visuels.
-    //valeur sur le background titre (#f1d49a)
     --elpis-gold: #e8c58a;
 
     // Or profond — Dégradés, reliefs et états actifs.
-    //valeur sur le background titre (#d7a85a)
-    // valeur sur la progress bar (#e5c992)
     --elpis-gold-dark: #d6aa65;
 
     // Or ombré — Ombres, contours et effets de profondeur.
     --elpis-gold-shadow: #6e4114;
 
+    // Palette violette
 
-    /**
-     * Palette complémentaire
-     */
+    // Violet lumineux — Reflets et points de lumière.
+    --elpis-purple-highlight: #f7f1fb;
 
-    // Atténue les légendes sans modifier la couleur des valeurs principales.
-    --elpis-muted: #bca9ca;
+    // Violet clair — Accents et éléments lumineux.
+    --elpis-purple-light: #d9b3ff;
 
-    --elpis-confirmed: #83c9a1;
-
-    // Fournit la couleur de remplissage des jauges sans couleur de rôle.
+    // Violet principal — Icônes, jauges et accents visuels.
     --elpis-purple: #ac87d4;
 
+    // Violet profond — Dégradés, reliefs et états actifs.
+    --elpis-purple-dark: #78519e;
 
-    /**
-     * Surfaces et bordures des panneaux
-     */
+    // Violet ombré — Ombres et effets de profondeur.
+    --elpis-purple-shadow: #43264f;
+
+    // Palette prune
+
+    // Reflets et bordures lumineuses.
+    --elpis-plum-highlight: #d78abb;
+
+    // Bordures et éléments intermédiaires.
+    --elpis-plum-light: #925a81;
+
+    // Bordures atténuées et reliefs.
+    --elpis-plum: #754466;
+
+    // Surfaces principales.
+    --elpis-plum-dark: #30192f;
+
+    // Surfaces sombres et ombres.
+    --elpis-plum-shadow: #1c1022;
+
+    // Reflets, ombres et états actifs
+
+    // Le blanc opaque sert au masque du cadre et aux reflets des jauges.
+    --elpis-white: #fff;
+    // Le noir permet de doser les ombres sans modifier la teinte des surfaces.
+    --elpis-black: #000;
+    // La pénombre violette renforce le contraste de la bannière et des panneaux.
+    --elpis-shadow: #100618;
+    // Le cuivre adoucit la transition entre les reflets dorés et la prune.
+    --elpis-copper: #da946b;
+    // Le vieux rose prolonge le reflet du filet sous les titres.
+    --elpis-rose: #bc737e;
+    // Le mauve rosé éclaire les pictogrammes et les contours du tableau de bord.
+    --elpis-lilac: #edb7ef;
+    // Le prune chaud distingue la sélection mobile du fond de navigation.
+    --elpis-plum-active: #482640;
+    // L’or lumineux souligne les valeurs et le centre des filets du tableau de bord.
+    --elpis-gold-bright: #ffda98;
+
+    //Couleur officiel de discord.
+    --elpis-discord: #5865f2;
+
+    //couleur noir.
+    --elpis-black: black;
+    // Couleurs fonctionnelles
+
+    // Atténue les légendes et les informations secondaires.
+    --elpis-muted: #bca9ca;
+
+    // Garder les couleurs des pictogrammes et des jauges de chaque rôle synchronisées.
+    --elpis-role-tank: #648ad8;
+    // Identifier les soins en vert.
+    --elpis-role-healer: #65b68a;
+    // Identifier les dégâts en rouge.
+    --elpis-role-dps: #c45d76;
+
+    // Identifie les états de confirmation.
+    --elpis-confirmed: #83c9a1;
+
+    // Surfaces et bordures des panneaux
 
     // Pose un fond sombre translucide derrière le contenu des panneaux.
     --elpis-panel-bg: rgba(36, 16, 45, 0.85);
 
+    // Partager la même teinte entre le contour standard et le survol.
+    --elpis-panel-edge: #b482d2;
+
     // Délimite les panneaux par un trait discret sur le fond illustré.
-    --elpis-panel-border: rgba(180, 130, 210, 0.20);
+    --elpis-panel-border: color-mix(in srgb, var(--elpis-panel-edge) 20%, transparent);
 }
 
-
-/**
- * Thème sombre
- */
+// Thème sombre
 [data-bs-theme="dark"] {
 
-    /**
-     * Palette de base
-     */
+    // Palette de base
 
     // Fournit un fond opaque si l’image de page manque ou tarde à charger.
     --elpis-bg: #1e0c23;
 
-    // Laisse transparaître le décor sous les surfaces de premier niveau.
-    --elpis-surface: rgba(41, 21, 47, 0.82);
+    // Fournir au menu un fond opaque pour masquer la page derrière lui.
+    --elpis-surface-solid: #29152f;
+
+    // Garder la teinte du menu opaque sur les surfaces translucides.
+    --elpis-surface: color-mix(in srgb, var(--elpis-surface-solid) 82%, transparent);
 
     // Renforce l’opacité des surfaces secondaires.
     --elpis-surface-secondary: rgba(53, 32, 61, 0.88);
@@ -96,18 +138,15 @@ $elpis-tablette: 767.98px;
     --elpis-border: rgba(166, 107, 196, 0.35);
 
     // Réserve un mauve clair aux accents du thème sombre.
-    --elpis-accent: #d9b3ff;
+    --elpis-accent: var(--elpis-purple-light);
 
     // Donne au texte principal un blanc légèrement teinté de violet.
-    --elpis-text: #f7f1fb;
+    --elpis-text: var(--elpis-purple-highlight);
 
     // Atténue le texte secondaire pour hiérarchiser les informations.
     --elpis-text-secondary: #d7c6e4;
 
-
-    /**
-     * Intégration de la palette avec Bootstrap
-     */
+    // Intégration de la palette avec Bootstrap
 
     // Applique le fond du thème au corps de page via Bootstrap.
     --bs-body-bg: var(--elpis-bg);

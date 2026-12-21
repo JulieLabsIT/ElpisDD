@@ -19,7 +19,7 @@
             "extensions": [
                 "bmewburn.vscode-intelephense-client",
                 "xdebug.php-debug",
-                "mblode.twig-language-2",
+                "moetelo.twiggy",
                 "Symfony.language-tools",
                 "phpcscommunity.php-codesniffer",
                 "sanderronde.phpstan-vscode",
@@ -27,7 +27,19 @@
             ],
             "settings": {
                 "php.validate.executablePath": "/usr/local/bin/php",
-                "php.suggest.basic": false
+                "php.suggest.basic": false,
+
+                "twiggy.framework": "symfony",
+                "twiggy.phpExecutable": "/usr/local/bin/php",
+                "twiggy.symfonyConsolePath": "./app/bin/console",
+
+                "symfonyLsp.phpCommand": [
+                    "/usr/local/bin/php"
+                ],
+
+                "emmet.includeLanguages": {
+                    "twig": "html"
+                }
             }
         }
     }

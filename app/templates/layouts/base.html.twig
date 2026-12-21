@@ -1,7 +1,7 @@
 {#
     ElpisDD — base.html.twig
     Organise les ressources, la bannière, la navigation et le contenu des pages.
-    Révision du 2026-12-18 · Date de publication à définir.
+    Révision du 2026-12-21 · Date de publication à définir.
     Copyright © 2026 Julie Brindejont. Tous droits réservés.
     Licence propriétaire. Voir LICENSE à la racine du dépôt.
 #}
@@ -31,7 +31,7 @@
             >
             <link
                 rel="stylesheet"
-                href="{{ asset('assets/css/elpisdd.css') }}"
+                href="{{ asset('assets/css/elpisdd.css') }}?v={{ 'now'|date('U') }}"
             >
         {% endblock %}
     </head>
@@ -39,11 +39,13 @@
 
         {% include 'layouts/_header.html.twig' %}
 
-        <main class="container py-4">
+        {# La barre occupe toute la largeur, son contenu suit la grille de la page. #}
+        {% block navigation %}
+            {% include 'partials/_navbar.html.twig' %}
+        {% endblock %}
 
-            {% block navigation %}
-                {% include 'partials/_navbar.html.twig' %}
-            {% endblock %}
+        <main class="container-fluid py-4">
+
 
             {% include 'partials/_flash_messages.html.twig' %}
 

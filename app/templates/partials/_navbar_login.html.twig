@@ -1,77 +1,65 @@
 {#
     ElpisDD — _navbar_login.html.twig
     Présente la maquette du profil et de ses actions.
-    Révision du 2026-12-18 · Date de publication à définir.
+    Révision du 2026-12-21 · Date de publication à définir.
     Copyright © 2026 Julie Brindejont. Tous droits réservés.
     Licence propriétaire. Voir LICENSE à la racine du dépôt.
 #}
-<div class="dropdown h-100">
+
+{% if visiteur %}
+    <a class="elpis-user-toggle d-flex align-items-center gap-lg-2" href="{{ path('app_dashboard') }}">
+        <span class="elpis-user-avatar d-none d-lg-grid">
+            <i class="bi bi-discord" aria-hidden="true"></i>
+        </span>
+        <i class="bi bi-discord d-lg-none" aria-hidden="true"></i>
+        Connexion Discord
+        <span class="visually-hidden"> (simulation)</span>
+    </a>
+{% else %}
+
+<div class="dropdown">
 
     <button
-        class="card elpis-user-toggle w-100 h-100 p-3"
+        class="elpis-user-toggle d-flex align-items-center gap-lg-2"
         type="button"
         id="userMenu"
         data-bs-toggle="dropdown"
         aria-expanded="false"
     >
-        <div class="d-flex align-items-center gap-3">
 
-            <div class="elpis-user-avatar">
-                <i class="bi bi-person-fill"></i>
-            </div>
+        <span class="elpis-user-avatar d-none d-lg-grid">
+            <i class="bi bi-person-fill"  aria-hidden="true"></i>
+        </span>
+        <i class="bi bi-person d-lg-none" aria-hidden="true"></i>
+        <span class="d-lg-none">Profil</span>
+        <span class="d-none d-lg-inline">Yseria</span>
 
-            <div class="text-start flex-grow-1">
-                <div class="elpis-user-name">Yseria</div>
-                <div class="elpis-user-subtitle">Mon espace</div>
-            </div>
+        <i class="bi bi-chevron-down elpis-user-chevron d-none d-lg-inline" aria-hidden="true"></i>
 
-            <i class="bi bi-chevron-down elpis-user-chevron"></i>
-
-        </div>
     </button>
 
     <ul
         class="dropdown-menu dropdown-menu-end elpis-user-menu"
         aria-labelledby="userMenu"
     >
-
-        <li>
-            <a class="dropdown-item" href="#">
-                <i class="bi bi-person me-2"></i>
-                Mon profil
-            </a>
-        </li>
-
-        <li>
-            <a class="dropdown-item" href="#">
-                <i class="bi bi-people me-2"></i>
-                Mon équipe
-            </a>
-        </li>
-
-        <li>
-            <a class="dropdown-item" href="#">
-                <i class="bi bi-calendar3 me-2"></i>
-                Mes disponibilités
-            </a>
-        </li>
-
-        <li>
-            <a class="dropdown-item" href="#">
-                <i class="bi bi-gear me-2"></i>
-                Paramètres
-            </a>
-        </li>
-
+        <li class="dropdown-header d-lg-none">Yseria</li>
+        {% for icone, libelle in {
+            person: 'Mon profil', people: 'Mon équipe', calendar3: 'Mes disponibilités', gear: 'Paramètres'
+        } %}
+            <li>
+                <button class="dropdown-item" type="button" disabled>
+                    <i class="bi bi-{{ icone }} me-2" aria-hidden="true"></i>{{ libelle }}
+                </button>
+            </li>
+        {% endfor %}
         <li><hr class="dropdown-divider"></li>
-
         <li>
-            <a class="dropdown-item text-danger" href="#">
-                <i class="bi bi-box-arrow-right me-2"></i>
-                Déconnexion
+            <a class="dropdown-item  text-danger"  href="{{ path('app_dashboard', {apercu: 'visiteur'}) }}">
+                <i class="bi bi-box-arrow-right me-2" aria-hidden="true"></i>Déconnexion
+                <span class="visually-hidden"> (simulation)</span>
             </a>
         </li>
-
     </ul>
 
 </div>
+{% endif %}

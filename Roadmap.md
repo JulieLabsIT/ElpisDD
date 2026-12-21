@@ -1,3 +1,11 @@
+<!--
+    ElpisDD — Roadmap.md
+    Suit les étapes réalisées et les travaux à venir.
+    Révision du 2026-12-21 · Date de publication à définir.
+    Copyright © 2026 Julie Brindejont. Tous droits réservés.
+    Licence propriétaire. Voir LICENSE à la racine du dépôt.
+-->
+
 # Roadmap — ElpisDD
 
 [Présentation](README.md) · [Journal des modifications](CHANGELOG.md)
@@ -270,7 +278,7 @@
 - [x] Intégration de Bootstrap.
 - [x] Définition de l'arborescence des templates.
 - [x] Séparation des layouts, des partials et des composants.
-- [x] Création du layout principal `base.html.twig`.
+- [x] Création du layout principal partagé `layouts/base.html.twig`.
 - [x] Mise en place de l'héritage des templates Twig.
 - [x] Intégration des feuilles de style CSS.
 - [x] Organisation des modules SCSS par responsabilité dans `app/assets/scss/`.
@@ -278,7 +286,6 @@
 - [x] Intégration des ressources JavaScript.
 - [x] Intégration des ressources graphiques.
 - [x] Création du composant de bannière.
-- [x] Création du composant de navigation provisoire.
 - [x] Création du composant de carte statistique.
 - [x] Création du composant d'indicateur de rôle.
 - [x] Création du composant de barre de progression.
@@ -287,12 +294,29 @@
 - [x] Préparation de l'arborescence des templates des modules fonctionnels.
 - [ ] Création du contenu du pied de page.
 - [ ] Mise en place de l'affichage des messages flash.
-- [ ] Mise en place de la navigation dynamique.
 - [ ] Création des pages d'erreur personnalisées.
 - [x] Mise en place d'un mécanisme de publication des dépendances frontend.
 - [x] Génération des ressources tierces dans `public/assets/vendor/` via `npm run build`.
 - [x] Exclusion des ressources tierces générées dans `app/public/assets/vendor/` du versionnement.
 - [ ] Validation de l'accessibilité des interfaces.
+
+#### 4.2.1. Navigation et menu utilisateur
+
+- [x] Partager la barre de navigation et le menu du compte via `_navbar.html.twig` et `_navbar_login.html.twig`.
+- [x] Générer les liens Accueil et Participants à partir des routes Symfony et marquer la page active avec `aria-current="page"`.
+- [x] Afficher une barre fixe en bas de l’écran sous 992 px et réserver l’entrée Participants aux grands écrans.
+- [x] Simuler les états connecté et visiteur et conserver `?apercu=visiteur` entre les pages.
+- [ ] Relier Équipes, Planning et Statistiques à leurs routes lorsque les pages seront disponibles.
+- [ ] Vérifier la navigation au clavier, le menu du compte et l’accès au dernier contenu sur ordinateur, tablette et smartphone.
+
+#### 4.2.2. Service de navigation
+
+`DashboardController` et `ParticipantsController` définissent chacun la même liste `$navbar` et lisent directement `$_GET` pour déterminer `$visiteur`. La prochaine étape consiste à partager cette logique tout en conservant les variables Twig `navbar` et `visiteur`.
+
+- [ ] Centraliser les routes, les libellés, les icônes et les variantes mobiles dans un service Symfony injecté dans les deux contrôleurs.
+- [ ] Lire le paramètre de démonstration `apercu` via la requête Symfony et distinguer ce mode de l’authentification Discord prévue en section 4.5.
+- [ ] Prévoir une route d’accueil configurable pour le miroir. Adapter `scripts/codex_environment.py` lorsque la liste quittera le contrôleur, car le générateur y recherche encore `app_dashboard`.
+- [ ] Tester les entrées du service et les liens rendus sur `/`, `/participants` et `/codex` dans les deux modes. Vérifier que le miroir conserve son propre accueil et le lien officiel vers Participants.
 
 ### 4.3. Migration du tableau de bord
 
@@ -366,6 +390,8 @@ Périmètre prévisionnel à affiner après la validation du cahier des charges.
 
 ### 5.2. Gestion des participants
 
+- [x] Création de la route `/participants` et du gabarit `participants/index.html.twig` avec la navigation commune.
+- [ ] Affichage de la liste des participants dans le corps de la page.
 - [ ] Gestion des inscriptions aux activités.
 - [ ] Gestion des disponibilités individuelles.
 - [ ] Gestion des rôles souhaités.

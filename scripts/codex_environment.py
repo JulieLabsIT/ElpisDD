@@ -1,6 +1,6 @@
 # ElpisDD — codex_environment.py
 # Construit et nettoie le miroir local sans modifier les sources du tableau de bord.
-# Révision du 2026-12-19 · Date de publication à définir.
+# Révision du 2026-12-21 · Date de publication à définir.
 # Copyright © 2026 Julie Brindejont. Tous droits réservés.
 # Licence propriétaire. Voir LICENSE à la racine du dépôt.
 
@@ -108,31 +108,33 @@ def adapt_php(source, destination, replacements):
         text = text.replace(original, replacement)
 
     text = text.replace("DashboardController", "CodexSampleHtmlController")
-    text = re.sub(r"Révision du [0-9-]+", "Révision du 2026-12-19", text)
+    text = re.sub(r"Révision du [0-9-]+", "Révision du 2026-12-21", text)
     destination.write_text(text, encoding="utf-8")
 
 
 def prepare_php(stage):
     """Conserve les calculs PHP et les assertions du tableau de bord officiel."""
 
-    # Rediriger uniquement la route et le rendu. Le contrôleur officiel reste intact.
+    # Rediriger aussi l’entrée Accueil pour que Twig la marque active sur /codex.
     adapt_php(CONTROLLER, stage / "controller", [
         ("Fournit les données de démonstration et affiche le tableau de bord.",
          "Affiche la copie locale du tableau de bord sur /codex."),
         ("#[Route('/', name: 'app_dashboard', methods: ['GET'])]",
          "#[Route('/codex', name: 'app_codex', methods: ['GET'])]"),
+        ("'app_dashboard'", "'app_codex'"),
         ("$this->render('dashboard/index.html.twig'", "$this->render('codex.html.twig'"),
     ])
 
-    # Le test généré contrôle aussi que seule la feuille du miroir est chargée.
+    # Accepter les URL avec ou sans le paramètre de version ajouté par Twig.
     adapt_php(TEST, stage / "test", [
         ("de la page d’accueil.", "de la prévisualisation Codex."),
         ("testDashboardAccessible", "testCodexSampleHtmlAccessible"),
         ("$client->request('GET', '/')", "$client->request('GET', '/codex')"),
         ("self::assertResponseIsSuccessful();",
          """self::assertResponseIsSuccessful();
-        self::assertSelectorExists('link[href$="elpisdd-sample.css"]');
-        self::assertSelectorNotExists('link[href$="elpisdd.css"]');"""),
+        self::assertSelectorExists('link[href$="/elpisdd-sample.css"], link[href*="/elpisdd-sample.css?"]');
+        self::assertSelectorNotExists('link[href$="/elpisdd.css"], link[href*="/elpisdd.css?"]');
+        self::assertSelectorExists('nav a[aria-current="page"][href="/codex"]');"""),
     ])
 
 
@@ -166,6 +168,9 @@ def prepare(stage):
         # Ainsi, layouts/base.html.twig devient codex/layouts/base.html.twig.
         text = re.sub(r"""(['"])([\w./-]+\.twig)\1""", redirect, text)
         text = text.replace("assets/css/elpisdd.css", "assets/css/elpisdd-sample.css")
+
+        # Garder les changements de profil dans le miroir sans toucher aux autres routes.
+        text = re.sub(r"""(\bpath\(\s*['"])app_dashboard(?=['"])""", r"\1app_codex", text)
         path.write_text(text, encoding="utf-8")
 
     # Le script npm attend ce nom précis pour distinguer la compilation de démonstration.

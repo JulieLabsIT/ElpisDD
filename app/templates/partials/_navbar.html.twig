@@ -1,10 +1,52 @@
 {#
     ElpisDD — _navbar.html.twig
     Affiche les entrées de navigation et le menu du joueur.
-    Révision du 2026-12-18 · Date de publication à définir.
+    Révision du 2026-12-21 · Date de publication à définir.
     Copyright © 2026 Julie Brindejont. Tous droits réservés.
     Licence propriétaire. Voir LICENSE à la racine du dépôt.
 #}
+
+<nav class="navbar navbar-expand-lg elpis-navbar py-0" aria-label="Navigation principale">
+    <div class="container-fluid px-lg-4">
+        {# La même liste dessert les deux formats. Le compte occupe la cinquième place sur mobile. #}
+        <ul class="navbar-nav">
+            {% for entree in navbar %}
+                {% set active = entree.route is defined and entree.route == app.current_route %}
+                <li class="nav-item{{ entree.ordinateur|default(false) ? ' d-none d-lg-block' : '' }}">
+                    <a
+                        class="nav-link d-flex align-items-center gap-lg-2 elpis-nav-item"
+                        {% if entree.route is defined %}
+                        href="{{ path(entree.route, visiteur ? {apercu : 'visiteur'} : {}) }}"
+                        {% else %}
+                        role="link"
+                        aria-disabled="true"
+                        {% endif %}
+                        {% if active %}aria-current="page"{% endif %}
+                    >
+                        {% if entree.iconeMobile is defined %}
+                            <i class="bi bi-{{ entree.iconeMobile }} d-lg-none" aria-hidden="true"></i>
+                        {% endif %}
+                        <i class="bi bi-{{ entree.icone }}{{ entree.iconeMobile is defined ? ' d-none d-lg-inline' : '' }}" aria-hidden="true"></i>
+                        {% if entree.mobile is defined %}
+                            <span class="d-none d-lg-inline">{{ entree.libelle }}</span>
+                            <span class="d-lg-none">{{ entree.mobile }}</span>
+                        {% else %}
+                            {{ entree.libelle }}
+                        {% endif %}
+
+                    </a>
+                </li>
+            {% endfor %}
+        </ul>
+
+
+        <div class="elpis-nav-account ms-auto">
+            {% include 'partials/_navbar_login.html.twig' with {visiteur: visiteur} only %}
+        </div>
+    </div>
+</nav>
+
+<!--
 <nav aria-label="Navigation principale">
 
     <div class="row g-3 mb-4">
@@ -43,3 +85,4 @@
     </div>
 
 </nav>
+-->
