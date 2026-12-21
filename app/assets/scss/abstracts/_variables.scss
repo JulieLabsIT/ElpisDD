@@ -12,6 +12,10 @@ $elpis-mobile: 576px;
 // Couvre les largeurs juste inférieures au seuil Bootstrap md de 768 px.
 $elpis-tablette: 767.98px;
 
+// Seuil de basculement vers la navigation mobile (Bootstrap lg).
+$elpis-nav-mobile: 991.98px;
+
+ //991.98px
 // Palette globale disponible quel que soit le thème actif.
 :root {
 

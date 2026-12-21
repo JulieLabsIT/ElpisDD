@@ -4,9 +4,7 @@
 // Copyright © 2026 Julie Brindejont. Tous droits réservés.
 // Licence propriétaire. Voir LICENSE à la racine du dépôt.
 
-
-
-
+@use '../abstracts/mixins';
 
 .elpis-navbar {
     // Réserver la hauteur de la barre pour les commandes tactiles.
@@ -151,7 +149,7 @@
 }
 
 // Sous le seuil lg de Bootstrap, maintenir quatre destinations et le compte à portée du pouce.
-@media (max-width: 991.98px) {
+@include mixins.nav-mobile{
     body {
         // Partager la hauteur tactile entre les cinq commandes et la réserve de défilement.
         --elpis-tab-height: 3.125rem;
@@ -246,8 +244,6 @@
                 font-size: 1.375rem;
                 // Garder la hauteur du pictogramme identique sur chaque onglet.
                 line-height: 1;
-                // Harmoniser la teinte des icônes avec celle de leur libellé.
-                color: inherit;
             }
 
             &[aria-current="page"], &.show {

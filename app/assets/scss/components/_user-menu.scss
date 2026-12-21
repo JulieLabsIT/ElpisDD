@@ -4,6 +4,9 @@
 // Copyright © 2026 Julie Brindejont. Tous droits réservés.
 // Licence propriétaire. Voir LICENSE à la racine du dépôt.
 
+@use '../abstracts/mixins';
+
+
 .elpis-user-toggle {
     // Garder le compte sur la même ligne que les autres commandes.
     min-height: var(--elpis-nav-height);
@@ -101,4 +104,14 @@
     padding: 0.65rem 0.75rem;
     // Arrondit le fond des entrées au survol et à la sélection.
     border-radius: 0.4rem;
+}
+
+
+// Harmoniser l'icône Discord avec la palette de navigation mobile.
+@include mixins.nav-mobile {
+    .elpis-user-toggle {
+        .bi-discord {
+            color: var(--elpis-purple-light);
+        }
+    }
 }

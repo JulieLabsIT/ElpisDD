@@ -297,7 +297,6 @@
   .elpis-navbar .elpis-nav-item i, .elpis-navbar .elpis-user-toggle i {
     font-size: 1.375rem;
     line-height: 1;
-    color: inherit;
   }
   .elpis-navbar .elpis-nav-item[aria-current=page], .elpis-navbar .elpis-nav-item.show, .elpis-navbar .elpis-user-toggle[aria-current=page], .elpis-navbar .elpis-user-toggle.show {
     color: var(--elpis-gold-light);
@@ -470,6 +469,11 @@
   border-radius: 0.4rem;
 }
 
+@media (max-width: 991.98px) {
+  .elpis-user-toggle .bi-discord {
+    color: var(--elpis-purple-light);
+  }
+}
 .elpis-dashboard {
   --elpis-gold: #ffda98;
   --elpis-muted: #dbc9e2;

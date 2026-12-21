@@ -176,6 +176,7 @@ Ne forcez pas l’ajout de ces fichiers à Git. Les trois scripts de gestion dan
 
 ### Navigation et contrôles du miroir
 
+- Définissez les entrées et leur état actif dans `NavbarService`. L’extension `NavbarExtension` expose `navbar_entries(app.current_route)` à Twig. Le fragment de navigation lit `apercu` et transmet `visiteur` au menu du compte.
 - Conservez la navigation dans `partials/_navbar.html.twig` et le menu du compte dans `partials/_navbar_login.html.twig`. Dans le miroir, utilisez les copies sous `codex/partials/`.
 - Vérifiez que l’entrée Accueil pointe vers `/` (`app_dashboard`) sur le dashboard et vers `/codex` (`app_codex`) dans le miroir. Sur chaque page, seule l’entrée active doit porter `aria-current="page"`.
 - Testez les deux états de démonstration. Depuis `/codex`, Déconnexion doit ouvrir `/codex?apercu=visiteur` et Connexion Discord doit ramener à `/codex`. Le lien Participants conserve la route officielle `app_participants` et transmet `apercu=visiteur` en mode visiteur.
@@ -184,7 +185,7 @@ Ne forcez pas l’ajout de ces fichiers à Git. Les trois scripts de gestion dan
 
 ### Maintenance du générateur
 
-Lors d’une modification du contrôleur du dashboard, de son test ou des références Twig aux routes et aux styles, vérifiez les substitutions de `prepare_php()` et de `prepare()` dans `scripts/codex_environment.py`. Si le miroir contient des essais, contrôlez la génération dans un dossier temporaire sans remplacer les copies actives. Distinguez ce contrôle des tests HTTP et PHPUnit sur le miroir installé.
+Lors d’une modification du contrôleur du dashboard, de son test, de l’appel à `navbar_entries()` ou des références Twig aux routes et aux styles, vérifiez les substitutions de `prepare_php()` et de `prepare()` dans `scripts/codex_environment.py`. Si le miroir contient des essais, contrôlez la génération dans un dossier temporaire sans remplacer les copies actives. Distinguez ce contrôle des tests HTTP et PHPUnit sur le miroir installé.
 
 ### Reconstruction et nettoyage
 

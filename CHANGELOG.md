@@ -14,6 +14,10 @@ Ce journal regroupe les évolutions du projet par version. Les travaux à venir 
 
 ### 21 décembre 2026 — Navigation et page Participants
 
+- `NavbarService` centralise les entrées du menu et la sélection de la page active. Le fragment Twig appelle `navbar_entries()` et gère le mode visiteur pour les deux pages.
+- Le générateur du miroir adapte désormais l’entrée Accueil dans la copie Twig. Il ne dépend plus de la présence du menu dans le contrôleur.
+- Les nouveaux tests unitaires et fonctionnels couvrent la sélection de la route active, les liens désactivés et les deux profils de démonstration sur `/` et `/participants`.
+- La barre et le menu du compte partagent le seuil mobile via la mixin SCSS `nav-mobile`. Sur mobile, l’icône Discord reprend le violet clair de la palette.
 - Le tableau de bord et la nouvelle page `/participants` partagent une barre de navigation qui indique la page active. Sous 992 px, la barre se fixe en bas de l’écran et masque le lien Participants. La liste des participants reste à créer.
 - Le menu du compte permet de simuler la connexion et la déconnexion. Les liens de navigation conservent le mode visiteur entre les pages.
 - Le générateur Codex redirige l’accueil et les actions du compte vers `/codex`. Le test généré contrôle le lien actif et accepte les URL des feuilles de style avec un paramètre de version.

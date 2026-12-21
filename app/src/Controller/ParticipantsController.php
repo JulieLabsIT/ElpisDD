@@ -21,42 +21,6 @@ final class ParticipantsController extends AbstractController
     #[Route('/participants', name: 'app_participants', methods: ['GET'])]
     public function participants(): Response
     {
-        //Test connexion utilisateur (démo ici)
-        $visiteur = (isset($_GET['apercu']) && $_GET['apercu'] === 'visiteur') ? true : false;
-
-        // Données utilisé pour la navigation.
-        $navbar = [
-            [
-                'libelle'       => 'Accueil',
-                'icone'         => 'house-door',
-                'route'         => 'app_dashboard'
-            ],
-            [
-                'libelle'       => 'Participants',
-                'icone'         => 'people',
-                'ordinateur'    => true,
-                'route'         => 'app_participants'
-            ],
-            [
-                'libelle'       => 'Équipes',
-                'icone'         => 'diagram-3',
-                'iconeMobile'   => 'people',
-            ],
-            [
-                'libelle'       => 'Planning',
-                'icone'         => 'calendar3',
-                'iconeMobile'   => 'calendar',
-                'mobile'        => 'Sessions',
-            ],
-            [
-                'libelle'       => 'Statistiques',
-                'icone'         => 'bar-chart-fill',
-                'mobile'        => 'Progression',
-            ]
-        ];
-        return $this->render('participants/index.html.twig', [
-            'navbar' => $navbar,
-            'visiteur' => $visiteur,
-        ]);
+        return $this->render('participants/index.html.twig');
     }
 }

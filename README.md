@@ -93,9 +93,12 @@ ElpisDD suit une architecture MVC avec Symfony et Twig.
 | Répertoire | Contenu |
 |---|---|
 | `app/src/Controller/` | Contrôleurs HTTP |
+| `app/src/Services/` | Services applicatifs, dont `NavbarService` |
+| `app/src/Twig/` | Extensions Twig, dont `NavbarExtension` |
 | `app/templates/` | Gabarits, pages et composants Twig |
 | `app/assets/scss/` | Sources des styles |
 | `app/public/assets/` | CSS compilé, images et bibliothèques publiées |
+| `app/tests/Unit/Services/` | Tests unitaires des services |
 | `app/tests/Functional/Controller/` | Tests fonctionnels des pages |
 
 ## 5. État du projet
@@ -106,7 +109,9 @@ La page Participants (`/participants`) partage la navigation du tableau de bord.
 
 Pour essayer le menu du compte, ouvrir `/?apercu=visiteur` ou choisir **Déconnexion**. Le bouton **Connexion Discord** rétablit l’affichage connecté de démonstration. Les données restent fictives. L’authentification Discord et la persistance avec Doctrine restent à développer.
 
-Les deux contrôleurs construisent encore le même menu. La [feuille de route](Roadmap.md#422-service-de-navigation) prévoit de centraliser cette logique dans un service Symfony.
+`NavbarService` définit les liens, les libellés, les icônes et leurs variantes mobiles. Il identifie la page active à partir du nom exact de la route. L’extension Twig `NavbarExtension` expose ce service via `navbar_entries(app.current_route)`.
+
+Le fragment `partials/_navbar.html.twig` lit le paramètre `apercu` dans la requête Symfony, le conserve dans les liens en mode visiteur et transmet `visiteur` au menu du compte. Les contrôleurs des pages n’ont aucune donnée de navigation à fournir.
 
 ## 6. Développement local
 

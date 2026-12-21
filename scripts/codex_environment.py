@@ -115,13 +115,12 @@ def adapt_php(source, destination, replacements):
 def prepare_php(stage):
     """Conserve les calculs PHP et les assertions du tableau de bord officiel."""
 
-    # Rediriger aussi l’entrée Accueil pour que Twig la marque active sur /codex.
+    # La navigation est désormais fournie par le service appelé depuis Twig.
     adapt_php(CONTROLLER, stage / "controller", [
         ("Fournit les données de démonstration et affiche le tableau de bord.",
          "Affiche la copie locale du tableau de bord sur /codex."),
         ("#[Route('/', name: 'app_dashboard', methods: ['GET'])]",
          "#[Route('/codex', name: 'app_codex', methods: ['GET'])]"),
-        ("'app_dashboard'", "'app_codex'"),
         ("$this->render('dashboard/index.html.twig'", "$this->render('codex.html.twig'"),
     ])
 
@@ -171,6 +170,18 @@ def prepare(stage):
 
         # Garder les changements de profil dans le miroir sans toucher aux autres routes.
         text = re.sub(r"""(\bpath\(\s*['"])app_dashboard(?=['"])""", r"\1app_codex", text)
+
+        # Adapter uniquement Accueil dans la copie, sans modifier le service partagé.
+        # Les entrées désactivées peuvent ne pas avoir de route.
+        if path == templates / "partials/_navbar.html.twig":
+            call = "navbar_entries(app.current_route)"
+            if text.count(call) != 1:
+                raise ValueError(f"{path.name} : appel absent ou ambigu ({call}).")
+            text = text.replace(call, call + """|map(entry =>
+                (entry.route ?? null) == 'app_dashboard'
+                    ? entry|merge({route: 'app_codex', active: app.current_route == 'app_codex'})
+                    : entry
+            )""")
         path.write_text(text, encoding="utf-8")
 
     # Le script npm attend ce nom précis pour distinguer la compilation de démonstration.

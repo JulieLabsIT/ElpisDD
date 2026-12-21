@@ -311,12 +311,12 @@
 
 #### 4.2.2. Service de navigation
 
-`DashboardController` et `ParticipantsController` définissent chacun la même liste `$navbar` et lisent directement `$_GET` pour déterminer `$visiteur`. La prochaine étape consiste à partager cette logique tout en conservant les variables Twig `navbar` et `visiteur`.
-
-- [ ] Centraliser les routes, les libellés, les icônes et les variantes mobiles dans un service Symfony injecté dans les deux contrôleurs.
-- [ ] Lire le paramètre de démonstration `apercu` via la requête Symfony et distinguer ce mode de l’authentification Discord prévue en section 4.5.
-- [ ] Prévoir une route d’accueil configurable pour le miroir. Adapter `scripts/codex_environment.py` lorsque la liste quittera le contrôleur, car le générateur y recherche encore `app_dashboard`.
-- [ ] Tester les entrées du service et les liens rendus sur `/`, `/participants` et `/codex` dans les deux modes. Vérifier que le miroir conserve son propre accueil et le lien officiel vers Participants.
+- [x] Centraliser les routes, les libellés, les icônes et les variantes mobiles dans `NavbarService`.
+- [x] Exposer les entrées à Twig via `NavbarExtension` et `navbar_entries(app.current_route)`.
+- [x] Lire `apercu` dans `_navbar.html.twig` pour simuler le profil visiteur indépendamment de l’authentification Discord prévue en section 4.5.
+- [x] Adapter `scripts/codex_environment.py` pour rediriger Accueil dans la copie Twig et vérifier la génération en dossier temporaire.
+- [x] Tester la sélection de la route active dans le service et les liens rendus sur `/` et `/participants` dans les deux modes.
+- [ ] Sur le miroir installé, vérifier les réponses HTTP et les liens dans les deux modes. Accueil doit rester actif sur `/codex` et Participants doit ouvrir `/participants` en conservant le mode visiteur.
 
 ### 4.3. Migration du tableau de bord
 
@@ -464,7 +464,7 @@ Périmètre prévisionnel à affiner après la validation du cahier des charges.
 
 - [x] Validation des conventions PSR-12.
 - [x] Analyse statique du code avec PHPStan.
-- [ ] Mise en place des tests unitaires avec PHPUnit.
+- [x] Mise en place des tests unitaires avec PHPUnit pour `NavbarService`.
 - [ ] Mise en place des tests d'intégration.
 - [x] Mise en place des tests fonctionnels.
 - [ ] Automatisation des vérifications avec GitHub Actions.
