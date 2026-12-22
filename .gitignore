@@ -73,6 +73,9 @@ Desktop.ini
 .codex/
 app/templates/codex/
 app/assets/scss/codex/
+app/assets/js/codex/
+app/public/assets/js/elpisdd-sample.js
+app/public/assets/js/elpisdd*.js.map
 app/public/assets/css/elpisdd-sample.css
 app/templates/codex.html.twig
 app/tests/Functional/Controller/CodexSampleHtmlControllerTest.php

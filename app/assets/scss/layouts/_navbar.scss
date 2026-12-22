@@ -1,6 +1,6 @@
 // ElpisDD — _navbar.scss
 // Définit les icônes et les états de survol de la navigation.
-// Révision du 2026-12-21 · Date de publication à définir.
+// Révision du 2026-12-22 · Date de publication à définir.
 // Copyright © 2026 Julie Brindejont. Tous droits réservés.
 // Licence propriétaire. Voir LICENSE à la racine du dépôt.
 
@@ -105,6 +105,9 @@
         &[aria-disabled="true"] {
             // Signaler au pointeur les modules sans destination.
             cursor: not-allowed;
+
+            // Identifier visuellement les modules indisponibles.
+            opacity: 0.45;
         }
 
         &[aria-current="page"] {
@@ -198,22 +201,28 @@
             // Garder une marge entre le bouton actif et le cadre extérieur.
             padding: 0.25rem;
         }
-
         .navbar-nav {
-            // Conserver quatre colonnes identiques pour les destinations du tableau de bord.
+            // Répartir Accueil et Menu sur deux colonnes identiques.
             display: grid;
-            // Autoriser les colonnes à rétrécir sur les petits écrans.
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            // Réserver le dernier cinquième de la largeur au compte.
-            width: 80%;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+
+            // Occuper les deux tiers de la barre.
+            flex: 2 1 0;
+            min-width: 0;
         }
 
         .elpis-nav-account {
-            // Aligner la largeur du profil sur celle de chaque onglet.
-            width: 20%;
+            // Réserver le dernier tiers de la barre au compte.
+            flex: 1 1 0;
+            min-width: 0;
         }
-
         .elpis-nav-item, .elpis-user-toggle {
+
+            // Utiliser une disposition flexible pour toutes les commandes.
+            display: flex;
+
+            // Centrer horizontalement les pictogrammes et les libellés.
+            align-items: center;
             // Étendre la zone tactile à toute la cellule.
             width: 100%;
             // Garantir une hauteur confortable même sur les petits écrans.
@@ -246,7 +255,9 @@
                 line-height: 1;
             }
 
-            &[aria-current="page"], &.show {
+            &[aria-current="page"],
+            &[aria-expanded="true"],
+            &.show {
                 // Mettre en évidence la destination active et le profil ouvert.
                 color: var(--elpis-gold-light);
                 // Diffuser une lueur chaude au bas de la sélection.
@@ -262,10 +273,51 @@
                     // Remplacer le soulignement de bureau par la sélection arrondie.
                     content: none;
                 }
+
+                i {
+                    // Accorder l’icône au texte pendant l’interaction.
+                    color: var(--elpis-gold);
+                }
             }
         }
 
+        .elpis-mobile-menu {
+            // Ancrer le panneau au-dessus de la barre principale.
+            position: absolute;
+            bottom: calc(100% + 0.5rem);
+            inset-inline: 0;
+        }
 
+
+        .elpis-mobile-menu-grid {
+            // Distribuer les destinations en deux colonnes.
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.5rem;
+
+            padding: 0.75rem;
+
+            // Reprendre l'identité graphique de la navigation.
+            background: linear-gradient(
+                160deg,
+                var(--elpis-plum-dark),
+                var(--elpis-plum-shadow) 70%
+            );
+
+            border: 1px solid var(--elpis-plum-light);
+            border-radius: 1.25rem;
+
+            box-shadow: 0 4px 18px
+                color-mix(in srgb, var(--elpis-shadow) 85%, transparent);
+
+            // Autoriser le défilement sur les petits écrans.
+            max-height: 60dvh;
+            overflow-y: auto;
+
+            .elpis-nav-item {
+                min-height: 4.5rem;
+            }
+        }
         .elpis-user-menu {
             // Ancrer le menu à droite au-dessus du bouton Profil.
             inset: auto 0 calc(100% + 0.75rem) auto;
@@ -274,5 +326,52 @@
             // Permettre l’accès à Déconnexion en mode paysage.
             overflow-y: auto;
         }
+
+        // Espacer les boutons des séparateurs verticaux.
+        --elpis-nav-item-inset: 0.5rem;
+
+        .navbar-nav > .nav-item > .elpis-nav-item,
+        .elpis-nav-account .elpis-user-toggle {
+            margin-inline: var(--elpis-nav-item-inset);
+
+            width: calc(100% - 2 * var(--elpis-nav-item-inset));
+        }
+
+        // Séparer les trois commandes par des filets dorés verticaux.
+        .navbar-nav > .nav-item:last-child,
+        .elpis-nav-account {
+            position: relative;
+
+            &::before {
+                content: "";
+                position: absolute;
+
+                inset-block: 0.375rem;
+                inset-inline-start: 0;
+                width: 1px;
+
+                background: linear-gradient(
+                    180deg,
+                    transparent,
+                    var(--elpis-gold-dark) 25%,
+                    var(--elpis-gold-bright) 50%,
+                    var(--elpis-gold-dark) 75%,
+                    transparent
+                );
+
+                pointer-events: none;
+            }
+        }
+
+        .elpis-user-toggle {
+            // Éviter la superposition du contour de focus et de sélection.
+            &[aria-expanded="true"]:focus-visible {
+                outline-width: 1px;
+                outline-offset: -1px;
+            }
+
+        }
     }
+
+
 }

@@ -3,7 +3,7 @@
 /*
  * ElpisDD — NavigationTest.php
  * Vérifie la navigation des deux profils sur les pages accessibles.
- * Révision du 2026-12-21 · Date de publication à définir.
+ * Révision du 2026-12-22 · Date de publication à définir.
  * Copyright © 2026 Julie Brindejont. Tous droits réservés.
  * Licence propriétaire. Voir LICENSE à la racine du dépôt.
  */
@@ -34,11 +34,26 @@ final class NavigationTest extends WebTestCase
         $client->request('GET', $path . $query);
 
         self::assertResponseIsSuccessful();
-        self::assertSelectorCount(1, 'nav a[aria-current="page"]');
-        self::assertSelectorExists('nav a[aria-current="page"][href="' . $path . $query . '"]');
-        self::assertSelectorTextContains('.navbar-nav a[href="/' . $query . '"]', 'Accueil');
-        self::assertSelectorTextContains('.navbar-nav a[href="/participants' . $query . '"]', 'Participants');
-        self::assertSelectorCount(3, '.navbar-nav a[aria-disabled="true"]:not([href])');
+        self::assertSelectorExists('script[src$="/elpisdd.js"], script[src*="/elpisdd.js?"]');
+        self::assertSelectorNotExists('script[src*="/elpisdd-sample.js"]');
+        self::assertSelectorExists('button[aria-controls="elpis-mobile-menu"][aria-expanded="false"]');
+        self::assertSelectorExists('#elpis-mobile-menu.collapse.d-lg-none');
+        self::assertSelectorExists('.navbar-nav li:not(.d-none) a[href="/' . $query . '"]');
+        self::assertSelectorExists('.navbar-nav li.d-none.d-lg-block a[href="/participants' . $query . '"]');
+        self::assertSelectorNotExists('#elpis-mobile-menu a[href="/' . $query . '"]');
+
+        // Accueil reste dans la barre. Participants a une copie dans le panneau mobile.
+        foreach (['.navbar-nav', '#elpis-mobile-menu'] as $container) {
+            $active = $container . ' a[aria-current="page"]';
+            if ($container === '#elpis-mobile-menu' && $path === '/') {
+                self::assertSelectorNotExists($active);
+            } else {
+                self::assertSelectorCount(1, $active);
+                self::assertSelectorExists($active . '[href="' . $path . $query . '"]');
+            }
+            self::assertSelectorTextContains($container . ' a[href="/participants' . $query . '"]', 'Participants');
+            self::assertSelectorCount(3, $container . ' a[aria-disabled="true"]:not([href])');
+        }
 
         if ($visitor) {
             self::assertSelectorTextContains('.elpis-nav-account a[href="/"]', 'Connexion Discord');

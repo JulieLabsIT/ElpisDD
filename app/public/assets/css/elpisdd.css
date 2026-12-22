@@ -241,6 +241,7 @@
 }
 .elpis-navbar .elpis-nav-item[aria-disabled=true] {
   cursor: not-allowed;
+  opacity: 0.45;
 }
 .elpis-navbar .elpis-nav-item[aria-current=page] {
   background-image: radial-gradient(ellipse at bottom, color-mix(in srgb, var(--elpis-gold-dark) 15%, transparent), transparent 75%);
@@ -276,13 +277,17 @@
   }
   .elpis-navbar .navbar-nav {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    width: 80%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    flex: 2 1 0;
+    min-width: 0;
   }
   .elpis-navbar .elpis-nav-account {
-    width: 20%;
+    flex: 1 1 0;
+    min-width: 0;
   }
   .elpis-navbar .elpis-nav-item, .elpis-navbar .elpis-user-toggle {
+    display: flex;
+    align-items: center;
     width: 100%;
     min-height: var(--elpis-tab-height);
     flex-direction: column;
@@ -298,18 +303,67 @@
     font-size: 1.375rem;
     line-height: 1;
   }
-  .elpis-navbar .elpis-nav-item[aria-current=page], .elpis-navbar .elpis-nav-item.show, .elpis-navbar .elpis-user-toggle[aria-current=page], .elpis-navbar .elpis-user-toggle.show {
+  .elpis-navbar .elpis-nav-item[aria-current=page], .elpis-navbar .elpis-nav-item[aria-expanded=true], .elpis-navbar .elpis-nav-item.show, .elpis-navbar .elpis-user-toggle[aria-current=page], .elpis-navbar .elpis-user-toggle[aria-expanded=true], .elpis-navbar .elpis-user-toggle.show {
     color: var(--elpis-gold-light);
     background: radial-gradient(ellipse at bottom, color-mix(in srgb, var(--elpis-copper) 40%, transparent), transparent 75%), var(--elpis-plum-active);
     box-shadow: inset 0 0 0 1px var(--elpis-gold), 0 0 10px color-mix(in srgb, var(--elpis-gold-dark) 27%, transparent);
   }
-  .elpis-navbar .elpis-nav-item[aria-current=page]::after, .elpis-navbar .elpis-nav-item.show::after, .elpis-navbar .elpis-user-toggle[aria-current=page]::after, .elpis-navbar .elpis-user-toggle.show::after {
+  .elpis-navbar .elpis-nav-item[aria-current=page]::after, .elpis-navbar .elpis-nav-item[aria-expanded=true]::after, .elpis-navbar .elpis-nav-item.show::after, .elpis-navbar .elpis-user-toggle[aria-current=page]::after, .elpis-navbar .elpis-user-toggle[aria-expanded=true]::after, .elpis-navbar .elpis-user-toggle.show::after {
     content: none;
+  }
+  .elpis-navbar .elpis-nav-item[aria-current=page] i, .elpis-navbar .elpis-nav-item[aria-expanded=true] i, .elpis-navbar .elpis-nav-item.show i, .elpis-navbar .elpis-user-toggle[aria-current=page] i, .elpis-navbar .elpis-user-toggle[aria-expanded=true] i, .elpis-navbar .elpis-user-toggle.show i {
+    color: var(--elpis-gold);
+  }
+  .elpis-navbar .elpis-mobile-menu {
+    position: absolute;
+    bottom: calc(100% + 0.5rem);
+    inset-inline: 0;
+  }
+  .elpis-navbar .elpis-mobile-menu-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+    padding: 0.75rem;
+    background: linear-gradient(160deg, var(--elpis-plum-dark), var(--elpis-plum-shadow) 70%);
+    border: 1px solid var(--elpis-plum-light);
+    border-radius: 1.25rem;
+    box-shadow: 0 4px 18px color-mix(in srgb, var(--elpis-shadow) 85%, transparent);
+    max-height: 60dvh;
+    overflow-y: auto;
+  }
+  .elpis-navbar .elpis-mobile-menu-grid .elpis-nav-item {
+    min-height: 4.5rem;
   }
   .elpis-navbar .elpis-user-menu {
     inset: auto 0 calc(100% + 0.75rem) auto;
     max-height: 70dvh;
     overflow-y: auto;
+  }
+  .elpis-navbar {
+    --elpis-nav-item-inset: 0.5rem;
+  }
+  .elpis-navbar .navbar-nav > .nav-item > .elpis-nav-item,
+  .elpis-navbar .elpis-nav-account .elpis-user-toggle {
+    margin-inline: var(--elpis-nav-item-inset);
+    width: calc(100% - 2 * var(--elpis-nav-item-inset));
+  }
+  .elpis-navbar .navbar-nav > .nav-item:last-child,
+  .elpis-navbar .elpis-nav-account {
+    position: relative;
+  }
+  .elpis-navbar .navbar-nav > .nav-item:last-child::before,
+  .elpis-navbar .elpis-nav-account::before {
+    content: "";
+    position: absolute;
+    inset-block: 0.375rem;
+    inset-inline-start: 0;
+    width: 1px;
+    background: linear-gradient(180deg, transparent, var(--elpis-gold-dark) 25%, var(--elpis-gold-bright) 50%, var(--elpis-gold-dark) 75%, transparent);
+    pointer-events: none;
+  }
+  .elpis-navbar .elpis-user-toggle[aria-expanded=true]:focus-visible {
+    outline-width: 1px;
+    outline-offset: -1px;
   }
 }
 .elpis-panel {
@@ -470,7 +524,7 @@
 }
 
 @media (max-width: 991.98px) {
-  .elpis-user-toggle .bi-discord {
+  .elpis-user-toggle i {
     color: var(--elpis-purple-light);
   }
 }

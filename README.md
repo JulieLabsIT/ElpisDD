@@ -1,7 +1,7 @@
 <!--
     ElpisDD — README.md
     Présente le projet, son installation et les commandes de développement.
-    Révision du 2026-12-21 · Date de publication à définir.
+    Révision du 2026-12-22 · Date de publication à définir.
     Copyright © 2026 Julie Brindejont. Tous droits réservés.
     Licence propriétaire. Voir LICENSE à la racine du dépôt.
 -->
@@ -96,8 +96,9 @@ ElpisDD suit une architecture MVC avec Symfony et Twig.
 | `app/src/Services/` | Services applicatifs, dont `NavbarService` |
 | `app/src/Twig/` | Extensions Twig, dont `NavbarExtension` |
 | `app/templates/` | Gabarits, pages et composants Twig |
+| `app/assets/js/` | Modules JavaScript assemblés par esbuild |
 | `app/assets/scss/` | Sources des styles |
-| `app/public/assets/` | CSS compilé, images et bibliothèques publiées |
+| `app/public/assets/` | CSS et JavaScript compilés, images et bibliothèques publiées |
 | `app/tests/Unit/Services/` | Tests unitaires des services |
 | `app/tests/Functional/Controller/` | Tests fonctionnels des pages |
 
@@ -105,7 +106,7 @@ ElpisDD suit une architecture MVC avec Symfony et Twig.
 
 Le tableau de bord (`/`) affiche quatre indicateurs, les disponibilités par rôle, l'expérience des participants, les prochaines sessions et la progression des équipes. En développement, un miroir local facultatif permet de tester des variantes du tableau de bord sur `/codex`.
 
-La page Participants (`/participants`) partage la navigation du tableau de bord. Son contenu reste à créer. À partir de 992 px, la barre propose les liens Accueil et Participants. Sous ce seuil, elle reste fixe en bas de l’écran et masque l’entrée Participants. Les entrées Équipes, Planning et Statistiques sont encore désactivées.
+La page Participants (`/participants`) partage la navigation du tableau de bord. Son contenu reste à créer. À partir de 992 px, la barre propose les liens Accueil et Participants. Sous ce seuil, la barre fixe en bas de l’écran regroupe Accueil, Menu et Profil ou Connexion. Le bouton Menu ouvre une grille qui donne accès à Participants. Échap ferme la grille et ramène le focus sur Menu. Les entrées Équipes, Planning et Statistiques sont encore désactivées.
 
 Pour essayer le menu du compte, ouvrir `/?apercu=visiteur` ou choisir **Déconnexion**. Le bouton **Connexion Discord** rétablit l’affichage connecté de démonstration. Les données restent fictives. L’authentification Discord et la persistance avec Doctrine restent à développer.
 
@@ -133,7 +134,7 @@ docker compose up -d --build php nginx
 bash scripts/prepare.sh
 ```
 
-Le [script de préparation](scripts/prepare.sh) installe les dépendances Composer et npm, publie Bootstrap et ses icônes, compile les styles, vide le cache Symfony et vérifie le noyau. Ouvrir ensuite [le tableau de bord](http://elpisdd.intra.lan/).
+Le [script de préparation](scripts/prepare.sh) installe les dépendances Composer et npm, publie Bootstrap et ses icônes, compile les styles et le JavaScript, vide le cache Symfony et vérifie le noyau. Ouvrir ensuite [le tableau de bord](http://elpisdd.intra.lan/).
 
 ### Styles et ressources
 
@@ -141,12 +142,17 @@ Modifier les modules dans [app/assets/scss/](app/assets/scss/). Le point d'entr�
 
 Le fichier `app/public/assets/css/elpisdd.css` est généré et versionné. Après une modification des styles applicatifs, le recompiler et inclure le résultat dans le même commit.
 
+Importer les composants JavaScript dans `app/assets/js/elpisdd.js`. Versionner le fichier standard compilé `app/public/assets/js/elpisdd.js` avec les sources. La surveillance produit aussi une carte des sources ignorée par Git.
+
 | Besoin | Commande depuis la racine |
 |---|---|
+| Compiler le JavaScript | `docker compose run --rm node npm run build:js` |
+| Surveiller le JavaScript | `docker compose run --rm node npm run watch:js` |
+| Minifier le JavaScript | `docker compose run --rm node npm run build:js:prod` |
 | Recompiler les styles | `bash scripts/update-css.sh` |
 | Surveiller les modifications jusqu'à Ctrl+C | `bash scripts/update-css.sh --watch` |
 | Produire un CSS compressé au même emplacement | `docker compose run --rm node npm run build:scss:prod` |
-| Republier Bootstrap, les icônes et le CSS standard | `docker compose run --rm node npm run build` |
+| Republier Bootstrap, les icônes, le CSS et le JavaScript | `docker compose run --rm node npm run build` |
 
 ### Prévisualisation sur /codex
 
@@ -158,16 +164,18 @@ bash scripts/build-codex.sh
 
 Ouvrir [l’aperçu](http://elpisdd.intra.lan/codex) et [l’accueil](http://elpisdd.intra.lan/) dans deux onglets. Les deux pages doivent répondre en HTTP 200. Pour créer le miroir et surveiller immédiatement les styles, ajouter `--watch` à la commande de création.
 
-Le [module Python](scripts/codex_environment.py) copie les templates Twig et les modules SCSS, adapte le contrôleur du dashboard et son test, puis compile les styles. Il utilise npm et Sass locaux s’ils sont disponibles, sinon le service Node.js de Docker Compose. Les commandes Symfony utilisent PHP local s’il est disponible, sinon le conteneur actif `elpisdd-php`. La création et le nettoyage actualisent les caches `dev` et `test`.
+Le [module Python](scripts/codex_environment.py) copie les templates Twig et les modules SCSS et JavaScript, adapte le contrôleur du dashboard et son test, puis compile les deux ressources. Il utilise npm, Sass et esbuild locaux s’ils sont disponibles, sinon le service Node.js de Docker Compose. Les commandes Symfony utilisent PHP local s’il est disponible, sinon le conteneur actif `elpisdd-php`. La création et le nettoyage actualisent les caches `dev` et `test`.
 
 #### Modifier un aperçu existant
 
-Le miroir correspond à l’état du dashboard au moment de la création. Modifier les vues dans `app/templates/codex/` et les styles dans `app/assets/scss/codex/`. Leurs points d’entrée sont `app/templates/codex.html.twig` et `app/assets/scss/codex/elpisdd-sample.scss`. Les images et les bibliothèques tierces restent partagées.
+Le miroir correspond à l’état du dashboard au moment de la création. Modifier les vues dans `app/templates/codex/` et les styles dans `app/assets/scss/codex/`. Leurs points d’entrée sont `app/templates/codex.html.twig` et `app/assets/scss/codex/elpisdd-sample.scss`. Le JavaScript du miroir se trouve dans `app/assets/js/codex/`. esbuild assemble `elpisdd-sample.js` dans `app/public/assets/js/`. Les images et les bibliothèques tierces restent partagées.
 
 Dans un miroir généré avec le script actuel, Accueil et les actions du compte restent sur `/codex`. Le lien Participants quitte le miroir pour ouvrir `/participants`. En mode visiteur, il conserve `?apercu=visiteur`.
 
 | Besoin | Commande depuis la racine |
 |---|---|
+| Compiler le JavaScript du miroir | `docker compose run --rm node npm run build:js:sample` |
+| Surveiller le JavaScript du miroir | `docker compose run --rm node npm run watch:js:sample` |
 | Compiler uniquement les styles de l’aperçu | `bash scripts/update-css.sh --sample` |
 | Surveiller les styles jusqu’à Ctrl+C | `bash scripts/update-css.sh --sample --watch` |
 | Republier aussi Bootstrap et Bootstrap Icons | `docker compose run --rm node npm run build:sample` |
@@ -180,7 +188,7 @@ Les options courtes `-s -w` de `update-css.sh` sont équivalentes à `--sample -
 **Les essais sont ignorés par Git.** Sauvegarder les modifications à conserver en dehors des cibles indiquées par `--dry-run`, puis arrêter la surveillance. La commande de création refuse d’écraser un aperçu existant par défaut.
 
 - `bash scripts/build-codex.sh --force` remplace les copies locales à partir des sources actuelles de l’application.
-- `bash scripts/clean-codex.sh` supprime les vues et les styles de démonstration, le contrôleur et son test. La route `/codex` revient en HTTP 404 et l’accueil reste disponible. Relancer `bash scripts/build-codex.sh` pour créer un nouvel aperçu.
+- `bash scripts/clean-codex.sh` supprime les vues, les styles, les scripts de démonstration et leur éventuelle carte des sources, le contrôleur et son test. La route `/codex` revient en HTTP 404 et l’accueil reste disponible. Relancer `bash scripts/build-codex.sh` pour créer un nouvel aperçu.
 
 ### Contrôles qualité
 

@@ -1,7 +1,7 @@
 <!--
     ElpisDD — AGENTS.md
     Décrit les conventions de contribution et les procédures de vérification du projet.
-    Révision du 2026-12-21 · Date de publication à définir.
+    Révision du 2026-12-22 · Date de publication à définir.
     Copyright © 2026 Julie Brindejont. Tous droits réservés.
     Licence propriétaire. Voir LICENSE à la racine du dépôt.
 -->
@@ -38,10 +38,16 @@ Modifiez les sources dans `app/assets/scss/`. Le point d’entrée `elpisdd.scss
 |---|---|
 | Compiler le SCSS applicatif | `bash scripts/update-css.sh` |
 | Surveiller les sources | `bash scripts/update-css.sh --watch` |
-| Publier Bootstrap, Bootstrap Icons et les styles | `docker compose run --rm node npm run build` |
+| Publier Bootstrap, Bootstrap Icons, les styles et le JavaScript | `docker compose run --rm node npm run build` |
 | Produire un CSS compressé au même emplacement | `docker compose run --rm node npm run build:scss:prod` |
 
 Après toute modification des styles applicatifs, recompilez et vérifiez le résultat. Incluez le CSS standard généré dans `app/public/assets/css/elpisdd.css` avec ses sources lors du commit. Ne modifiez jamais manuellement ce fichier ni les ressources générées dans `app/public/assets/vendor/`.
+
+### JavaScript de l’application
+
+- Placez les modules dans `app/assets/js/components/` et importez-les dans `app/assets/js/elpisdd.js`. Bootstrap est déjà chargé par le gabarit de base avant le script applicatif différé.
+- Compilez avec `docker compose run --rm node npm run build:js`. Versionnez les sources et le résultat standard `app/public/assets/js/elpisdd.js` sans modifier ce dernier à la main. Utilisez `watch:js` pendant le développement et `build:js:prod` pour la version minifiée.
+- Vérifiez les comportements au clavier et au pointeur dans les deux profils. En mode visiteur, le bouton du profil est absent.
 
 ### Palette de couleurs
 
@@ -156,10 +162,11 @@ L'utilisateur reste décisionnaire de l'architecture du projet.
 ### Créer ou reprendre un exemple sur `/codex`
 
 1. Depuis la racine, vérifiez l’état du miroir avec `bash scripts/clean-codex.sh --dry-run`. Cette simulation liste les cibles présentes sans les supprimer. Git ignore les copies locales, donc `git status` ne suffit pas pour repérer les essais en cours.
-2. Si le miroir est absent, lancez `bash scripts/build-codex.sh` avant de créer l’exemple. Utilisez ce script pour générer les vues, le SCSS, le contrôleur et le test à partir du dashboard officiel. Les [prérequis du miroir](README.md#prévisualisation-sur-codex) figurent dans le README.
+2. Si le miroir est absent, lancez `bash scripts/build-codex.sh` avant de créer l’exemple. Utilisez ce script pour générer les vues, le SCSS, le JavaScript, le contrôleur et le test à partir du dashboard officiel. Les [prérequis du miroir](README.md#prévisualisation-sur-codex) figurent dans le README.
 3. Si un aperçu existe, examinez les fichiers et poursuivez le travail dans les copies. Si le miroir est incomplet ou doit être actualisé, signalez les essais concernés avant de proposer une reconstruction. N’ajoutez jamais automatiquement `--force` après un refus du script.
 4. Réalisez la proposition dans le miroir. Gardez les modifications hors du dashboard officiel et de `app/assets/scss/elpisdd.scss`. Utilisez des données fictives identifiées comme telles.
 5. Après une modification SCSS, lancez `bash scripts/update-css.sh --sample`. Pour surveiller un miroir existant, utilisez `bash scripts/update-css.sh --sample --watch` ou `-s -w`. Vérifiez le contenu de `/codex` et assurez-vous que `/` conserve le rendu validé.
+6. Pour le JavaScript du miroir, utilisez `docker compose run --rm node npm run build:js:sample` ou `watch:js:sample` dans un second terminal. La surveillance de `build-codex.sh --watch` concerne le SCSS uniquement.
 
 ### Emplacements générés
 
@@ -169,6 +176,9 @@ L'utilisateur reste décisionnaire de l'architecture du projet.
 | `app/templates/codex.html.twig` | Point d’entrée qui hérite de `codex/dashboard/index.html.twig`. |
 | `app/templates/codex/` | Copies des gabarits et fragments Twig. Utilisez les chemins `codex/…` pour les inclusions locales. |
 | `app/assets/scss/codex/` | Copies des modules SCSS. Chargez les variantes locales dans `elpisdd-sample.scss`. |
+| `app/assets/js/codex/` | Copies des modules JavaScript et point d’entrée `elpisdd-sample.js`. |
+| `app/public/assets/js/elpisdd-sample.js` | Script compilé par esbuild pour le miroir. |
+| `app/public/assets/js/elpisdd-sample.js.map` | Carte des sources facultative créée par la surveillance. |
 | `app/public/assets/css/elpisdd-sample.css` | Résultat de la compilation dédié à `/codex`. Ne le modifiez pas à la main. |
 | `app/tests/Functional/Controller/CodexSampleHtmlControllerTest.php` | Test de l’aperçu, dérivé du test du dashboard. |
 
@@ -178,19 +188,20 @@ Ne forcez pas l’ajout de ces fichiers à Git. Les trois scripts de gestion dan
 
 - Définissez les entrées et leur état actif dans `NavbarService`. L’extension `NavbarExtension` expose `navbar_entries(app.current_route)` à Twig. Le fragment de navigation lit `apercu` et transmet `visiteur` au menu du compte.
 - Conservez la navigation dans `partials/_navbar.html.twig` et le menu du compte dans `partials/_navbar_login.html.twig`. Dans le miroir, utilisez les copies sous `codex/partials/`.
-- Vérifiez que l’entrée Accueil pointe vers `/` (`app_dashboard`) sur le dashboard et vers `/codex` (`app_codex`) dans le miroir. Sur chaque page, seule l’entrée active doit porter `aria-current="page"`.
+- Vérifiez que l’entrée Accueil pointe vers `/` (`app_dashboard`) sur le dashboard et vers `/codex` (`app_codex`) dans le miroir. Utilisez `mobile_primary` pour conserver Accueil dans la barre quelle que soit sa route. Le fragment `_navbar_entry.html.twig` sert à la barre et au panneau `_navbar_mobile_menu.html.twig`. Contrôlez `aria-current="page"` séparément dans chaque liste. Une seule copie de la page active doit être visible quand le panneau est ouvert.
 - Testez les deux états de démonstration. Depuis `/codex`, Déconnexion doit ouvrir `/codex?apercu=visiteur` et Connexion Discord doit ramener à `/codex`. Le lien Participants conserve la route officielle `app_participants` et transmet `apercu=visiteur` en mode visiteur.
+- Vérifiez la fermeture mutuelle du panneau et du profil, le clic extérieur, Échap avec retour du focus sur Menu et le passage à 992 px.
 - Sous le point de rupture Bootstrap `lg` (992 px), vérifiez que la barre fixe en bas laisse le dernier contenu accessible et que le menu du compte reste utilisable.
-- Vérifiez que le miroir charge `elpisdd-sample.css` et exclut `elpisdd.css`. Les assertions doivent accepter les URL avec ou sans paramètre de version `?v=…`.
+- Vérifiez que le miroir charge `elpisdd-sample.css` et `elpisdd-sample.js` et exclut `elpisdd.css` et `elpisdd.js`. Les assertions doivent accepter les URL avec ou sans paramètre de version `?v=…`.
 
 ### Maintenance du générateur
 
-Lors d’une modification du contrôleur du dashboard, de son test, de l’appel à `navbar_entries()` ou des références Twig aux routes et aux styles, vérifiez les substitutions de `prepare_php()` et de `prepare()` dans `scripts/codex_environment.py`. Si le miroir contient des essais, contrôlez la génération dans un dossier temporaire sans remplacer les copies actives. Distinguez ce contrôle des tests HTTP et PHPUnit sur le miroir installé.
+Lors d’une modification du contrôleur du dashboard, de son test, de l’appel à `navbar_entries()` ou des références Twig aux routes, aux styles et aux scripts, vérifiez les substitutions de `prepare_php()` et de `prepare()` dans `scripts/codex_environment.py`. Si le miroir contient des essais, contrôlez la génération dans un dossier temporaire sans remplacer les copies actives. Distinguez ce contrôle des tests HTTP et PHPUnit sur le miroir installé.
 
 ### Reconstruction et nettoyage
 
-- `bash scripts/build-codex.sh --force` remplace les six cibles par un nouvel instantané du dashboard officiel. `bash scripts/clean-codex.sh` retire ces cibles, y compris la route et son test. Ces opérations effacent les essais locaux. Ne les lancez qu’avec l’autorisation explicite de l’utilisateur.
-- Avant une opération destructive, examinez la simulation et préservez les travaux à conserver. Arrêtez la surveillance du miroir avant sa reconstruction ou son nettoyage.
+- `bash scripts/build-codex.sh --force` remplace les cibles du miroir par un nouvel instantané du dashboard officiel. `bash scripts/clean-codex.sh` retire ces cibles, y compris la route et son test. Ces opérations effacent les essais locaux. Ne les lancez qu’avec l’autorisation explicite de l’utilisateur.
+- Avant une opération destructive, examinez la simulation et préservez les travaux à conserver. Arrêtez les surveillances SCSS et JavaScript du miroir avant sa reconstruction ou son nettoyage.
 - Après un nettoyage demandé, vérifiez que `/codex` répond en HTTP 404, que `/` répond en HTTP 200 et que les tests restants passent. Conservez l’aperçu pour la revue tant que l’utilisateur n’a pas demandé sa suppression.
 
 ### Échanges et validation

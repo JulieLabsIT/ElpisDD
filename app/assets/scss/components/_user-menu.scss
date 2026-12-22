@@ -1,6 +1,6 @@
 // ElpisDD — _user-menu.scss
 // Gère les états visuels du profil et de son menu déroulant.
-// Révision du 2026-12-21 · Date de publication à définir.
+// Révision du 2026-12-22 · Date de publication à définir.
 // Copyright © 2026 Julie Brindejont. Tous droits réservés.
 // Licence propriétaire. Voir LICENSE à la racine du dépôt.
 
@@ -110,7 +110,7 @@
 // Harmoniser l'icône Discord avec la palette de navigation mobile.
 @include mixins.nav-mobile {
     .elpis-user-toggle {
-        .bi-discord {
+        i {
             color: var(--elpis-purple-light);
         }
     }

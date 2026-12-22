@@ -1,0 +1,19 @@
+{#
+    ElpisDD — _navbar_mobile_menu.html.twig
+    Regroupe les entrées secondaires sous le bouton Menu sur mobile.
+    Révision du 2026-12-22 · Date de publication à définir.
+    Copyright © 2026 Julie Brindejont. Tous droits réservés.
+    Licence propriétaire. Voir LICENSE à la racine du dépôt.
+#}
+
+<div id="elpis-mobile-menu" class="elpis-mobile-menu collapse d-lg-none">
+    <ul class="elpis-mobile-menu-grid list-unstyled mb-0">
+        {% for entry in entries %}
+            {% if not entry.mobile_primary|default(false) %}
+                <li>
+                    {% include 'partials/_navbar_entry.html.twig' with {entry: entry, visiteur: visiteur} only %}
+                </li>
+            {% endif %}
+        {% endfor %}
+    </ul>
+</div>

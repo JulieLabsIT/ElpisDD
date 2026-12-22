@@ -3,7 +3,7 @@
 /*
  * ElpisDD — NavbarService.php
  * Définit les entrées de navigation et identifie la page active.
- * Révision du 2026-12-21 · Date de publication à définir.
+ * Révision du 2026-12-22 · Date de publication à définir.
  * Copyright © 2026 Julie Brindejont. Tous droits réservés.
  * Licence propriétaire. Voir LICENSE à la racine du dépôt.
  */
@@ -20,7 +20,7 @@ final class NavbarService
      *     label_phone?: string,
      *     icon: string,
      *     icon_phone?: string,
-     *     computer?: bool,
+     *     mobile_primary?: bool,
      *     route?: string,
      *     active?: bool
      * }>
@@ -32,12 +32,12 @@ final class NavbarService
                 'label' => 'Accueil',
                 'icon' => 'house-door',
                 'route' => 'app_dashboard',
+                'mobile_primary' => true,
                 'active' => $currentRoute === 'app_dashboard',
             ],
             [
                 'label' => 'Participants',
                 'icon' => 'people',
-                'computer' => true,
                 'route' => 'app_participants',
                 'active' => $currentRoute === 'app_participants',
             ],

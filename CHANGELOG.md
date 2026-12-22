@@ -1,7 +1,7 @@
 <!--
     ElpisDD — CHANGELOG.md
     Recense les évolutions du projet par version.
-    Révision du 2026-12-21 · Date de publication à définir.
+    Révision du 2026-12-22 · Date de publication à définir.
     Copyright © 2026 Julie Brindejont. Tous droits réservés.
     Licence propriétaire. Voir LICENSE à la racine du dépôt.
 -->
@@ -11,6 +11,13 @@
 Ce journal regroupe les évolutions du projet par version. Les travaux à venir figurent dans la [feuille de route](Roadmap.md).
 
 ## Non publié
+
+### 22 décembre 2026 — Menu mobile et JavaScript
+
+- Sous 992 px, la barre affiche Accueil, Menu et le compte. Le panneau Menu donne accès à Participants dans les deux profils. Le service identifie les entrées principales indépendamment de la route du miroir.
+- Le panneau se ferme au clic extérieur, à l’ouverture du profil et au passage au format ordinateur. Échap rend le focus au bouton Menu.
+- esbuild assemble les modules JavaScript. Le générateur prépare un script distinct pour `/codex` et prend en charge sa restauration et son nettoyage.
+- Les tests vérifient les liens et la page active dans la barre et le panneau mobile.
 
 ### 21 décembre 2026 — Navigation et page Participants
 

@@ -1,0 +1,29 @@
+{#
+    ElpisDD — _navbar_entry.html.twig
+    Affiche un lien ou une entrée désactivée selon les données du service.
+    Révision du 2026-12-22 · Date de publication à définir.
+    Copyright © 2026 Julie Brindejont. Tous droits réservés.
+    Licence propriétaire. Voir LICENSE à la racine du dépôt.
+#}
+
+<a
+    class="nav-link d-flex align-items-center gap-lg-2 elpis-nav-item"
+    {% if entry.route is defined %}
+        href="{{ path(entry.route, visiteur ? {apercu: 'visiteur'} : {}) }}"
+    {% else %}
+        role="link"
+        aria-disabled="true"
+    {% endif %}
+    {% if entry.active|default(false) %}aria-current="page"{% endif %}
+>
+    {% if entry.icon_phone is defined %}
+        <i class="bi bi-{{ entry.icon_phone }} d-lg-none" aria-hidden="true"></i>
+    {% endif %}
+    <i class="bi bi-{{ entry.icon }}{{ entry.icon_phone is defined ? ' d-none d-lg-inline' : '' }}" aria-hidden="true"></i>
+    {% if entry.label_phone is defined %}
+        <span class="d-none d-lg-inline">{{ entry.label }}</span>
+        <span class="d-lg-none">{{ entry.label_phone }}</span>
+    {% else %}
+        {{ entry.label }}
+    {% endif %}
+</a>

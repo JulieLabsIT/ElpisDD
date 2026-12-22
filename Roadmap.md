@@ -1,7 +1,7 @@
 <!--
     ElpisDD — Roadmap.md
     Suit les étapes réalisées et les travaux à venir.
-    Révision du 2026-12-21 · Date de publication à définir.
+    Révision du 2026-12-22 · Date de publication à définir.
     Copyright © 2026 Julie Brindejont. Tous droits réservés.
     Licence propriétaire. Voir LICENSE à la racine du dépôt.
 -->
@@ -304,10 +304,11 @@
 
 - [x] Partager la barre de navigation et le menu du compte via `_navbar.html.twig` et `_navbar_login.html.twig`.
 - [x] Générer les liens Accueil et Participants à partir des routes Symfony et marquer la page active avec `aria-current="page"`.
-- [x] Afficher une barre fixe en bas de l’écran sous 992 px et réserver l’entrée Participants aux grands écrans.
+- [x] Afficher une barre fixe en bas de l’écran sous 992 px avec Accueil, Menu et le compte. Donner accès à Participants dans le panneau mobile.
 - [x] Simuler les états connecté et visiteur et conserver `?apercu=visiteur` entre les pages.
 - [ ] Relier Équipes, Planning et Statistiques à leurs routes lorsque les pages seront disponibles.
-- [ ] Vérifier la navigation au clavier, le menu du compte et l’accès au dernier contenu sur ordinateur, tablette et smartphone.
+- [x] Vérifier sous Chromium la navigation au clavier, les deux profils et le dernier contenu sur des fenêtres de taille mobile, tablette et ordinateur.
+- [x] Fermer le panneau sur Échap, clic extérieur, ouverture du profil et passage au format ordinateur.
 
 #### 4.2.2. Service de navigation
 
@@ -316,6 +317,7 @@
 - [x] Lire `apercu` dans `_navbar.html.twig` pour simuler le profil visiteur indépendamment de l’authentification Discord prévue en section 4.5.
 - [x] Adapter `scripts/codex_environment.py` pour rediriger Accueil dans la copie Twig et vérifier la génération en dossier temporaire.
 - [x] Tester la sélection de la route active dans le service et les liens rendus sur `/` et `/participants` dans les deux modes.
+- [x] Compiler le JavaScript du miroir séparément avec esbuild et vérifier la restauration des essais en cas d’échec dans une copie temporaire.
 - [ ] Sur le miroir installé, vérifier les réponses HTTP et les liens dans les deux modes. Accueil doit rester actif sur `/codex` et Participants doit ouvrir `/participants` en conservant le mode visiteur.
 
 ### 4.3. Migration du tableau de bord
@@ -325,7 +327,7 @@
 - [x] Séparation des données et de leur présentation.
 - [x] Création du template `dashboard/index.html.twig`.
 - [x] Création de la page d’aperçu `/codex` avec des données fictives et une feuille CSS dédiées.
-- [x] Création du miroir Twig et SCSS avec `scripts/build-codex.sh`, y compris le contrôleur et son test fonctionnel.
+- [x] Création du miroir Twig, SCSS et JavaScript avec `scripts/build-codex.sh`, y compris le contrôleur et son test fonctionnel.
 - [x] Exclusion des fichiers générés du versionnement et nettoyage du miroir avec `scripts/clean-codex.sh` et son mode `--dry-run`.
 - [x] Validation du cycle création, nettoyage et reconstruction avec PHPUnit et contrôle HTTP de `/codex` (200, 404, 200) et de `/` (200).
 - [x] Modularisation des indicateurs statistiques.

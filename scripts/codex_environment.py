@@ -1,6 +1,6 @@
 # ElpisDD — codex_environment.py
 # Construit et nettoie le miroir local sans modifier les sources du tableau de bord.
-# Révision du 2026-12-21 · Date de publication à définir.
+# Révision du 2026-12-22 · Date de publication à définir.
 # Copyright © 2026 Julie Brindejont. Tous droits réservés.
 # Licence propriétaire. Voir LICENSE à la racine du dépôt.
 
@@ -27,16 +27,19 @@ ROOT = Path(__file__).resolve().parent.parent
 APP = ROOT / "app"
 TWIG = APP / "templates"
 SCSS = APP / "assets/scss"
+JS = APP / "assets/js"
 
 # Le contrôleur et son test ont la même durée de vie que la démonstration.
 ENTRY = TWIG / "codex.html.twig"
 STYLE = APP / "public/assets/css/elpisdd-sample.css"
+SCRIPT = APP / "public/assets/js/elpisdd-sample.js"
+SOURCE_MAP = SCRIPT.with_suffix(".js.map")
 PREVIEW = APP / "src/Controller/CodexSampleHtmlController.php"
 PREVIEW_TEST = APP / "tests/Functional/Controller/CodexSampleHtmlControllerTest.php"
 
-# Cette liste limite les opérations aux six emplacements de la prévisualisation.
-DIRECTORIES = (TWIG / "codex", SCSS / "codex")
-FILES = (STYLE, ENTRY, PREVIEW_TEST, PREVIEW)
+# Cette liste limite les opérations aux emplacements de la prévisualisation.
+DIRECTORIES = (TWIG / "codex", SCSS / "codex", JS / "codex")
+FILES = (STYLE, SCRIPT, SOURCE_MAP, ENTRY, PREVIEW_TEST, PREVIEW)
 TARGETS = (*DIRECTORIES, *FILES)
 
 # Sources de référence utilisées en lecture seule.
@@ -48,7 +51,7 @@ UPDATE = ROOT / "scripts/update-css.sh"
 HEADER = """{#
     ElpisDD — codex.html.twig
     Point d’entrée de la prévisualisation locale.
-    Révision du 2026-12-19 · Date de publication à définir.
+    Révision du 2026-12-22 · Date de publication à définir.
     Copyright © 2026 Julie Brindejont. Tous droits réservés.
     Licence propriétaire. Voir LICENSE à la racine du dépôt.
 #}
@@ -71,7 +74,7 @@ def check_paths():
                 raise ValueError(f"Lien symbolique interdit pour cette opération : {current}")
 
     # Contrôler aussi les liens imbriqués que la copie récursive risquerait de suivre.
-    for path in (TWIG, SCSS):
+    for path in (TWIG, SCSS, JS):
         for child in path.rglob("*"):
             if child.is_symlink():
                 raise ValueError(f"Lien symbolique dans les sources : {child}")
@@ -84,6 +87,7 @@ def check_paths():
         APP / "package.json",
         TWIG / "dashboard/index.html.twig",
         SCSS / "elpisdd.scss",
+        JS / "elpisdd.js",
     ):
         if not path.is_file():
             raise ValueError(f"Source du projet absente : {path}")
@@ -108,7 +112,7 @@ def adapt_php(source, destination, replacements):
         text = text.replace(original, replacement)
 
     text = text.replace("DashboardController", "CodexSampleHtmlController")
-    text = re.sub(r"Révision du [0-9-]+", "Révision du 2026-12-21", text)
+    text = re.sub(r"Révision du [0-9-]+", "Révision du 2026-12-22", text)
     destination.write_text(text, encoding="utf-8")
 
 
@@ -133,17 +137,21 @@ def prepare_php(stage):
          """self::assertResponseIsSuccessful();
         self::assertSelectorExists('link[href$="/elpisdd-sample.css"], link[href*="/elpisdd-sample.css?"]');
         self::assertSelectorNotExists('link[href$="/elpisdd.css"], link[href*="/elpisdd.css?"]');
-        self::assertSelectorExists('nav a[aria-current="page"][href="/codex"]');"""),
+        self::assertSelectorExists('script[src$="/elpisdd-sample.js"], script[src*="/elpisdd-sample.js?"]');
+        self::assertSelectorNotExists('script[src$="/elpisdd.js"], script[src*="/elpisdd.js?"]');
+        self::assertSelectorExists('.navbar-nav li:not(.d-none) a[aria-current="page"][href="/codex"]');
+        self::assertSelectorNotExists('#elpis-mobile-menu a[href="/codex"]');
+        self::assertSelectorExists('#elpis-mobile-menu a[href="/participants"]');"""),
     ])
 
 
 def prepare(stage):
     """Assemble le miroir dans le dossier temporaire, à l’écart de l’aperçu actif."""
 
-    templates, styles = stage / "templates", stage / "styles"
+    templates, styles, scripts = stage / "templates", stage / "styles", stage / "scripts"
 
     # Exclure les anciens exemples afin de ne pas recopier le miroir dans lui-même.
-    for src, dest in ((TWIG, templates), (SCSS, styles)):
+    for src, dest in ((TWIG, templates), (SCSS, styles), (JS, scripts)):
         shutil.copytree(
             src,
             dest,
@@ -168,6 +176,8 @@ def prepare(stage):
         text = re.sub(r"""(['"])([\w./-]+\.twig)\1""", redirect, text)
         text = text.replace("assets/css/elpisdd.css", "assets/css/elpisdd-sample.css")
 
+        text = text.replace("assets/js/elpisdd.js", "assets/js/elpisdd-sample.js")
+
         # Garder les changements de profil dans le miroir sans toucher aux autres routes.
         text = re.sub(r"""(\bpath\(\s*['"])app_dashboard(?=['"])""", r"\1app_codex", text)
 
@@ -187,6 +197,7 @@ def prepare(stage):
     # Le script npm attend ce nom précis pour distinguer la compilation de démonstration.
     (styles / "elpisdd.scss").rename(styles / "elpisdd-sample.scss")
 
+    (scripts / "elpisdd.js").rename(scripts / "elpisdd-sample.js")
     prepare_php(stage)
     (stage / "entry").write_text(PAGE, encoding="utf-8")
 
@@ -216,16 +227,20 @@ def refresh_cache(php):
         )
 
 
-def compiler(watch=False):
+def compiler(asset="scss", watch=False):
     """Prépare la commande de compilation ponctuelle ou de surveillance."""
 
-    # Utiliser Sass installé dans le projet lorsque npm est disponible sur la machine.
-    if (APP / "node_modules/.bin/sass").is_file() and shutil.which("npm"):
-        return ["npm", "run", ("watch" if watch else "build") + ":scss:sample"]
+    tool = "sass" if asset == "scss" else "esbuild"
+    task = ("watch" if watch else "build") + f":{asset}:sample"
+    if (APP / "node_modules/.bin" / tool).is_file() and shutil.which("npm"):
+        return ["npm", "run", task]
 
-    # Sinon, déléguer la compilation au conteneur Node.js via le script du dépôt.
+    # Utiliser le service Node.js du projet si le compilateur local est absent.
     if not UPDATE.is_file() or not shutil.which("docker"):
         raise ValueError("Installer les dépendances npm ou préparer le service Docker Node.js.")
+    if asset == "js":
+        return ["docker", "compose", "-f", str(ROOT / "compose.yml"),
+                "run", "--rm", "-T", "--no-deps", "node", "npm", "run", task]
     return ["bash", str(UPDATE), "--sample"] + (["--watch"] if watch else [])
 
 
@@ -245,21 +260,19 @@ def apply(stage, build):
                 target.rename(backup)
                 saved.append((backup, target))
         if build:
-            # Publier les deux dossiers avant la compilation car npm utilise des chemins fixes.
-            for src, target in zip(("templates", "styles"), DIRECTORIES):
+            # Publier les dossiers avant la compilation car npm utilise des chemins fixes.
+            for src, target in zip(("templates", "styles", "scripts"), DIRECTORIES):
                 (stage / src).rename(target)
                 installed.append(target)
-            STYLE.parent.mkdir(parents=True, exist_ok=True)
+            # Réserver les sorties avant compilation pour pouvoir restaurer un aperçu en cas d’échec.
+            for asset, output in (("scss", STYLE), ("js", SCRIPT)):
+                output.parent.mkdir(parents=True, exist_ok=True)
+                installed.append(output)
+                subprocess.run(compiler(asset), cwd=APP, check=True)
+                if not output.is_file() or not output.stat().st_size:
+                    raise ValueError(f"Compilation sans résultat : {output}")
 
-            # Enregistrer la sortie avant de lancer Sass pour retirer aussi un CSS incomplet.
-            installed.append(STYLE)
-            subprocess.run(compiler(), cwd=APP, check=True)
-
-            # Un code de sortie nul ne garantit pas la présence d’une feuille exploitable.
-            if not STYLE.is_file() or not STYLE.stat().st_size:
-                raise ValueError("La compilation n’a produit aucune feuille de style.")
-
-            # Activer la route seulement lorsque sa vue, son test et le CSS sont prêts.
+            # Activer la route après validation des deux ressources.
             for name, target in (("entry", ENTRY), ("test", PREVIEW_TEST), ("controller", PREVIEW)):
                 (stage / name).rename(target)
                 installed.append(target)
